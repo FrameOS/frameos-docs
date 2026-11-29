@@ -102,14 +102,19 @@ held to it. What a scene may do in the folder is up to its apps'
 
 When a Pi can't join a network on boot it raises a WiFi hotspot of its own, so you can give it
 new credentials from your phone (**Wifi Hotspot Setup** → *Enabled on boot if no network
-connection*). Leave its name and password blank - the default for new frames - and
-a frame with a screen makes them up the first time it needs them: `FrameOS-XXXX` from its WiFi
-MAC address, and a 10-character password it draws on the panel with a QR code. A frame without a
-screen keeps the password `frame1234`. Whatever you type into those fields is used as is, so
-frames set up earlier keep `FrameOS-Setup` / `frame1234` until you clear them. Joining the hotspot
-opens the setup page by itself on most phones (a captive portal), and the hotspot shuts down
-after five minutes by default. The setup page answers only devices on the hotspot: a Pi on
-Ethernet beside its hotspot doesn't offer it to the rest of your network.
+connection*). How to join it and what the setup page asks:
+[Setting up WiFi from your phone](/guide/raspberry#wifi-setup). Leave its name and password
+blank - the default for new frames - and a frame with a screen makes them up the first time it
+needs them: `FrameOS-XXXX` from its WiFi MAC address, and a 10-character password it draws on
+the panel with a QR code. A frame without a screen keeps the password `frame1234`, and so does a
+generic release image, which may boot with no display set up to show one. Whatever you type into
+those fields is used as is, so frames set up earlier keep `FrameOS-Setup` / `frame1234` until you
+clear them. Joining the hotspot opens the setup page by itself on most phones (a captive portal);
+otherwise it's at `http://10.42.0.1:8787/`. The hotspot closes when the form is saved, to join the
+network, and comes back if that fails. Left unused it shuts down after five minutes
+(**Wifi Hotspot Timeout in seconds**, `300`; `0` keeps it up) and the frame carries on offline
+until its next boot. The setup page answers only devices on the hotspot: a Pi on Ethernet beside
+its hotspot doesn't offer it to the rest of your network.
 
 ## Buttons, voice and input [#buttons]
 

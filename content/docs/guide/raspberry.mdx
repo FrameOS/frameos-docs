@@ -59,15 +59,17 @@ You can get an image three ways:
   board, and the image comes out preconfigured with your WiFi credentials, timezone, display
   driver and frame settings - flash it, insert, done. Whether root login is enabled, with which
   password and which [SSH keys](/guide/settings#ssh-keys), is an explicit choice on that screen.
-  Should the frame ever fail to join your WiFi, its [setup hotspot](/guide/settings#setup-hotspot)
-  uses a name and password it makes up and draws on the panel.
+  Should the frame ever fail to join your WiFi, it raises its [setup hotspot](#wifi-setup) with a
+  name and password it makes up and draws on the panel.
 - **Build it in [FrameOS Cloud](/guide/cloud#sd-card-image-raspberry-pi)**: the same, but the
   image is assembled in your browser and the frame enrolls with your cloud account on first boot.
 - **Download a generic image** from the
   [latest release](https://github.com/FrameOS/frameos/releases) (look for
   `frameos-*-raspberry-pi-64-buildroot.img.gz` and its siblings). On first boot the frame starts a
-  WiFi hotspot called `FrameOS-XXXX` (password `frame1234`; the panel shows both). Join it from your phone, enter your WiFi credentials
-  in the setup page that opens, and the frame connects to your network. Generic images ship with
+  WiFi hotspot called `FrameOS-XXXX` with the password `frame1234` (the panel shows both). Join it
+  from your phone and the setup page opens by itself - if it doesn't, browse to
+  `http://10.42.0.1:8787/` - then give the frame your WiFi
+  ([step by step below](#wifi-setup)). Generic images ship with
   no [FrameOS Remote](/guide/remote) and no root password, since there is no backend to talk to yet;
   **Adopt frame** in the backend turns a running generic-image frame into a managed one over the
   frame's own admin API - scenes, settings, assets, restart, reboot and the frame's signed
@@ -81,13 +83,64 @@ your SD card on first boot.
 On first boot an HDMI frame shows its progress on screen - "Checking network…", then
 "Network connected. Loading scenes…" - and any frame without scenes shows the FrameOS status
 screen: name, display and resolution, IP address, a live clock with its time zone, who manages
-it, the frame's URL and, once you press one, the last GPIO button.
+it, the frame's URL and, once you press one, the last GPIO button. A frame with no WiFi it can
+join shows how to reach its [setup hotspot](#wifi-setup) instead.
 
 SD-image frames can also **upgrade themselves in place**: the frame downloads a new release,
 verifies its signature against a key baked into the build, swaps it in and restarts (rebooting
 only when the new release needs it) - no re-flashing, no SSH. Every update also
 prunes old releases until there is room for the next one, and the backend or cloud warns
 *No room for the next FrameOS update* when there still isn't.
+
+### Setting up WiFi from your phone [#wifi-setup]
+
+A Pi that boots with no WiFi it can join - a generic image on its first boot, or a frame whose
+network is gone or has a new password - raises a setup hotspot of its own and draws the way in on
+its panel: the hotspot's name and password, a QR code that joins it, and a second QR code that
+opens the setup page.
+
+1. **Join the hotspot** from your phone or laptop. It's called `FrameOS-XXXX`, after the last four
+   characters of the frame's WiFi MAC address. Generic release images and
+   [FrameOS Cloud](/guide/cloud#sd-card-image-raspberry-pi) cards use the password `frame1234`; an
+   image the backend generated makes up a 10-character password for its frame. Either way the
+   panel shows it. If your phone warns that the network has no internet, choose to stay
+   connected - it has none, on purpose.
+2. **Open the setup page.** Most phones open it by themselves, the way a hotel WiFi login does. If
+   yours doesn't, scan the second QR code, or open **`http://10.42.0.1:8787/`** in a browser while
+   you're still on the hotspot - the panel prints that address too.
+3. **Fill in the form:**
+   - **WiFi** - your network, picked from the ones the frame can see (**Reload** scans again), and
+     its password;
+   - **Frame** - a hostname, which is where you'll find the frame afterwards
+     (`http://<hostname>.local:8787/`), and the time zone, preselected from your phone;
+   - **Display** - the driver for your panel (every driver is in the image) and any extras it
+     asks for, such as VCOM for an IT8951 panel;
+   - **Admin access** - a user and password for the frame's own
+     [admin page](/guide/standalone#3-open-the-admin-page);
+   - **Manage via** - **Nothing (standalone)** for a [standalone frame](/guide/standalone),
+     **FrameOS Cloud** to [enroll it with your account](/guide/cloud) (a claim code, or leave it
+     empty and the frame shows a link code once it's online), or **Self-hosted backend** with the
+     [backend's](/guide/backend) address. You can change your mind later from the admin page.
+4. **Save.** The hotspot goes away now, on purpose: the frame closes it to join your network.
+   Put your phone back on the WiFi you gave the frame. The "Saved!" page names the network the
+   frame is joining, waits for the frame to show up there and opens it. If it doesn't follow - a
+   phone's captive login sheet closes when its network does - open
+   `http://<hostname>.local:8787/` yourself, or the IP address on the panel. A display that needs
+   a reboot to work restarts the frame once by itself after it joins.
+
+If the frame can't join - a mistyped password, say - the hotspot comes back within a minute or so,
+with the same name and password. Join it again: the setup page says what went wrong, with a
+**Try again** link. If the frame gets an address but nothing resolves, its log carries a
+`networkCheck:diagnostics` snapshot (DNS, routes, the DHCP lease) that says why.
+
+The hotspot doesn't wait forever: it closes five minutes after it came up and the frame carries on
+without a network. If it vanishes before you've joined, or before you pressed Save, unplug the
+frame and plug it back in - it raises the hotspot again on every boot that finds no network. The
+time limit, name and password are [settings](/guide/settings#setup-hotspot).
+
+A frame with a touch screen that is already set up - a HyperPixel - doesn't raise the hotspot:
+swipe down from the top and change the WiFi on the frame's own
+[settings page](/guide/settings#on-screen).
 
 ## Option 2: stock Raspberry Pi OS Lite
 
