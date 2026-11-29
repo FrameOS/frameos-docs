@@ -53,29 +53,23 @@ insert the card, power up.
 
 With no WiFi configured, the frame starts a setup hotspot called **`FrameOS-XXXX`** - the last
 four characters of its WiFi MAC address - with the password `frame1234`; the panel shows both.
-Join it from your phone or laptop and
-the setup page opens by itself, the way a hotel WiFi login does; if it doesn't, open
-`http://10.42.0.1:8787/` (the panel shows that address too). The setup page asks for:
+Join it from your phone or laptop and the setup page opens by itself, the way a hotel WiFi login
+does; if it doesn't, open **`http://10.42.0.1:8787/`** (the panel shows that address too). The page
+asks for your WiFi, the display, a hostname, the time zone and an admin password - keep that
+password, it's what you sign in with in the next step. Under **Manage via**, choose
+**Nothing (standalone)**.
 
-- your **WiFi** network and password;
-- the **display** - every driver is in the image, so you pick your panel here, plus rotation and
-  any driver extras (VCOM for an IT8951 panel, for instance);
-- a **name** and an **admin password** for the frame;
-- the **time zone** - preselected from your phone;
-- **Manage via**: choose **Nothing (standalone)**. The other two options enroll the frame with
-  [FrameOS Cloud](/guide/cloud) or point it at a [self-hosted backend](/guide/backend) - you can
-  change your mind later from the admin page.
+Save, and the hotspot goes away - on purpose: the frame closes it to join your network. Put your
+phone back on that network and the "Saved!" page follows the frame there. If the WiFi password
+was wrong, the hotspot comes back within a minute or so. It also closes by itself five minutes
+after it came up: if it vanishes before you're done, unplug the frame and plug it back in. Every field,
+what the panel shows and what to do when something goes wrong:
+[Setting up WiFi from your phone](/guide/raspberry#wifi-setup).
 
-Save, and the Pi joins your network: the "Saved!" page names the network it is joining, waits for
-the frame to show up on your LAN and opens it there. If the WiFi password was wrong, the frame keeps trying for
-about 90 seconds before the setup hotspot comes back. On HDMI you watch it happen: the FrameOS status screen draws
-the boot steps as they go ("Checking network…", "Network connected. Loading scenes…"). E-ink
-panels get the same screen once the frame is up: its name, display and resolution, IP address and
-whether the internet is reachable, a clock and time zone, how it is managed (*standalone*), and the
-frame's URL - as `<hostname>.local` and as a plain IP, plus a `/?k=…` access link while the frame
-has no admin login yet. If the frame gets an
-address but nothing resolves, the log carries a `networkCheck:diagnostics` snapshot (DNS, routes,
-the DHCP lease) that says why.
+Once it's online, the panel shows the FrameOS status screen: the frame's name, display and
+resolution, IP address and whether the internet is reachable, a clock and time zone, how it is
+managed (*standalone*), and the frame's URL - as `<hostname>.local` and as a plain IP, plus a
+`/?k=…` access link while the frame has no admin login yet.
 
 ## 3. Open the admin page
 
