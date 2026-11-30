@@ -5,7 +5,7 @@ description: Run FrameOS on an ESP32-S3 microcontroller - flash from the browser
 
 FrameOS runs on **ESP32-S3 microcontrollers** - no Linux, no SD card, no SSH. The backend,
 [FrameOS Cloud](/guide/cloud#flash-an-esp32-from-the-browser) or
-[flash.frameos.net](#standalone) flashes a firmware image over USB straight from the browser, and
+[flash.frameos.net](/guide/flasher) flashes a firmware image over USB straight from the browser, and
 from then on the device renders its scenes **itself**, drives the panel, and - with a backend or
 the cloud - fetches new scenes over WiFi and updates its own firmware over the air.
 
@@ -54,7 +54,7 @@ do is a short, specific list - it's [at the bottom of this page](#what-it-cannot
   [2.01" watch](/devices/elecrow-crowpanel-2in01-watch) - or no display at all.
   The 12.48" panels use a different controller stack and still need a Pi.
 - **The [backend](/guide/backend)**, [FrameOS Cloud](/guide/cloud) or
-  [flash.frameos.net](#standalone), to flash the board. Nothing is compiled: all three write the signed
+  [flash.frameos.net](/guide/flasher), to flash the board. Nothing is compiled: all three write the signed
   [release](https://github.com/FrameOS/frameos/releases) image for your chip and flash size, then
   configure the board over USB.
 
@@ -125,7 +125,7 @@ Boards people ask about that FrameOS can't drive yet. Each has a device page say
    WiFi. Nothing is compiled, so a first flash takes about a minute. This uses Web Serial, so it works
    in Chrome and Edge, on `https://` or `localhost`. A backend served over plain `http://` from
    another machine (the Home Assistant add-on behind ingress, for instance) has no Web Serial, so
-   its **Connect over USB** card opens [flash.frameos.net](https://flash.frameos.net/) in a window
+   its **Connect over USB** card opens [flash.frameos.net](/guide/flasher#backend) in a window
    and hands it the frame: the image still comes from your backend, and the progress and the USB
    log come back to the frame's Logs panel. Every browser flasher checks the image against the
    FrameOS release signature before it writes a byte. Either USB port a board offers works: the chip's own
@@ -171,6 +171,7 @@ restart, and a firmware update that keeps every setting - a standalone board has
 to update it over the air. The ESP32-C3 boards aren't on it: they need a backend or
 [FrameOS Cloud](/guide/cloud#flash-an-esp32-from-the-browser) to render for them. The page counts,
 anonymously, how often it's opened and how flashes end; nothing is kept on your computer.
+[The flasher](/guide/flasher) walks through every step of the page.
 
 ### Provisioning by hand
 

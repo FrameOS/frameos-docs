@@ -1,0 +1,198 @@
+---
+title: The flasher
+description: flash.frameos.net installs FrameOS on an ESP32 frame from your browser, over a USB cable - a standalone frame with no account, or a frame for a backend you host.
+---
+
+[flash.frameos.net](https://flash.frameos.net/) installs FrameOS on an ESP32 frame from your
+browser, over a USB cable. There's no account and nothing to install. It does three jobs:
+
+- **[Set up a standalone frame](#standalone)** - an ESP32-S3 that runs by itself, with no backend
+  and no account. You pick the board, a name, your WiFi and the scenes to start with.
+- **[Set up a frame for your own backend](#backend)** - when the
+  [self-hosted backend](/guide/backend) can't reach USB itself (it's served over plain `http://`,
+  for example), or the board is plugged into a different computer.
+- **[Look after a board later](#board-tools)** - its USB log, a new WiFi network, a restart, and a
+  firmware update that keeps its settings and scenes.
+
+The flasher only writes official FrameOS [releases](https://github.com/FrameOS/frameos/releases).
+Your browser checks each image against the FrameOS release signature before it writes anything.
+Nothing is compiled, so a flash takes about a minute, plus however long the scenes take to copy.
+
+## What you need
+
+- **Chrome or Edge on a computer.** The flasher uses Web Serial, which Firefox, Safari and phones
+  don't have. If the page is embedded in another page, open it in a tab of its own.
+- **A USB data cable.** Some cables only carry power. If the browser's port list stays empty,
+  try another cable. Either USB port a board has will work: the chip's own *USB JTAG/serial debug
+  unit*, or a *USB Single Serial* bridge like the CH340 on the Seeed reTerminals.
+- **The board.** For a standalone frame it has to be an **ESP32-S3 with PSRAM**: one of the
+  [supported boards](/guide/esp32#supported-boards), or any S3 wired to a supported panel.
+
+<Callout title="ESP32-C3 boards and Inky Frames">
+  These aren't in the standalone board list, because they can't draw their own scenes. Something
+  else renders for them: a [self-hosted backend](/guide/backend), or for an ESP32-C3,
+  [FrameOS Cloud](/guide/cloud#limits) on a paid plan. With a backend, the flasher is still how
+  you get the frame onto the board - see [below](#backend). FrameOS Cloud has its own
+  [browser flasher](/guide/cloud#flash-an-esp32-from-the-browser).
+</Callout>
+
+## A standalone frame [#standalone]
+
+The **Set up a standalone frame** card is for an ESP32-S3 that runs by itself, with no backend or
+account. It shows the scenes you picked, keeps working without internet, and can add more scenes
+later from the [Scene store](/guide/scene-store) scene on the frame itself.
+
+1. **Board.** Pick your board from the list. Each entry is a FrameOS hardware preset, so it fills
+   in the panel, pins, buttons, battery and rotation for you. For any other S3 board, choose
+   **Other ESP32-S3 board (pick the panel)**, then pick the panel. Under **Pins**, list each GPIO
+   (`rst=5,dc=4,cs=3,cs2=-1,busy=6,sck=7,mosi=9,pwr=-1`), or leave it empty for the Seeed XIAO
+   ESP32-S3 wiring. A board that takes different panels (the
+   [EE04/EE05](/devices/seeed-xiao-epaper-ee04), for example) also asks which panel is plugged in.
+2. **Name.** The frame shows up on your network under a hostname made from this name. The page
+   shows you which one.
+3. **WiFi network** and **password.** On a board with a touch screen you can also set the WiFi on
+   the frame later: swipe down from the top, then tap the gear.
+4. **Time zone.** This is filled in from your browser. To change it, type an IANA name like
+   `Europe/Brussels`.
+5. **Scenes to start with.** See [the next section](#scenes).
+6. Click **Flash FrameOS & set it up** and choose the board's port in the browser's prompt.
+
+The page installs the latest signed release, sends the settings and WiFi over the console, then
+sends the scenes. On its first start the board prepares its storage, which can take a few minutes.
+**Keep it plugged in until the page says it's done.** The board then joins your WiFi and shows
+your scenes.
+
+A link to `https://flash.frameos.net/?board=<preset>` opens the page with that board already
+picked.
+
+### The scenes to start with [#scenes]
+
+The list holds every sample scene a standalone ESP32 can run. Scenes that need a Raspberry Pi
+(video, a shell, a Chromium screenshot) are left out, and so are scenes that need an account's API
+key. Each scene has its picture, its size, and a note when it wants a fast screen, touch or keys.
+The list is grouped by category, with a tickbox per category, and you can search it. A picture
+links to the scene's page on the Scene store.
+
+The buttons above the list tick a set for you:
+
+| Set | What it picks |
+| --- | --- |
+| **A few to start** | The Scene store, a clock, the weather and a few tools |
+| **Interactive LCD scenes** | Scenes you tap, type into or play: games, tools and animations |
+| **Best for e-paper** | Scenes that change slowly: clocks, calendars, weather, photos and art |
+| **Everything** | Every scene that runs on this board |
+| **Only the Scene store** | Nothing else - install scenes later from the frame itself |
+
+These are only suggestions: any scene goes on any panel. A set fills the board while there's room
+and says how many scenes didn't fit. If you tick more by hand than the board can hold, the page
+tells you before it flashes. It counts the number of scenes (up to 256) and the storage they take
+(about 70% of the board's scene partition, so roughly 1&nbsp;MB on 8&nbsp;MB of flash and much
+more on 16 or 32&nbsp;MB). The line above the search adds it up for you: how many scenes, how big,
+how much room the board has, and roughly how long they take to copy. Scenes go over the cable
+compressed and in batches. Every sample at once - a hundred-odd scenes - takes about five minutes
+on a reTerminal Sticky.
+
+The **Scene store** is always included and can't be unticked: it's how the frame installs more
+scenes on its own.
+
+**Layout** picks the [layout](/guide/scenes#layouts) every scene wears, each shown with its picture:
+*No layout*, the layouts *Made for this board*, the *Desktops* and the *Full screen* ones. The
+reTerminal Sticky starts on its own layout and the reTerminal E1001 to E1004 on *reTerminal*; other
+boards start with no layout.
+
+A board you tap opens on the [scene switcher](/guide/scenes#input). A board with keys starts on
+the first scene you picked (other than the Scene store).
+
+### Afterwards
+
+A standalone ESP32 has no admin page and no backend to update it over the air. To manage it:
+
+- **More scenes**: open the Scene store scene on the frame.
+- **New WiFi or a firmware update**: plug it back in and use the [board tools](#board-tools) on
+  the same page.
+- **Hand it to a backend or the cloud**: a touch board's settings page can link it later
+  ([Link to backend / Link to cloud](/guide/settings#connect-from-the-frame)).
+
+## A frame for your own backend [#backend]
+
+The [self-hosted backend](/guide/backend) has its own USB flasher on each ESP32 frame's
+**Connect over USB** card. It only works where the browser offers Web Serial: Chrome or Edge, on
+`https://` or `localhost`. A backend on plain `http://` from another machine - say
+`http://192.168.1.10:8989`, or the [Home Assistant add-on](/guide/backend#home-assistant-add-on) behind ingress - can't
+talk to USB. The flasher does that part for it, in two ways.
+
+### From the backend, in a window
+
+On such a page the frame's USB card offers **Flash FrameOS & set up this frame**, **Update
+firmware, keep settings** and **Apply frame settings** - each done by flash.frameos.net in a window
+of its own:
+
+1. Click the button on the frame's USB card. flash.frameos.net opens in a new window and asks your
+   backend for this frame's setup.
+2. The window shows what it got: the frame's name and ID, the backend address the board will use,
+   the board, the WiFi network, and how many scenes and settings. If the backend address isn't the
+   one the page came from, the flasher says so. That's fine when the frame reaches your backend by
+   another address. If you didn't expect it, stop there.
+3. Click the button and choose the board's port. Nothing is written before that.
+
+The firmware image comes from **your backend**, so the board gets the release your backend
+expects. The flasher still checks its signature. Progress and the USB log flow back into the
+frame's **Logs** panel, and the backend marks the deploy done when the scenes are in. Keep the
+backend's tab open until the flash is done.
+
+For a [Pico](/guide/pico) frame, the button is **Apply settings with flash.frameos.net**. A Pico
+can't be flashed from the browser: copy the `.uf2` onto its BOOTSEL drive first, then plug it in
+and send its settings this way.
+
+### With a setup file, on another computer
+
+When the board is plugged into a different computer than the one you use for the backend:
+
+1. On the frame's USB card in the backend, click **Download setup file**. You get a
+   `.frameos-setup.json` file with the frame's settings, WiFi and scenes.
+2. On the computer with the board, open [flash.frameos.net](https://flash.frameos.net/) and drop the
+   file on **Set up a frame from your FrameOS backend** (or click **Choose the file**).
+3. Check the details, then click **Flash FrameOS & set up** for a blank board, or **Only send
+   settings (FrameOS is already installed)**.
+
+The file is only read in that browser, and its settings go straight to the board over the cable.
+**It contains the frame's API key and WiFi password**, so keep it to yourself and delete it when
+you're done.
+
+## Board tools [#board-tools]
+
+The **Board tools** card is for a board that already runs FrameOS, however it was set up:
+
+- **Connect to a board** streams the board's **USB log** into the page. That's the first place to
+  look when a frame doesn't come up.
+- **Wi-Fi network**, **Password** and **Set Wi-Fi** move the board to another network.
+- **Restart** restarts the board.
+- **Update firmware, keep settings** writes the latest signed release around the board's settings,
+  so its WiFi, scenes and everything else stay. This is how a standalone ESP32 gets new firmware.
+  A frame with a backend or [FrameOS Cloud](/guide/cloud) also updates
+  [over the air](/guide/esp32).
+
+## Privacy
+
+Your settings and WiFi password go straight from the page to the board over the cable. They're
+never uploaded. The page counts visits and flashes so we know how often flashes fail and on which
+boards, without cookies and without anything that identifies you. It never records a frame's name,
+a WiFi network, a backend's address or a scene. The details are in the
+[privacy policy](https://cloud.frameos.net/legal/privacy), and the page's source is in the
+[FrameOS repository](https://github.com/FrameOS/frameos).
+
+## When it doesn't work
+
+- **"This browser cannot talk to USB devices"**: use Chrome or Edge on a computer.
+- **"This page cannot use USB here"**: the page is inside another page. Open it in a tab of its
+  own.
+- **The board isn't in the port list**: try another cable (a data cable, not a charge-only one)
+  and another USB port. Close anything else that has the port open, like a serial monitor, the
+  backend's own USB card, or a second flasher tab. A board that stays silent can be put in download
+  mode: hold **BOOT**, tap **RESET**, release **BOOT**, then try again.
+- **It flashed but never joined the WiFi**: open **Board tools**, click **Connect to a board** and
+  read the USB log. The network has to be 2.4&nbsp;GHz WPA2 or WPA3, and a WPA1-only (TKIP) network
+  won't connect. Use **Set Wi-Fi** to try again without reflashing.
+- **Flashing by hand**: every release has an image per chip and flash size, and `esptool.py`
+  writes it the same way ([how](/guide/esp32#flash-the-device)). Set it up afterwards from the
+  [captive portal or the serial console](/guide/esp32#provisioning-by-hand).
