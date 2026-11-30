@@ -42,7 +42,7 @@ Pick the **Waveshare ESP32-S3-Touch-AMOLED-1.75** hardware preset
   push is stored.
 - **Touch** reaches scenes as taps, drags, swipes and pointer events
   ([input events](/guide/scenes#input)), and a swipe in from the rim is the frame's: up for the
-  scene switcher, down for the scene's settings, left and right for back and forward.
+  scene switcher, down for the frame's settings, left and right for back and forward.
 - **Two keys** ([button standard](/guide/buttons)): PWR pressed turns the screen off
   or on, held it opens the scene switcher; BOOT held is the [voice chat](/guide/esp32#voice-chat)
   key.
@@ -50,7 +50,10 @@ Pick the **Waveshare ESP32-S3-Touch-AMOLED-1.75** hardware preset
   lowers it after a while without a touch or a key; the frame's own page has a Brightness bar too
   ([settings](/guide/settings#power-and-battery)).
 - **A touch wakes it** from deep sleep, like a key.
-- **The accelerometer** answers on the console (`imu`) and in the frame's hardware reports.
+- **The accelerometer**: **Auto-rotate** turns the picture upright as you turn the board, and
+  scenes hear tilts, flicks, shakes and which way up it lies. *Sand* runs at 18 frames a second on
+  the round glass and *Marble maze* at 24, and *Spirit level* and *Oracle ball* are made for it too
+  ([accelerometer](/guide/esp32#accelerometer)). `imu` on the console prints the reading.
 
 ## Not tried yet
 
@@ -64,7 +67,7 @@ on the board yet, so the voice chat on BOOT is untested.
 2. Choose **ESP32-S3**, select the **Waveshare ESP32-S3-Touch-AMOLED-1.75** preset, and enter your
    WiFi details.
 3. Flash it over USB from the browser. A touch board sets up on its own screen: swipe down from
-   the top, tap the gear, and join a WiFi network there.
+   the top and join a WiFi network under **Wi-Fi**.
 4. Install scenes as usual - they sync over WiFi, and the device updates itself over the air.
 
 ## Status

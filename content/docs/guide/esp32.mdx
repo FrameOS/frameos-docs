@@ -223,9 +223,10 @@ deep-sleeping frame starts every render with fresh ones. So a module variable ma
 survive to the next render - keep values in scene state or `frameos.remember()`
 ([JavaScript apps](/guide/apps#javascript-apps)).
 
-Scenes are stored one file per scene, so a frame can hold many of them - up to 128, as many bytes
-as its storage partition has room for (a reTerminal Sticky holds about a hundred) - while keeping
-only the active one parsed in memory. A big set from the cloud arrives in parts, and the scene on
+Scenes are stored one file per scene, so a frame can hold many of them - up to 256, as many bytes
+as its storage partition has room for - while keeping only the active one parsed in memory, and the
+scene list on the frame builds only the tiles near what it shows, so 256 scenes open it as quickly
+as a screenful. A big set from the cloud arrives in parts, and the scene on
 the panel stays until the last one is in. Each one is added, replaced or
 removed on its own: the backend and the cloud send only what changed, so a push that changed one
 scene of twenty writes one, and **Push & activate** has it on an awake frame's screen in a second or
@@ -333,8 +334,11 @@ their drawn size, as on a Pi.
   it stopped at, every failure says what it was (`timeout`, `closed`, `http 404`…) and at which
   byte, and the verdict reaches the backend or cloud even though the board restarts right after.
   An update waits for a render in progress rather than fighting it for
-  WiFi and memory, and the image must carry the version its signature was made for. (The
-  4&nbsp;MB flash profile has no OTA slot; those boards update over USB.)
+  WiFi and memory, and the image must carry the version its signature was made for. A release
+  that migrates something can be declared a required stop: a frame further behind installs that
+  release first and the next update takes it the rest of the way, and both control planes say so
+  before you press Update. (The 4&nbsp;MB flash profile has no OTA slot; those boards update over
+  USB.)
 - **Deploys and update progress**: the backend's deploy drawer has three buttons for an ESP32 -
   **Deploy scenes & settings**, **Deploy new firmware** and **Deploy both** - and both control
   planes show a running update on the frame's card: *updating firmware 42%*, *rebooting into
@@ -351,18 +355,17 @@ their drawn size, as on a Pi.
   route except `/ping` needs the frame's API key or its admin login; firmware
   before 2026.10.21 answered a request without them with *Authentication required* but still
   carried it out, so update a frame on an older release.
-- **Settings on the frame itself**: on a touch board, the scene settings you swipe down for have a
-  gear that opens the frame's own page - the Wi-Fi network (with a scan and *Other network…*) and
-  its password (an eye beside it shows what you typed), the rotation, the
-  [scale](/guide/settings#render-scale), the date and time when it's offline, the battery and the
-  signal, **Check for updates** and **Install update**, **Update scenes** when the store has newer
-  versions of the frame's scenes, **Tap and click sounds**, **Brightness** on a screen that can dim
-  and, on a frame that deep-sleeps, **Stay awake after a press or tap**, and **Render again**,
-  **Restart FrameOS** and **Reboot**. **Service keys** opens a page for the keys the apps use -
-  OpenAI, Unsplash, Home Assistant, Immich, GitHub - typed on the frame itself, and an **About**
-  card at the end says what the frame runs on: chip, board, display, memory, storage, uptime, its
-  network and who manages it.
-  A frame nobody manages yet adds **Link to cloud** and **Link to backend**
+- **Settings on the frame itself**: on a touch board a swipe down from the top opens the frame's
+  own page, a list as on a phone: **Render again**, **Restart FrameOS** and **Reboot**, then
+  **Current scene** (the scene's own settings) and a row each for **Wi-Fi** (with a scan and
+  *Other network…*), [Bluetooth](#bluetooth), **Display** (the rotation, auto-rotate, the
+  [scale](/guide/settings#render-scale), brightness), **Layout**, **Sounds**, **Power** (the
+  battery and **Stay awake after a press or tap**), **Date and time** when it's offline,
+  **Updates** (**Check for updates**, **Install update** and **Update scenes**), **Managed by**,
+  **Service keys** - the keys the apps use, typed on the frame itself - and **About**, what the
+  frame runs on ([every section](/guide/settings#on-screen)). On a board of keys, Home held opens
+  the scene's settings and their gear the frame's page. A frame nobody manages yet offers
+  **Link to cloud** and **Link to backend** under Managed by
   ([connecting from the frame](/guide/settings#connect-from-the-frame)); a managed one has
   **Unlink**. An update installed there gets the same
   signature checks as one from the backend or the cloud. A frame you change there tells its
@@ -398,6 +401,12 @@ their drawn size, as on a Pi.
   PhotoPainter and 13.3E6 play the same notes on their speaker, and the CrowPanel 2.01" watch on its
   vibration motor. **Tap and click sounds** set to
   *Silent* mutes the clicks and the loading chirp on any board that makes them.
+- **Sounds from scenes**: a scene can play notes of its own with `frameos.tone()` - the frame's
+  chime, one note or a short tune ([details](/guide/apps#javascript-apps)) - for a reminder it was
+  asked for: the *To-do* sample chimes when a to-do is due and the *Medication reminder* at each
+  dose. **Tap and click sounds** doesn't mute them, a frame about to deep-sleep waits for the tune
+  to end, and a board [rendered on the server](#render-on-server) plays the notes that come with
+  its picture.
 - **Status LED**: the reTerminal E-series' green LED lights with every note the buzzer plays, so a
   frame with its buzzer switched off still shows a press, and it stays lit while the
   [voice chat](#voice-chat) listens. **Status LED GPIO** sits next to the
@@ -417,8 +426,9 @@ crown and knob included. A key pressed on a dark screen only turns it on, as a t
 
 **Settings → Button actions** says what a press does on this frame, whatever scene is showing:
 the next or previous scene, a render, a particular scene, the display on or off, the
-[voice chat](#voice-chat), the scene switcher or scene settings, or Back and Forward, on both
-control planes. On a touch screen an edge swipe can be bound the same way. A press bound there
+[voice chat](#voice-chat), the scene switcher, the scene's or the frame's settings, a
+[screen lock](/guide/buttons#screen-lock), or Back and Forward, on both control planes, and on a
+frame with an [accelerometer](#accelerometer) a flick, a tilt or a shake can be bound like a key. On a touch screen an edge swipe can be bound the same way. A press bound there
 never reaches the scene. A row can also be a double or triple press, and only a key bound that way
 waits for the next press. A board whose map nobody changed follows its preset, so a firmware
 update brings the newest map with it; a map you changed is kept. A scene
@@ -455,7 +465,7 @@ knows what the last sentence did. A sentence can be up to 30 seconds long.
 - **Which key**: the Action key held ([Buttons](/guide/buttons)), or any
   [button action](#button-actions) set to *Voice chat*, always on a long press - the frame listens
   while the key is held and stops when it's let go. Hold another key with it and it's not the voice
-  chat: two keys together are Back.
+  chat: two keys together are Back (on the Sticky, nothing).
 - **What it may do**: four switches under **Settings → Buzzer, LED and microphone → Voice chat
   may**: *Change settings*, *Use installed scenes*, *Create new scenes* and *Access photo albums*,
   all on until you switch one off, so "show a picture of a chicken" works out of the box. A picture or scene made by voice lands on the
@@ -488,9 +498,10 @@ Elecrow's CrowPanels - the [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in
   `pointerMove`, `pointerUp`, `tap`, `doubleTap`, `longPress` and `swipe` events a Pi's
   touchscreen sends ([details](/guide/scenes#input)), and two fingers on the E1003 or the Sticky
   make a `pinch`. A swipe in from the screen's edge is the
-  frame's: out of the box on every touch board it's the
-  [scene switcher, the scene settings, back and forward](/guide/scenes#input), or whichever
-  [button action](#button-actions) you bind. A touch on a dark screen only turns it on. Build touch
+  frame's when it's quick and long - a fifth of the screen within a third of a second - and out of
+  the box on every touch board it's the
+  [scene switcher, the frame's settings, back and forward](/guide/scenes#input), or whichever
+  [button action](#button-actions) you bind. A slow stroke from the edge stays the scene's. A touch on a dark screen only turns it on. Build touch
   interfaces with [JSX and Tailwind classes](/guide/apps#jsx-uis), which have fields with a keyboard
   on the screen: on the SenseCAP Indicator a tap on a JSX home panel is back on the glass in about
   85&nbsp;ms, and the element under your finger is shaded the moment it lands, before the scene
@@ -541,6 +552,49 @@ Elecrow's CrowPanels - the [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in
   as WiFi is up rather than waiting for the clock. A frame whose setup hotspot is up shows a QR
   code your phone joins it with, and the password and address under it.
 
+## Bluetooth keyboards and mice [#bluetooth]
+
+An ESP32-S3 frame takes Bluetooth LE keyboards and mice. It's off by default: switch it on under
+**Bluetooth** on the frame's own page, or with `set bluetooth 1` on the console, with no restart
+either way. **Pair a keyboard or mouse** listens for a minute and lists the keyboards and mice it
+hears, each with its own **Pair**. A paired one comes back by itself when it wakes, **Forget**
+removes it, and a keyboard and a mouse can be connected at once. Keys reach scenes as `keyDown`,
+`keyUp` and `textInput`, as on a Pi, so the fields of a [JSX UI](/guide/apps#jsx-uis), the
+*Writing* and *Code editor* samples and the desktops' shortcuts all work. The mouse is a pointer,
+with a cursor drawn on an RGB LCD like the SenseCAP Indicator's.
+
+Keys are read as a US keyboard unless the frame's storage has a `keyboard.json` at its top, such
+as `{"inherits": "us", "keys": {"KeyY": ["z", "Z"], "KeyZ": ["y", "Y"]}}` - each key's unshifted,
+shifted and AltGr character, everything it doesn't list as on a US keyboard. On the console, `bt`
+lists the paired devices, `bt pair` and `bt connect <address>` pair one, and `bt forget` forgets
+them. The ESP32-C3 has no Bluetooth support.
+
+FrameOS isn't a Bluetooth-qualified product. If you sell hardware with FrameOS and Bluetooth
+switched on, qualifying it and the radio approvals of your market are yours to do.
+
+## The accelerometer [#accelerometer]
+
+The [reTerminal Sticky](/devices/seeed-reterminal-sticky) and the round
+[Waveshare AMOLED 1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) have an accelerometer, and
+FrameOS reads it:
+
+- **Auto-rotate**, in the frame's settings and under Display on its own page, turns the picture to
+  stand upright as you turn the frame, at once and without a restart.
+- **Gestures**: a `tilt` (tipped to one side and held), a `flick` (tipped and straight back, like
+  turning a page), a `shake`, and an `orientation` when the frame comes to rest standing on a side
+  or lying face up or down. Scenes hear them like any [input](/guide/scenes#input), and
+  [button actions](#button-actions) or a scene's **Map buttons** bind them like keys - a flick to
+  the right as a page forward, face down to turn the screen off.
+- **In scenes**: `frameos.accelerometer()` says which way is down
+  ([details](/guide/apps#javascript-apps)). The *Sand*, *Spirit level*, *Oracle ball* and
+  *Marble maze* samples and 2048's tilting are made for it - on the AMOLED, sand runs at 18 frames
+  a second and the marble at 24 - and each plays by touch, keys or buttons on a frame without one.
+  The [store](/guide/scene-store) tags such scenes **Accelerometer** and puts them first on a frame
+  that has one.
+
+`imu` on the console prints the reading, and `set imu_axes` fixes a board whose axes are mapped
+wrong. The accelerometer sleeps while the frame deep-sleeps.
+
 ## Battery and deep sleep [#power]
 
 This is where a microcontroller frame beats a Pi. Configure it under the frame's **Power**
@@ -572,8 +626,10 @@ someone has it in hand.
 
 **It shows that it sleeps.** On e-paper with a fast refresh - the Sticky and the E1003 - a frame
 going to sleep puts a small moon in the top-right corner. A tap or a key that wakes it turns the
-moon into a loading ring at once, with a quiet chirp, until the scene is up: about nine seconds on
-a Sticky.
+moon into a loading ring at once, with a quiet chirp, until the scene is up: about three seconds on
+a Sticky. A wake doesn't find out again what the chip knew when it went to sleep: it skips checking
+the firmware image and probing the touch glass, rejoins the access point it was on, on its channel,
+in about a tenth of a second instead of scanning, and loads the scene while WiFi joins.
 
 **Buttons wake the frame.** Every GPIO button on a wake-capable pin is armed as a wake source
 next to the timer, and so is the touch glass where the board keeps its touch controller powered

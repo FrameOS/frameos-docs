@@ -159,6 +159,17 @@ own, but `globalThis` is the scene's, so don't park values there.
 The browser preview behaves like an ESP32 when its memory limit is set to an ESP32
 board, so the difference shows up before you deploy.
 
+**Sounds and motion.** `frameos.tone()` sounds the frame's buzzer: the frame's chime with no
+arguments, `frameos.tone(880, 300)` one note, `frameos.tone([[2093, 120], [0, 60], [3136, 240]])`
+up to 16 notes with 0&nbsp;Hz a rest. It plays on the reTerminals and the Sticky, the
+PhotoPainter's speaker, in the browser preview, and on a board its control plane renders for; it
+answers `false` where nothing plays it, as on a Pi, and `app.frame.tone` says so beforehand. Sound
+once for something the person asked for - a due time, a timer - and remember that it rang, since a
+scene renders again on every tap. On a frame with an [accelerometer](/guide/esp32#accelerometer),
+`frameos.accelerometer()` answers which way is down, in g along the picture (`{x: 0, y: 1, z: 0}`
+upright) and `app.frame.accelerometer` is true; elsewhere it's `null`, so offer touch or keys too.
+For a gesture, listen for the `tilt`, `flick`, `shake` and `orientation` events instead.
+
 `console.log()` (and `info`, `warn`, `error`) writes to the frame's log. A `get()` that throws
 fails its node the way a built-in app does: the message is painted where the image would be, and
 nothing is cached. A file named `<name>.test.ts` among an app's sources is a test: the editor runs
@@ -213,7 +224,9 @@ export function get(app: FrameOSApp) {
   and `portrait:` / `landscape:` variants, which follow the size of the image being drawn.
 - **Handlers**: `onClick`, `onDoubleClick`, `onLongPress`, `onPointerDown`, `onPointerUp`,
   `onPointerMove`, `onSwipe` and `onPinch` run on a touch screen's or a mouse's events, and the frame renders
-  again after each - unless a pointer handler returns `false`, which asks for no render. A
+  again after each - unless a pointer handler returns `false`, which asks for no render. A press
+  lost without its release reaches `onPointerUp` with `e.type` `"pointerCancel"`, so a drag always
+  lets go. A
   `pointerMove` that stands for several moves the frame was too busy to send one by one carries
   where the finger passed in `e.points`, so a drawing keeps every point of a stroke. An event says where the pointer is in its element (`localX`, `localY`) and
   how big the element is (`width`, `height`), so `e.localX / e.width` is how far

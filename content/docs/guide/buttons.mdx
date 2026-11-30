@@ -34,11 +34,14 @@ Most boards don't have all five, so the missing ones are covered like this:
 
 - **No Back key**: press **two keys together** - any two. Press and let go is Back; hold them for
   a second and it's Home. Nobody presses two keys at once by accident, so this never gets in the
-  way of anything else.
+  way of anything else. (The reTerminal Sticky is the exception: its keys sit under one thumb, so
+  its UP and DOWN held are the [screen lock](#screen-lock) and the swipes are its Back.)
 - **No microphone**: **Action held** is Home.
 - **A touch screen**: swipe in from the left edge for back, from the right for forward, up from
-  the bottom for Home, and down from the top for the scene's settings. The keys on a touch board
-  do what touch can't: the screen and the voice chat.
+  the bottom for Home, and down from the top for the frame's settings, whose first row is the
+  scene's own. A swipe counts when it's quick and long - a fifth of the screen within a third of a
+  second - so a slow stroke near the edge of a drawing scene stays the scene's. The keys on a touch
+  board do what touch can't: the screen and the voice chat.
 - **Only one key** (a TRMNL, an ESP32-C3 board): press it for the scene, hold it for Home. In
   Home, each press moves to the next tile and holding the key opens the one it's on.
 - **A crown or a knob**: each click is Next or Prev, and pushing it is Action.
@@ -50,7 +53,7 @@ Most boards don't have all five, so the missing ones are covered like this:
 | [reTerminal E1001](/devices/seeed-reterminal-e1001), [E1002](/devices/seeed-reterminal-e1002) | REFRESH (voice chat) | the arrow beside REFRESH / the outer arrow | both arrows together | both arrows held | - |
 | [reTerminal E1003](/devices/seeed-reterminal-e1003) | REFRESH (voice chat) | the arrow beside REFRESH / the outer arrow | both arrows, or swipe in from the left | both arrows held, or swipe up | - |
 | [reTerminal E1004](/devices/seeed-reterminal-e1004) | REFRESH (Home) | RIGHT / LEFT | both arrows together | REFRESH held, or both arrows held | - |
-| [reTerminal Sticky](/devices/seeed-reterminal-sticky) | AI (voice chat) | DOWN / UP | two keys together, or a swipe | two keys held, or swipe up | - |
+| [reTerminal Sticky](/devices/seeed-reterminal-sticky) | AI (voice chat) | DOWN / UP | swipe in from the left | swipe up (UP and DOWN held: the [screen lock](#screen-lock)) | - |
 | [CrowPanel 5.79"](/devices/elecrow-crowpanel-5in79) and [4.2"](/devices/elecrow-crowpanel-4in2) e-paper | OK (Home) | NEXT / PREV | EXIT | HOME, or EXIT held | - |
 | [Waveshare PhotoPainter](/devices/waveshare-esp32-s3-photopainter) | KEY1 (voice chat) | BOOT is Next | KEY1 and BOOT together | both held | - |
 | Seeed XIAO ePaper [EE02](/devices/seeed-xiao-epaper-ee02)-[EE05](/devices/seeed-xiao-epaper-ee05) | KEY2 (Home) | KEY3 / KEY1 | two keys together | two keys held | - |
@@ -83,6 +86,17 @@ keys become up and down. The same rotation turns touch, so a swipe and a key alw
 knob's clockwise stays clockwise, and Action, Back, Home and Screen do the same however the frame
 hangs.
 
+## The screen lock [#screen-lock]
+
+A frame you carry about can be locked, so nothing pressed or touched does anything. On the
+reTerminal Sticky, hold **UP and DOWN** together for a second - one thumb does it - and every
+picture fades half way to white, with a black tab beside each of the two keys and a padlock.
+Keys, taps, swipes and motion do nothing until you hold the same pair again. What comes over the
+API, from the backend or from the cloud still works, and a restart unlocks the frame. On the Sticky
+no other pair of keys does anything: two keys at once are hard to hit with one hand, and the swipes
+are its Back and Home. Any key of any board can be made a screen lock under
+[button actions](#change-what-a-key-does).
+
 ## Change what a key does [#change-what-a-key-does]
 
 **Settings → Button actions** lists what each key does on this frame, whatever scene is showing.
@@ -90,7 +104,14 @@ Change a row, add one or clear it there, on the self-hosted backend, in FrameOS 
 iOS app. Each row is one press or hold of a key, or a swipe on a touch screen. The rows for the
 arrows held and for Back name a key by what it does ("Next key · long press", "Back key") rather
 than by its label, because they follow the frame's rotation and stand for two keys pressed
-together on a board without a Back key. A press bound there never reaches the scene.
+together on a board without a Back key. A press bound there never reaches the scene. Besides
+the scene and frame actions, a row can be **Scene settings**, **Frame settings** (the list of the
+frame's own pages) or **Screen lock**.
+
+On a frame with an accelerometer - the reTerminal Sticky and the round AMOLED - a flick, a tilt
+toward one side, a shake or laying the frame face down can be bound the same way. No preset binds
+one: a motion bound there is taken from every scene, a tilting game included, so a flick that turns
+a reader's pages belongs in that scene's own **Map buttons**.
 
 You can still bind a double or triple press of a key there. Only that key then waits about a
 third of a second after each press to see whether another follows.

@@ -96,8 +96,8 @@ A scene's settings say how it shows up in lists and what it's good for:
   the text around it, so it works on e-paper and in every theme. **Upload SVG** turns an `.svg`
   of filled shapes into that path (strokes and text don't convert), or paste a path in: a solid
   icon from Material Design Icons fits as it is. Every sample scene has one.
-- **Category** - one of the store's: *Photos*, *Art & galleries*, *Clocks & time*, *Calendars &
-  agendas*, *Weather*, *Home & dashboards*, *Games*, *Fun & animations*, *Notes & tools*, *AI &
+- **Category** - one of the store's: *Photos*, *Art & galleries*, *Video*, *Clocks & time*,
+  *Calendars & agendas*, *Weather*, *Transit*, *Home & dashboards*, *Games*, *Fun & animations*, *Notes & tools*, *AI &
   generative*, *Demos & examples* or *System*. The scene keeps the name as text (`"category": "Photos"`).
   The desktops and the scene switcher group their lists of scenes by it, *System* first, and the
   store files a published scene under it. *System* is for the frame's own apps - the Scene store,
@@ -110,9 +110,11 @@ A scene's settings say how it shows up in lists and what it's good for:
 - **Full screen** - the scene wants no layout around it ([full screen](#full-screen)).
 - **Round screens** - whether the scene reads well in a circle ([round screens](#round-screens)).
 - **Opens files** - the kinds of file the scene reads, by extension: `pdf`, `epub`,
-  `txt md json`. The *Files* scene sends a file that isn't a picture to the first scene that names
-  its kind, with the file in the scene's `file` field, and says *Can't open .mp3 files* when none
-  does. The *PDF viewer*, *Books* and *Code editor* samples name theirs.
+  `txt md json`. The *Files* scene sends a file that isn't a picture to the scene that names its
+  kind earliest in its list (the frame's order breaks a tie), with the file in the scene's `file`
+  field, and says *Can't open .mp3 files* when none does. The *PDF viewer*, *Books*, *Writing* and
+  *Code editor* samples name theirs: Writing's `md txt` comes before the Code editor's, so prose
+  opens there.
 
 ## Scenes inside scenes
 
@@ -127,6 +129,10 @@ In a [JSX app](/guide/apps#jsx-uis), `<Scene id="weather" />` does the same insi
 scene of the frame drawn into a box, on its own schedule, with the tag's props as its state, and
 taps on it reach it in its own coordinates. Up to eight fit in one UI, and the scene draws straight
 into its part of the canvas - a dashboard of scene tiles redraws only the tile that's due.
+
+A scene that a split shows stays a tile of its own in the frame's scene lists - the frames home,
+the split picker, the schedule - tagged with what shows it (*In Split screen*, or *In 2 scenes*
+with the names in its tooltip).
 
 ## Layouts [#layouts]
 
@@ -224,7 +230,8 @@ once or has no limit and has a screen of at least 640×480, and one scene elsewh
   put away and brought back, each in its own chrome: a taskbar and Start menu, a Dock and menu bar,
   a Deskbar and Be menu, System 7's pinstriped title bars in black and white, NeXTSTEP's main menu,
   Dock and miniwindows in four greys. Alt+Tab, F11 for full screen, and a gear on each window for
-  that scene's settings. With a mouse on a Pi, the cursor turns into resize arrows over a
+  that scene's settings. On Windows 98 the Windows key, Ctrl+Esc or Alt+F1 opens Start, and the
+  arrows, Home, End and Enter pick from it. With a mouse on a Pi, the cursor turns into resize arrows over a
   window's edges.
 - **Icons** on the desktop of *Windows 98*, *BeOS*, *Classic Mac* and *OS/2 Warp* move: drag on
   bare desktop for a dotted rectangle that picks every icon it touches (Ctrl or Shift adds to what's
@@ -300,7 +307,8 @@ Each edge is timestamped when the frame sees it, so a tap made while an e-ink pa
 seconds refreshing is still a tap, and two of them are still two presses. In the event node,
 the label and pin filters pick from the frame's own buttons.
 
-On a Pi with a touchscreen, a mouse or a keyboard, scenes also hear
+On a Pi with a touchscreen, a mouse or a keyboard - plugged in at boot or later - and on an ESP32
+with a touch screen or a [Bluetooth keyboard or mouse](/guide/esp32#bluetooth), scenes also hear
 `pointerDown`, `pointerMove` and `pointerUp` (one pointer per finger), `wheel`, `keyDown` and
 `keyUp` with the key in the frame's keyboard layout, `textInput`, and the gestures `tap`,
 `doubleTap`, `longPress`, `swipe` and `pinch` (two fingers that moved, as one event when they
@@ -315,8 +323,11 @@ whose shape follows what's under it: a hand on a link or a button, an I-beam ove
 `cursor-*` classes of a [JSX UI](/guide/apps#jsx-uis).
 The touch screens of [ESP32 boards](/guide/esp32#lcd) send the same
 pointer events and gestures. A touch `longPress` is held half a second, as on a phone; a
-button's is a second. A swipe that starts at the very edge of a touch screen is the frame's (`edgeSwipe`) and
-never reaches the scene.
+button's is a second. A swipe that starts at the very edge of a touch screen and moves quickly a
+fifth of the way across it is the frame's (`edgeSwipe`) and never reaches the scene; a slower
+stroke from the edge, or a press held there, is the scene's after all. A frame with an
+[accelerometer](/guide/esp32#accelerometer) also sends `tilt`, `flick`, `shake` and `orientation`
+to a scene that listens for them.
 
 **The keys.** Every board's keys follow one standard
 ([every board's keys](/guide/buttons)): a short press belongs to the scene and a hold
@@ -324,7 +335,8 @@ to the frame. **Action** presses what's highlighted. **Next** and **Prev** walk 
 press, and on a scene with nothing to press they're its `forward` and `back`; held, they switch to
 the next or previous scene. **Back** is `back`, and held it's Home. **Home** opens the scene
 switcher, and held, the scene's settings. **Screen** turns an LCD off and on. A board with no Back
-key gets one from two keys pressed together. Keys that point somewhere follow the frame's rotation,
+key gets one from two keys pressed together, and two keys held together can be a
+[screen lock](/guide/buttons#screen-lock) - UP and DOWN on the Sticky. Keys that point somewhere follow the frame's rotation,
 so Next is towards the right or the bottom of the picture however the frame hangs. A key pressed
 or an edge swiped on a dark screen only turns it on, as a touch does.
 
@@ -336,7 +348,7 @@ edges come bound to the frame:
 | Swipe | What it does |
 | --- | --- |
 | Up from the bottom | The **scene switcher**: every scene on the frame as a tile, in the frame's order. Tap one to show it, or the gear in its header for the settings of the scene you came from, whose own gear is the [frame's page](/guide/settings#on-screen). |
-| Down from the top | The **scene settings**: the public fields of the scene showing, as a form, with a keyboard on the screen. **Save** applies them; **Cancel** or the same swipe goes back as it was. The gear left of **Save** opens the [frame's own settings](/guide/settings#on-screen). |
+| Down from the top | The [frame's own settings](/guide/settings#on-screen): first **Current scene** - the public fields of the scene showing, as a form, with a keyboard on the screen; **Save** applies them and Back goes to the list - then Wi-Fi, Display, Updates and the frame's other pages. The same swipe goes back as it was. |
 | In from the left | `back`, delivered to the scene: the photo or the page before. |
 | In from the right | `forward`, the other way. |
 
@@ -462,11 +474,13 @@ their own.
   your computer. On a desktop it's drawn in that desktop's look. **Reload** lists the folder
   again, and a TF card that can't be read right now says so, with **Try again**, instead of
   looking empty. A file that isn't a picture opens in the scene that reads its kind
-  ([Opens files](#icon)) - a PDF in the PDF viewer, an `.epub` in Books, text in the Code editor -
+  ([Opens files](#icon)) - a PDF in the PDF viewer, an `.epub` in Books, Markdown and text in
+  Writing, code in the Code editor -
   and a video plays on a Pi. Making a folder is a write, so
   it wears the *reads & writes files* tag.
 - **Terminal** is the ESP32 serial console's commands - `help`, `status`, `set`, `wifi`,
-  `wifi-scan`, `render`, `event`, `scenes`, `scene`, `restart`, `reboot` - on the screen, with the
+  `wifi-scan`, `render`, `event`, `scenes`, `scene`, `restart`, `reboot`, `version`, and `about`
+  for the frame page's About card - on the screen, with the
   keyboard on the screen and the last 200 lines kept. It can do what the frame's settings page can
   and nothing more, and wears a red *changes frame settings* tag ([permissions](/guide/apps#permissions)).
 - **Code editor** shows every scene on the frame as files - `scene.json`, each app's files, each
@@ -479,10 +493,20 @@ their own.
   folder of the frame's files instead, as VS Code does - its tree in the explorer and any text file
   in the editor, saved back to the frame. It works only while the
   frame offers its settings page, and wears a red *reads and changes this frame's scenes* tag.
-- **Books** reads the `.epub` books on the frame's card and internal storage: a library with
-  covers, the book read last first, pages laid out to fit at any text size (two columns on a wide
-  screen), pictures, the contents, **A-** / **A+**, and every book opened where you left it. Taps,
-  swipes, the keys and back and forward turn the pages.
+- **Books** (*ePub reader* in the store) is a book reader in the spirit of KOReader: a library
+  with covers, a *Continue reading* row and the time left in each book; text size, spacing,
+  margins, justification, light, sepia or dark pages and one or two columns; bookmarks,
+  highlights and notes on them, the contents, search and a jump to any place; reading stats with
+  a streak and your pace; and exports to Markdown, a Kindle *My Clippings.txt* or a backup another
+  frame can import. **Get books** downloads from Project Gutenberg, Standard Ebooks or any OPDS
+  catalog (Calibre, COPS, Kavita) straight onto the frame's card. Taps, swipes, the keys and back
+  and forward turn the pages. Its sibling **Book highlights** shows your highlights one at a time,
+  as big as the screen takes, with the book and your note, and opens the book at one on a long
+  press.
+- **Writing** is a quiet page to type prose on, with a keyboard on the screen or a real one:
+  Markdown or plain text files in the frame's *Writing* folder, headings and emphasis set as they
+  read while the file stays the text you typed, saved as you pause, typewriter and focus modes,
+  undo, and a list of files with the recent ones first.
 - **PDF viewer** does the same for `.pdf` files: a page fits the screen whole, or is read at the
   screen's width a part at a time when that would leave it too small. The PDF's bookmarks are its
   contents, and a digit opens a keypad to go to a page. Text is drawn in the frame's own face,
@@ -624,8 +648,14 @@ with computer players that answer in under a second), real-time arcade games for
 the 8-bit palette mode (Snake, Brick breaker, Block drop, Moon lander, Star shooter, Road racer,
 Cave flyer, Paddle duel - the turn-based ones turn into puzzles on e-paper), tools (Daily chores,
 Pomodoro, Download to assets, Sketchbook and Handwriting notes, whose strokes keep every point the
-finger passed, Pixel art), a Hacker News reader drawn like the site, and touch remotes for Home
-Assistant, Homey and Spotify (signed in with your own Spotify app's Client ID). Every sample lays
+finger passed, Pixel art, a To-do list whose items chime when they're due, a Medication reminder,
+a Life counter for card games and an Emergency card for the door), a daily Nonogram, toys to tip
+on a frame with an [accelerometer](/guide/esp32#accelerometer) (Sand, Spirit level, Marble maze),
+a Hacker News reader drawn like the site, keyless data (Stocks, transit departures for Norway,
+London, Boston or any GTFS-Realtime feed, NASA's picture of the day, On this day), your own
+accounts read straight from the frame (Todoist, Notion, Google Tasks, Strava, and two Garmin
+dashboards with a Garmin Personal API key), and touch remotes for Home Assistant, Homey and Spotify
+(signed in with your own Spotify app's Client ID). Every sample lays
 out for the panel it's on - from a 240×296 watch to the 13.3" E1004, round glass and black-and-white
 or Spectra e-paper included - and the games and tools can be used with a frame's keys alone: Next
 walks what there is to press and the frame's Back leaves each page they open.

@@ -138,8 +138,8 @@ claimed without reflashing:
   frame shows a short code like `H7LU-JLWN`. While the link is pending, the same code and a QR code
   are drawn **on the panel itself** - over the current scene, or beside the rows on the status
   screen.
-- Or, on the frame's own screen - a touch Pi or an ESP32 that nobody manages yet - swipe down,
-  tap the gear and press **Link to cloud**: the page shows the code and a QR code. A code lives
+- Or, on the frame's own screen - a touch Pi or an ESP32 that nobody manages yet - swipe down
+  from the top, open **Managed by** and press **Link to cloud**: the page shows the code and a QR code. A code lives
   only while that page is up, and 15 minutes at most; if the link stops, the page says why, with
   **Try again**, and **Change address** points it at another FrameOS Cloud.
 - Scan the QR, or open **Add frame → Link a frame that already runs** in the cloud, type the code
@@ -153,8 +153,8 @@ Afterwards the frame's **FrameOS Cloud** box shows a **Cloud status** - *Linked,
 admin password sits under the last one, and the two logins can never both be off. Switching
 management off and on again re-registers the same frame, not a second one.
 
-A frame that already ran scenes of its own when it joined - a standalone Pi, say - offers them in
-a banner on its page (Linux frames): **Import scenes** turns them into private
+A frame that already ran scenes of its own when it joined - a standalone Pi, or an ESP32 moved
+from a backend - offers them in a banner on its page: **Import scenes** turns them into private
 scenes in your account and sends them back to the frame, each keeping its state. The frame's own
 copies are left alone, and none of your service keys are shared with the imported scenes until
 you allow them.
@@ -227,7 +227,8 @@ and its scenes at `/frames/<id>/scenes/<sceneId>`.
   get* until you do; nothing turns delivery on without asking. **Map buttons** in the scene's menu says which of the frame's keys the scene's
   button listeners answer to ([details](/guide/scenes#input)), and a scene shown with **Preview on
   frame** or by the voice chat sits above the list as a *preview* row, with **Install** and
-  **Discard**.
+  **Discard**. A preview is added beside the frame's scenes, never in their place, even on an ESP32
+  whose scenes the cloud hasn't learned yet.
 - **Preview.** The frame's own last render, plus per-scene snapshots, fetched while you have the
   page open. An ESP32 frame sends its framebuffer on request; a sleeping one delivers it on its
   next wake, and its image wears a small moon badge until then. Fleet tiles can also render a

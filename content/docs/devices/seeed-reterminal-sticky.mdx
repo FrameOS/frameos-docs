@@ -37,9 +37,13 @@ the 4&nbsp;kHz buzzer on GPIO 48, which clicks when a press registers, are confi
 The preset also brings:
 
 - **Three keys**: AI (GPIO 4, the Action key), UP (5) and DOWN (6). UP held is the previous
-  scene, DOWN held the next, two keys pressed together are Back
-  ([buttons](/guide/buttons), [button actions](/guide/esp32#button-actions)), and AI held is the
-  [voice chat](/guide/esp32#voice-chat): hold it, say what you want, let go.
+  scene, DOWN held the next, and AI held is the [voice chat](/guide/esp32#voice-chat): hold it,
+  say what you want, let go ([buttons](/guide/buttons),
+  [button actions](/guide/esp32#button-actions)). **UP and DOWN held together** for a second lock
+  the screen, with one thumb, so nothing pressed or touched does anything while it's in a pocket;
+  the picture fades and black tabs mark the two keys until you hold them again
+  ([screen lock](/guide/buttons#screen-lock)). No other pair of keys does anything: the swipes are
+  its Back and Home.
 - **It runs on its battery**: on the cell the board stays on only while its power latch holds,
   and FrameOS sets the latch first thing at boot, so pulling the USB cable doesn't switch it off.
   Unplugging it, or switching it on with the power key, counts as a tap: it stays up a few minutes
@@ -49,13 +53,20 @@ The preset also brings:
   corner says it's asleep, and turns into a loading ring the moment you tap. Only the parts of the
   panel that changed are refreshed, so a tap answers at once, and the edges are bound like the
   other touch boards': up from the bottom for the [scene switcher](/guide/scenes#input), down from
-  the top for the scene's settings. With **Touch beep** on, a press that something takes clicks.
+  the top for the frame's settings. With **Touch beep** on, a press that something takes clicks.
+- **The accelerometer**: **Auto-rotate** turns the picture upright as you turn the Sticky, and
+  scenes hear tilts, flicks, shakes and which way up it lies - the *Sand*, *Spirit level*,
+  *Oracle ball* and *Marble maze* samples are made for it ([accelerometer](/guide/esp32#accelerometer)).
+- **Bluetooth keyboards and mice**, once you switch Bluetooth on under the frame page's
+  **Bluetooth** ([details](/guide/esp32#bluetooth)).
+- **Quick wakes**: from deep sleep it's back on its scene about three seconds after a tap or its
+  timer, its WiFi rejoined in a fraction of a second.
 - **The battery gauge and charger**: the Sticky's fuel gauge reports the charge and whether it's
   on USB, so the frame deep-sleeps on its cell and stays connected when plugged in, and FrameOS
   enables its charger at boot, so the cell charges on USB.
 - **A layout of its own**: the *reTerminal Sticky* layout turns the scene list into a home screen
   with the time, the date, the signal and the battery, and a line each for what the keys and swipes
-  do; over every other scene it's a thin bar with the time (a tap: the scene list) and the signal
+  do (*Up+Down: lock* among them); over every other scene it's a thin bar with the time (a tap: the scene list) and the signal
   and battery (a tap: the frame's page) ([layouts](/guide/scenes#layouts)). A scene that asks for
   [the whole screen](/guide/scenes#full-screen) gets it. The Action key is the `primary` key, so a
   short press opens the highlighted scene in the switcher.
