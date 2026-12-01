@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ExternalLink, Mic, Play, Plug, Sparkles } from 'lucide-react';
 import { InstallPathChooser } from '@/components/install-path-chooser';
@@ -302,6 +303,9 @@ function SectionTitle({ kicker, title, sub }: { kicker?: string; title: React.Re
     </div>
   );
 }
+
+// One address per page for search engines: www.frameos.net serves the same site.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function HomePage() {
   return (

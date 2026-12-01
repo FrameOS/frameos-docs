@@ -68,5 +68,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: page.data.title,
     description: page.data.description,
+    // The sitemap's address for the page (trailingSlash), on frameos.net (metadataBase).
+    alternates: { canonical: `${page.url}/` },
   };
 }

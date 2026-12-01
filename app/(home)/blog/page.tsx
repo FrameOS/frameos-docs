@@ -5,6 +5,7 @@ import { getSortedBlogPosts } from '@/lib/source';
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'News and build logs from the FrameOS project.',
+  alternates: { canonical: '/blog/' },
 };
 
 export default function BlogIndex() {
