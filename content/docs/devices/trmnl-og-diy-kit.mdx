@@ -24,6 +24,7 @@ device:
       url: "https://help.trmnl.com/en/"
   platforms:
     - "esp32-s3"
+  flasherBoard: "trmnl_og_diy_kit"
   status: "untested"
 ---
 
@@ -38,7 +39,8 @@ the scene switcher, the other key is Next, and both pressed together are Back.
 
 ## Setup
 
-1. In the FrameOS backend, create a frame with **Flash embedded device**.
+1. In the FrameOS backend, create a frame with **Flash embedded device** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=trmnl_og_diy_kit).
 2. Choose **ESP32-S3**, select the **TRMNL 7.5" (OG) DIY Kit** preset, and enter your WiFi details.
 3. Flash it over USB from the browser - the backend writes the release image for the board and sets
    it up as this frame.

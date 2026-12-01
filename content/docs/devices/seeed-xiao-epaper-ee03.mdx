@@ -24,6 +24,7 @@ device:
       url: "https://www.seeedstudio.com/10-3inch-Monochrome-eInk-ePaper-Display-with-1404x1872-Pixels-p-6568.html"
   platforms:
     - "esp32-s3"
+  flasherBoard: "seeed_xiao_ee03"
   status: "untested"
 ---
 
@@ -37,7 +38,8 @@ rendering on the device.
 ## Setup
 
 1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
-   device** and choose **ESP32-S3**.
+   device** and choose **ESP32-S3** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=seeed_xiao_ee03).
 2. Select the **Seeed XIAO ePaper EE03** hardware preset (`seeed_xiao_ee03`). It selects the
    `waveshare.EPD_10in3` driver with the E1003's tuning, the panel power switch, the temperature
    sensor, the three keys and the battery wiring.

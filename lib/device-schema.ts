@@ -51,6 +51,10 @@ export const deviceSchema = z.object({
   links: z.array(deviceLinkSchema).optional(),
   cases: z.array(deviceCaseSchema).optional(),
   platforms: z.array(devicePlatformSchema).optional(),
+  // The board key flash.frameos.net takes (?board=<key>): the ESP32-S3 hardware preset's key in the
+  // main repo (ESP32_HARDWARE_PRESET_CONFIGS). Set on a board the flasher sets up standalone; the
+  // spec card then links to it.
+  flasherBoard: z.string().optional(),
 });
 
 export type Device = z.infer<typeof deviceSchema>;

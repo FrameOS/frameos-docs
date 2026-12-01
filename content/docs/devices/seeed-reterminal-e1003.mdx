@@ -22,6 +22,7 @@ device:
       url: "https://wiki.seeedstudio.com/getting_started_with_reterminal_e1003/"
   platforms:
     - "esp32-s3"
+  flasherBoard: "seeed_reterminal_e1003"
   status: "tested"
 ---
 
@@ -68,7 +69,8 @@ scenes on the device. Pick the **Seeed reTerminal E1003** hardware preset
 ## Setup
 
 1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
-   device**.
+   device** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=seeed_reterminal_e1003).
 2. Choose **ESP32-S3**, select the **Seeed reTerminal E1003** preset, and enter your WiFi details.
 3. Flash it over USB from the browser. Like the rest of the E-series, its USB-C port goes to a
    CH340 UART bridge: on macOS install WCH's

@@ -24,6 +24,7 @@ device:
       url: "https://www.seeedstudio.com/13-3inch-Six-Color-eInk-ePaper-Display-with-1200x1600-Pixels-p-6569.html"
   platforms:
     - "esp32-s3"
+  flasherBoard: "seeed_xiao_ee02"
   status: "untested"
 ---
 
@@ -38,7 +39,8 @@ FrameOS runs the **full on-device renderer** on it, on the same 16-bit canvas as
 ## Setup
 
 1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
-   device** and choose **ESP32-S3**.
+   device** and choose **ESP32-S3** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=seeed_xiao_ee02).
 2. Select the **Seeed XIAO ePaper EE02** hardware preset (`seeed_xiao_ee02`). It selects the
    `waveshare.EPD_13in3e` driver with the T133A01 refresh sequence this glass wants, the panel's
    second chip select, the panel power switch, the three keys and the battery wiring.

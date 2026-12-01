@@ -16,6 +16,7 @@ device:
   buttons: 0
   platforms:
     - "esp32-s3"
+  flasherBoard: "guition_esp32_4848s040"
   status: "untested"
 ---
 
@@ -47,7 +48,7 @@ the other [LCD boards](/guide/esp32#lcd):
 ## Setup
 
 1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
-   device** - or flash it standalone from [flash.frameos.net](https://flash.frameos.net/).
+   device** - or flash it standalone from [flash.frameos.net](https://flash.frameos.net/?board=guition_esp32_4848s040).
 2. Choose **ESP32-S3**, select the **Guition ESP32-4848S040** preset, and enter your WiFi details.
 3. Flash it over USB from the browser (its USB port is a CH340 serial bridge).
 4. Install scenes as usual - they sync over WiFi, and the device updates itself over the air.
