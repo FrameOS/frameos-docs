@@ -7,9 +7,11 @@
   },
   "scripts": {
     "dev": "next dev -p 3456",
+    "prebuild": "node scripts/check-device-status.mjs",
     "build": "next build",
     "start": "serve out",
-    "types:check": "fumadocs-mdx && next typegen && tsc --noEmit"
+    "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
+    "check:devices": "node scripts/check-device-status.mjs"
   },
   "dependencies": {
     "@orama/orama": "^3.1.18",

@@ -27,19 +27,19 @@ device:
 
 The **TRMNL OG** is the original 7.5" black/white TRMNL device, built on an **ESP32-C3**. The C3
 has no PSRAM and about 380&nbsp;KB of usable RAM, which is not enough for an on-device renderer -
-so FrameOS runs it as a **thin client**: your [backend](/guide/backend) renders the scene and the
-device streams the finished panel bytes straight into the e-paper controller.
+so FrameOS runs it as a **thin client**: your [backend](/guide/backend), or [FrameOS Cloud](/guide/cloud#limits) on a paid plan,
+renders the scene and the device streams the finished panel bytes straight into the e-paper controller.
 
-That means one real trade-off compared to an [ESP32-S3 frame](/guide/esp32): the backend has to be
-reachable when the frame renders. Everything else - scenes, apps, schedules, state fields - works
+That means one real trade-off compared to an [ESP32-S3 frame](/guide/esp32): whichever renders has
+to be reachable when the frame renders. Everything else - scenes, apps, schedules, state fields - works
 the same way.
 
 ## Setup
 
-1. In the FrameOS backend, create a frame with **Flash embedded device**.
+1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded device**.
 2. Choose **ESP32-C3**, select the **TRMNL OG** preset, and enter your WiFi details.
-3. Flash it over USB from the browser - the backend writes the release image for the board and sets
-   it up as this frame.
+3. Flash it over USB from the browser - it writes the release image for the board and sets it
+   up as this frame.
 4. Install scenes as usual.
 
 Flashing FrameOS replaces the TRMNL firmware, and needs no TRMNL account or servers. The C3 image

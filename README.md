@@ -18,6 +18,12 @@ All content is plain Markdown/MDX:
 Frontmatter is `title` + `description` (+ `date` for blog posts). Images live in `public/images/`
 and are referenced as `/images/...`.
 
+A device's support status is `device.status` in its page's frontmatter (`tested`, `untested`,
+`unsupported`). Text that repeats it (the page's own Status section, a row in a buying guide, a
+list of tested panels) must agree: `npm run check:devices`, which runs before every build, fails
+when a 🟢 / 🟡 / ⚪ next to a device link says otherwise. Change the frontmatter first, then the
+text.
+
 The landing page is `app/(home)/page.tsx` - the photo slideshow, app-tour slides, and feature
 cards are plain data arrays at the top of that file.
 
