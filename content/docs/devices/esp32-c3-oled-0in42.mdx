@@ -26,18 +26,18 @@ is a thumb-sized **ESP32-C3** with a 72×40 monochrome SSD1306 OLED soldered on.
 display FrameOS drives, and the cheapest way to try a microcontroller frame.
 
 The C3 has no PSRAM, which is not enough for an on-device renderer - so FrameOS runs it as a
-**thin client**: your [backend](/guide/backend) renders the scene and the device draws the finished
-bitmap. The backend has to be reachable when the frame renders, and
-[FrameOS Cloud](/guide/cloud) can't manage it. Everything else - scenes, apps, schedules, state
+**thin client**: your [backend](/guide/backend), or [FrameOS Cloud](/guide/cloud#limits) on a paid plan, renders the
+scene and the device draws the finished bitmap. Whichever renders has to be reachable when the
+frame renders. Everything else - scenes, apps, schedules, state
 fields - works the same way as on an [ESP32-S3 frame](/guide/esp32).
 
 ## Setup
 
-1. In the FrameOS backend, create a frame with **Flash embedded device**.
+1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded device**.
 2. Choose **ESP32-C3**, select the **ESP32-C3 0.42" OLED dev board** preset, and enter your WiFi
    details.
-3. Flash it over USB from the browser - the backend writes the release image for the board and sets
-   it up as this frame.
+3. Flash it over USB from the browser - it writes the release image for the board and sets it
+   up as this frame.
 4. Install scenes as usual. At 72×40 a clock, a number or a short line of text is about what fits.
 
 The board has 4&nbsp;MB of flash, so it uses the single-slot layout with no OTA partition:

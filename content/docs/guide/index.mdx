@@ -1,6 +1,6 @@
 ---
 title: What is FrameOS?
-description: An operating system for single-function smart frames. Runs on a Raspberry Pi or an ESP32, renders on e-ink, HDMI and LCD displays. Standalone, self-hosted, or managed from FrameOS Cloud - everything renders on the device.
+description: An operating system for single-function smart frames. Runs on a Raspberry Pi or an ESP32-S3 and renders its scenes on the device, on e-ink, HDMI and LCD displays. Standalone, self-hosted, or managed from FrameOS Cloud.
 ---
 
 FrameOS turns a Raspberry Pi (or an [ESP32](/guide/esp32)) and a display into a
@@ -16,19 +16,23 @@ most Waveshare and Pimoroni e-ink panels, plus anything you can plug into HDMI.
 ## How it works
 
 The **frame** runs a single compiled binary (written in [Nim](https://nim-lang.org/)) on a
-Raspberry Pi - or as firmware on an [ESP32-S3](/guide/esp32). It renders scenes, drives the
-display, keeps its own schedule, and serves a small web app + HTTP API so you can view and
-control it from your phone or any browser. Everything runs **on the device**: nothing stops
+Raspberry Pi, or the same runtime as firmware on an [ESP32-S3](/guide/esp32). It renders scenes,
+drives the display and keeps its own schedule. That all happens **on the device**: nothing stops
 working when your internet goes down, and nothing stops working if you turn off whatever manages
-the frame.
+the frame. A Pi also serves a web app on port 8787 (an admin page and a control page) so you can
+manage it from your phone. An ESP32 answers an [HTTP API](/guide/api) but has no admin page.
+
+Two kinds of frame don't render for themselves. Boards without the memory for it, the ESP32-C3
+and the [Pico W](/guide/pico), are **thin clients**: a backend or FrameOS Cloud draws each picture
+for them and has to stay reachable. A **[virtual frame](/guide/virtual)** has no device at all.
 
 What manages the frame is up to you. There are three ways to run FrameOS, and a frame can move
 between them without reflashing:
 
 | | Best for | What it is |
 | --- | --- | --- |
-| **[A standalone frame](/guide/standalone)** | One frame, nothing else | Flash a FrameOS SD image to a Pi, set it up from your phone, manage it from the admin page the frame serves itself. No backend, no account. |
-| **[The self-hosted backend](/guide/backend)** | Tinkerers, many frames, custom Nim | A Docker container (or Home Assistant add-on) on your laptop, server or NAS. Designs scenes, flashes ESP32 boards, deploys over SSH, and can be switched off afterwards. |
+| **[A standalone frame](/guide/standalone)** | One frame, nothing else | Flash a FrameOS SD image to a Pi, set it up from your phone, manage it from the admin page the frame serves itself. Or flash an ESP32-S3 from [flash.frameos.net](/guide/flasher) and add scenes from the Scene store on its screen. No backend, no account. |
+| **[The self-hosted backend](/guide/backend)** | Tinkerers, many frames, custom Nim | A Docker container (or Home Assistant add-on) on your laptop, server or NAS. Designs scenes, flashes ESP32 boards, deploys over SSH, and can be switched off afterwards unless it renders for thin clients or virtual frames. |
 | **[FrameOS Cloud](/guide/cloud)** | Nothing to host, frames anywhere | A hosted account at cloud.frameos.net: build an SD image or flash an ESP32 from the browser, then assign scenes from the [scene store](/guide/scene-store). Free for a normal home; see [pricing](/pricing). |
 
 The cloud is an option, not a requirement - and a deliberately limited one. It never gets a shell
@@ -41,12 +45,24 @@ is that it stays that way.
 | | Best for | Notes |
 | --- | --- | --- |
 | **[Raspberry Pi](/guide/raspberry)** | Everything | 120+ panels, HDMI and LCD, any font, custom apps in JavaScript or Nim. Zero 2 W upward, Pi 5 for 60 FPS |
-| **[ESP32-S3](/guide/esp32)** | Battery frames, all-in-one boards | Renders scenes on-device, deep-sleeps between refreshes, updates over the air. Waveshare SPI e-paper |
-| **[ESP32-C3](/guide/esp32) / [Pico W](/guide/pico)** | Boards without PSRAM | Thin clients: the backend renders, the device draws. Covers the TRMNL, XTEINK X4 and Pimoroni Inky Frame |
-| **[Virtual frame](/guide/virtual)** | No hardware at all | The backend renders to an image URL and a kiosk page - for tablets, browsers and signage players |
+| **[ESP32-S3](/guide/esp32)** | Battery frames, all-in-one boards | Renders scenes on-device, deep-sleeps between refreshes, updates over the air. Waveshare SPI e-paper, a few LCDs |
+| **[ESP32-C3](/guide/esp32) / [Pico W](/guide/pico)** | Boards without PSRAM | Thin clients: a backend (or for a C3, FrameOS Cloud) renders, the device draws. Covers the TRMNL, XTEINK X4 and Pimoroni Inky Frame |
+| **[Virtual frame](/guide/virtual)** | No hardware at all | The backend or the cloud renders to an image URL and a kiosk page - for tablets, browsers and signage players |
 
-With a standalone or cloud-managed Pi you need nothing else. ESP32, Pico and virtual frames are
-set up from a [backend](/guide/backend) or from [FrameOS Cloud](/guide/cloud) (ESP32 only).
+### What each one needs [#what-each-one-needs]
+
+| | Raspberry Pi | ESP32-S3 | ESP32-C3 | Pico W | Virtual |
+| --- | --- | --- | --- | --- | --- |
+| **Scenes render** | On the frame | On the frame, or [on the server](/guide/esp32#render-on-server) | Backend or cloud | Backend | Backend or cloud |
+| **Set up with** | SD image, install script or SSH | USB, in the browser | USB, in the browser | USB, in the browser | Backend or cloud |
+| **Standalone** | Yes | Yes, [flash.frameos.net](/guide/flasher) | No | No | No |
+| **Self-hosted backend** | Yes | Yes | Yes | Yes | Yes |
+| **FrameOS Cloud** | Yes | Yes | [Paid plan](/guide/cloud#limits) | Not yet | [Paid plan](/guide/cloud#limits) |
+| **Runs with the backend or cloud off** | Yes | Yes, if it renders itself | No | No | No |
+| **Admin page on the frame** | Yes, `:8787/admin` | No: an HTTP API and an on-screen settings page | No | No | No |
+
+A frame moves between standalone, a backend and the cloud without reflashing. See
+[Raspberry Pi or ESP32?](/guide/esp32#raspberry-pi-or-esp32) for what each can and can't do.
 
 <Callout title="Which one should I get?">
   If you're starting from nothing, get a **Raspberry Pi Zero 2 W** and an e-ink panel: it's the
@@ -64,10 +80,11 @@ set up from a [backend](/guide/backend) or from [FrameOS Cloud](/guide/cloud) (E
   you can change from your phone without redeploying at all.
 - **[Images of any size](/guide/images)**, decoded straight into the panel. A 12-megapixel photo
   renders on a microcontroller with 8&nbsp;MB of RAM.
-- **A control page and HTTP API on every frame**, on port 8787, plus a QR code on the display so
-  anyone standing in front of it can take over.
+- **An HTTP API on every frame**, and on a Pi a control page on port 8787 with a QR code on the
+  display, so anyone standing in front of it can take over.
 - **Prebuilt SD images** for the Pi and browser flashing for the ESP32, both preconfigured with
-  your WiFi - from the backend or straight from the cloud.
+  your WiFi - from the backend, from the cloud, or for a standalone frame straight from the
+  release and [flash.frameos.net](https://flash.frameos.net/).
 - **A [scene store](/guide/scene-store)** of community scenes with live previews, installable on
   any frame.
 - **A [photo library](/guide/photos)** on the backend and the cloud: upload albums once, and any
@@ -81,9 +98,11 @@ set up from a [backend](/guide/backend) or from [FrameOS Cloud](/guide/cloud) (E
 
 Pick the path that fits, then deploy a scene:
 
-- **Standalone frame**: [flash a generic FrameOS image](/guide/standalone), join its `FrameOS-XXXX`
-  [setup hotspot](/guide/raspberry#wifi-setup) from your phone, pick **Nothing (standalone)**, and
-  open the frame's admin page.
+- **Standalone frame**: on a Pi, [flash a generic FrameOS image](/guide/standalone), join its
+  `FrameOS-XXXX` [setup hotspot](/guide/raspberry#wifi-setup) from your phone, pick
+  **Nothing (standalone)**, and open the frame's admin page. On an ESP32-S3, plug it in and open
+  [flash.frameos.net](https://flash.frameos.net/): pick the board, your WiFi and the scenes to
+  start with.
 - **Self-hosted**: [install the backend](/guide/backend) on **your computer or server** (not on
   the frame's Raspberry Pi) with one command, then
   [set up the Pi](/guide/raspberry) or [flash an ESP32](/guide/esp32):

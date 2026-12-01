@@ -5,10 +5,13 @@ description: Frequently asked questions about FrameOS.
 
 ## Do I need an account or a cloud?
 
-No. A [standalone frame](/guide/standalone) needs nothing but an SD card, and the
-[self-hosted backend](/guide/backend) is a web app **you** host. Frames run entirely on-device
-once deployed: shut the backend down and they keep rendering, keep their schedules, and stay
-controllable over their [local HTTP API](/guide/control).
+No. A [standalone frame](/guide/standalone) needs nothing but an SD card for a Raspberry Pi, or
+a USB cable and [flash.frameos.net](https://flash.frameos.net/) for an ESP32-S3, and the
+[self-hosted backend](/guide/backend) is a web app **you** host. A Pi or an ESP32-S3 runs entirely
+on-device once deployed: shut the backend down and it keeps rendering, keeps its schedule, and
+stays controllable over its [local HTTP API](/guide/control). Boards too small to render (an
+ESP32-C3, a [Pico](/guide/pico)) are the exception: a backend, or for a C3 the cloud, draws their
+pictures ([what each one needs](/guide#what-each-one-needs)).
 
 There *is* a cloud if you want one: [FrameOS Cloud](/guide/cloud) manages frames from a browser
 with nothing to host, and is free for a normal home ([pricing](/pricing)). It is deliberately
@@ -80,9 +83,8 @@ on a Windows 98 desktop of the sample scenes.
 
 ## Can the backend and the frame run on the same Raspberry Pi?
 
-Yes, on a Pi 4/5 with some patience. Install the backend via the
-[release tarballs or Docker](/guide/backend) on the Pi, then add the frame with `localhost` as its
-address. For e-ink frames a more common setup is: run the backend on your laptop only when you
+Yes, on a Pi 4/5 with some patience. Install the backend with [Docker](/guide/backend) on the
+Pi, then add the frame with `localhost` as its address. For e-ink frames a more common setup is: run the backend on your laptop only when you
 want to change something - the frame doesn't need it day to day.
 
 ## What happens when my WiFi or internet goes down?

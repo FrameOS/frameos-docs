@@ -18,8 +18,11 @@ A few things worth knowing up front:
 - The backend needs **network access to your frames** for first deploys and direct status checks
   (SSH and HTTP). After [FrameOS Remote](/guide/remote) is installed, frames can also connect
   back to the backend over an outbound WebSocket.
-- The backend **does not need to stay running**. Frames work fully standalone after a deploy.
-  Keeping it running gets you log aggregation, metrics, and one-click redeploys.
+- The backend **does not need to stay running** for a Raspberry Pi or an ESP32-S3: they render
+  their own scenes after a deploy. Keeping it running gets you log aggregation, metrics, and
+  one-click redeploys. The exceptions are the frames it renders for: thin clients (an ESP32-C3, a
+  [Pico](/guide/pico)), an ESP32 set to [render on the server](/guide/esp32#render-on-server) and
+  [virtual frames](/guide/virtual) need it reachable at every render.
 
 ## Quick install
 

@@ -800,13 +800,14 @@ Straight, so you can decide before you buy:
   the SD card ([Fonts](#fonts)); other formats need converting first.
 - **No on-device admin web app.** The frame answers the HTTP API and serves a setup page, but the
   full `/admin` panel and the control page with the QR code are Pi-side. Manage ESP32 frames from
-  the backend. (`GET /status` does report the chip, the hardware preset, and internal heap and
+  the backend or FrameOS Cloud, or a standalone one from the Scene store on its screen and
+  [flash.frameos.net](#standalone). (`GET /status` does report the chip, the hardware preset, and internal heap and
   largest-block figures - useful when a thin client runs out of memory.)
 - **It's slow.** Seconds per render on e-paper, not milliseconds. On the SenseCAP Indicator's LCD a
   simple animation runs at about 29 frames a second and a tap answers in under a tenth of a second,
   but that's still no Pi 5 at 60.
-- **PSRAM is the ceiling.** No PSRAM means thin-client mode, where the backend has to be reachable
-  at render time.
+- **PSRAM is the ceiling.** No PSRAM means thin-client mode, where the backend or the cloud has to
+  be reachable at render time.
 
 ## Raspberry Pi or ESP32? [#raspberry-pi-or-esp32]
 
