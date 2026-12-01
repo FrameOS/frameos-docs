@@ -22,6 +22,7 @@ device:
       url: "https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/"
   platforms:
     - "esp32-s3"
+  flasherBoard: "seeed_reterminal_e1001"
   status: "untested"
 ---
 
@@ -37,7 +38,8 @@ scenes or trigger a render, and the board's buzzer on GPIO 45 clicks when a pres
 
 ## Setup
 
-1. In the FrameOS backend, create a frame with **Flash embedded device**.
+1. In the FrameOS backend, create a frame with **Flash embedded device** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=seeed_reterminal_e1001).
 2. Choose **ESP32-S3**, select the **Seeed reTerminal E1001** preset, and enter your WiFi details.
 3. Flash it over USB from the browser - the backend writes the release image for the board and sets
    it up as this frame. The E1001's USB-C port goes to a

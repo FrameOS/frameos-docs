@@ -19,6 +19,7 @@ device:
       url: "https://www.seeedstudio.com/XIAO-ePaper-DIY-Kit-ESP32-S3-EE05.html"
   platforms:
     - "esp32-s3"
+  flasherBoard: "seeed_xiao_ee05"
   status: "untested"
 ---
 
@@ -34,7 +35,8 @@ FrameOS runs the **full on-device renderer** on it.
 ## Setup
 
 1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
-   device** and choose **ESP32-S3**.
+   device** and choose **ESP32-S3** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=seeed_xiao_ee05).
 2. Select the **Seeed XIAO ePaper EE05** hardware preset (`seeed_xiao_ee05`). It fills in the pins,
    the panel power switch, the three keys and the battery wiring.
 3. Pick the panel you plugged in - the preset stays selected. It starts on the 7.5" black/white,

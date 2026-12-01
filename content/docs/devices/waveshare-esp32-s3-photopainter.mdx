@@ -24,6 +24,7 @@ device:
       url: "https://github.com/waveshareteam/ESP32-S3-PhotoPainter"
   platforms:
     - "esp32-s3"
+  flasherBoard: "waveshare_esp32_s3_photopainter"
   status: "tested"
 ---
 
@@ -55,7 +56,8 @@ drain on a frame set to deep sleep on battery.
 
 ## Setup
 
-1. In the FrameOS backend, create a frame with **Flash embedded device**.
+1. In the FrameOS backend, create a frame with **Flash embedded device** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=waveshare_esp32_s3_photopainter).
 2. Choose **ESP32-S3**, select the **Waveshare ESP32-S3 PhotoPainter** hardware preset, and enter
    WiFi details.
 3. Flash it over USB from the browser - the backend writes the release image for the board and sets

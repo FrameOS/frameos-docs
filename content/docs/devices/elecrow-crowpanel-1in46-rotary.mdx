@@ -21,6 +21,7 @@ device:
       url: "https://www.elecrow.com/wiki/CrowPanel_1.46-inch-HMI_ESP32_Rotary_Display_360x360_IPS_Round_Touch_Knob_Screen.html"
   platforms:
     - "esp32-s3"
+  flasherBoard: "elecrow_crowpanel_rotary_1in46"
   status: "tested"
 ---
 
@@ -58,7 +59,7 @@ battery isn't read: its divider sits on a pin the ESP32 can't read while WiFi is
 ## Setup
 
 1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
-   device** - or flash it standalone from [flash.frameos.net](https://flash.frameos.net/).
+   device** - or flash it standalone from [flash.frameos.net](https://flash.frameos.net/?board=elecrow_crowpanel_rotary_1in46).
 2. Choose **ESP32-S3**, select the **Elecrow CrowPanel 1.46" rotary** preset, and enter your WiFi
    details.
 3. Flash it over USB from the browser.

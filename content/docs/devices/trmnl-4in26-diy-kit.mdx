@@ -25,6 +25,7 @@ device:
       url: "https://www.waveshare.com/wiki/4.26inch_e-Paper_HAT"
   platforms:
     - "esp32-s3"
+  flasherBoard: "trmnl_4in26_diy_kit"
   status: "untested"
 ---
 
@@ -40,7 +41,8 @@ opens the scene switcher, the other key is Next, and both pressed together are B
 
 ## Setup
 
-1. In the FrameOS backend, create a frame with **Flash embedded device**.
+1. In the FrameOS backend, create a frame with **Flash embedded device** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=trmnl_4in26_diy_kit).
 2. Choose **ESP32-S3**, select the **XIAO ePaper Driver Board + 4.26" panel** preset, and enter your WiFi details.
 3. Flash it over USB from the browser - the backend writes the release image for the board and sets
    it up as this frame.

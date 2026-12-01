@@ -463,6 +463,7 @@ their own.
   The frame asks its backend or the cloud to make the change, so only public store scenes go in,
   never one that would let a scene do more than the copy it replaces (that's the owner's call, from
   the workspace), and never while the [settings on the screen](/guide/settings#on-screen) are off.
+  A [standalone ESP32](/guide/flasher), with neither, installs the scene itself.
   When the backend or the cloud doesn't answer, the store says *The control plane did not answer*. In the browser
   preview it previews and installs nothing. On a Pi and an ESP32 that stays awake the covers
   download in the background, so a tap never waits for one, and a scene's own icon stands in
