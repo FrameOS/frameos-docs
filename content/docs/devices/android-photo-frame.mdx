@@ -1,0 +1,73 @@
+---
+title: "Android photo frame"
+description: "A Wi-Fi digital photo frame that runs Android underneath its photo app, running FrameOS on the device with the FrameOS Frame app: touch, rotation and tilt included."
+device:
+  vendor: "Generic"
+  model: "Android photo frame"
+  driver: "android.frame"
+  label: "Android frame (app)"
+  technology: "LCD"
+  interface: "Android app"
+  width: 1280
+  height: 800
+  colors: "Full RGB"
+  colorCount: 16777216
+  colorClass: "rgb"
+  image: "/images/devices/placeholders/android-photo-frame.svg"
+  platforms:
+    - "android"
+  status: "tested"
+---
+
+Many Wi-Fi **digital photo frames** are Android devices under their photo app: a touch screen,
+an ARM processor, Wi-Fi and, in some, an accelerometer that turns the picture when you rotate the
+frame. With the [FrameOS Frame app](/guide/android) installed as the home screen, one becomes a
+FrameOS frame that boots straight into your scene, renders it on the device, and answers taps.
+
+FrameOS is tested on a 1280×800 frame running Android 7 on a 32-bit ARM processor: every
+sample scene, touch, rotation in all four directions, the accelerometer's gestures and the
+[FrameOS Cloud](/guide/cloud) link. Other frames that run Android 5.0 or newer on ARM should work
+the same way.
+
+## Setup
+
+Photo frames usually keep you inside their own app and hide Android's settings, so install from a
+computer with `adb`:
+
+1. Find Android's own settings. Where the photo app hides them differs from frame to frame, and
+   the maker's manual or support page usually says. Once there, open **About**, tap **Build
+   number** seven times, and turn on **Developer options → USB debugging**.
+2. Connect the frame to your computer with a USB cable and accept the debugging prompt on the
+   screen. `adb devices` should list it.
+3. Download `frameos-<version>-android-armeabi-v7a.apk` from the
+   [latest release](https://github.com/FrameOS/frameos/releases/latest) (or the `arm64-v8a` one if
+   `adb shell getprop ro.product.cpu.abi` says so) and install it:
+
+   ```bash
+   adb install -r frameos-<version>-android-armeabi-v7a.apk
+   ```
+4. Start it once, from the frame's app list or with
+
+   ```bash
+   adb shell monkey -p net.frameos.frame 1
+   ```
+
+   The settings sheet opens by itself: pick **Auto** to follow the frame's accelerometer, or the
+   direction it hangs in.
+5. Press **Home** (or `adb shell input keyevent KEYCODE_HOME`) and choose **FrameOS Frame** as the
+   home app, **Always**. From then on the frame starts into FrameOS when it powers on, instead of
+   its photo app.
+
+The panel then shows its admin page address. [Manage it](/guide/android#manage-it) from there,
+standalone, from a self-hosted backend or from FrameOS Cloud.
+
+## Notes
+
+- **Settings**: hold one finger in the top-left corner for a second. The sheet has orientation,
+  brightness, night dimming, the admin page's QR code and login, and **Leave the frame**, which
+  gives the home screen back to the photo app.
+- **Night dimming** goes as dark as Android allows, and darker on a rooted frame.
+- **One finger at a time**: some frames' touch controllers stop answering after a two-finger
+  touch until the frame restarts. The settings hold and the built-in scenes need only one.
+- **Updates** are the next release's APK installed the same way, `adb install -r`. The frame keeps
+  its scenes and settings.
