@@ -1,0 +1,57 @@
+---
+title: "Android tablet"
+description: "Any ARM Android tablet on Android 5.0 or newer as a FrameOS frame: the FrameOS Frame app renders scenes on the tablet itself, with touch and the tablet's accelerometer."
+device:
+  vendor: "Generic"
+  model: "Android tablet"
+  driver: "android.frame"
+  label: "Android frame (app)"
+  technology: "LCD"
+  interface: "Android app"
+  colors: "Full RGB"
+  colorCount: 16777216
+  colorClass: "rgb"
+  image: "/images/devices/placeholders/android-tablet.svg"
+  platforms:
+    - "android"
+  status: "untested"
+---
+
+An old **Android tablet** in a drawer makes a good wall frame: a sharp touch screen, Wi-Fi, an
+accelerometer and its own power supply. The [FrameOS Frame app](/guide/android) turns it into a
+FrameOS frame that renders its scenes on the tablet, takes taps and swipes, and turns with the
+tablet. The frame uses the whole screen at its native resolution.
+
+Any tablet with an **ARM** processor running **Android 5.0 or newer** should work. FrameOS Frame is
+tested on Android 7 photo-frame hardware; no particular tablet has been confirmed yet.
+
+## Setup
+
+1. Download the APK for the tablet's processor from the
+   [latest release](https://github.com/FrameOS/frameos/releases/latest):
+   `frameos-<version>-android-arm64-v8a.apk` for most tablets from the last ten years,
+   `…-armeabi-v7a.apk` for older 32-bit ones.
+2. Open it on the tablet (from the browser's downloads or a file manager) and allow installing
+   apps from that source when Android asks. Or, with USB debugging on, from a computer:
+
+   ```bash
+   adb install -r frameos-<version>-android-arm64-v8a.apk
+   ```
+3. Open **FrameOS Frame**. Its settings sheet opens on the first start: pick **Auto** to turn with
+   the tablet, or fix the direction it hangs in.
+4. Press **Home** and choose **FrameOS Frame**, **Always**. The tablet now starts into FrameOS and
+   Home never leaves it.
+
+The screen then shows the frame's admin page address. [Manage it](/guide/android#manage-it) from
+there, standalone, from a self-hosted backend or from FrameOS Cloud.
+
+## Make it a wall frame
+
+- **Turn off the lock screen** (**Settings → Security → Screen lock → None**) so the frame comes
+  back by itself after a power cut.
+- **Keep awake** on the frame's settings sheet (hold the top-left corner for a second) stops the
+  screen from going off; **night dimming** turns it down overnight, 23:00 to 08:00 unless you
+  change the hours.
+- **Power**: a tablet that is always on its charger is best set to stop charging below full, if
+  its settings offer a battery protection option.
+- **Leave the frame** on the settings sheet gives the home screen back to Android's launcher.

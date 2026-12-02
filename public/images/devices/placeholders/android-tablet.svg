@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#ffffff"/>
+<rect x="70" y="40" width="260" height="190" rx="18" fill="#2b2b2b"/>
+<rect x="86" y="56" width="228" height="158" rx="4" fill="#3fa34d"/>
+<rect x="86" y="56" width="228" height="158" rx="4" fill="url(#g)"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/><stop offset="1" stop-color="#000000" stop-opacity="0.25"/></linearGradient></defs>
+<circle cx="322" cy="135" r="3" fill="#555"/>
+<text x="200" y="286" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#555">Android tablet</text>
+</svg>

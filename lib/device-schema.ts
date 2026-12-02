@@ -20,6 +20,8 @@ const devicePlatformSchema = z.enum([
   'esp32-c3',
   'pico-w',
   'pico-2w',
+  // The FrameOS Frame app: the runtime on an Android tablet or photo frame.
+  'android',
 ]);
 
 // Structured specs for pages in content/docs/devices - these power the

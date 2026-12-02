@@ -29,4 +29,5 @@ export const platformLabels: Record<string, { label: string; href: string }> = {
   'esp32-c3': { label: 'ESP32-C3', href: '/guide/esp32' },
   'pico-w': { label: 'Pico W', href: '/guide/pico' },
   'pico-2w': { label: 'Pico 2 W', href: '/guide/pico' },
+  android: { label: 'Android', href: '/guide/android' },
 };

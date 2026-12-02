@@ -1,0 +1,111 @@
+---
+title: Android
+description: Turn an Android tablet or Wi-Fi photo frame into a FrameOS frame with the FrameOS Frame app - the full runtime on the device, touch and tilt included.
+---
+
+An Android tablet or an Android-based Wi-Fi photo frame can be a FrameOS frame. The **FrameOS
+Frame** app carries the same FrameOS runtime a Raspberry Pi runs, built for Android, and is the
+screen, the touch glass and the accelerometer for it. Scenes render on the device itself: no
+browser, no kiosk page, and nothing renders elsewhere.
+
+<Callout title="Works with every way to run FrameOS">
+  An Android frame runs [standalone](/guide/standalone) out of the box, managed from the admin page
+  it serves itself. You can hand it to a [self-hosted backend](/guide/backend) (**Adopt frame**) or
+  link it to [FrameOS Cloud](/guide/cloud) whenever you like, and scenes from the
+  [scene store](/guide/scene-store) install as on any other frame.
+</Callout>
+
+## What you need
+
+- An Android device with an **ARM** processor running **Android 5.0 or newer**. The app is
+  tested on Android 7; newer versions should work but are less tested.
+- A way to install an app from a file: the device's own file manager, or `adb` from a computer.
+  Photo frames often hide Android's settings, so `adb` is usually the way in there.
+- Wi-Fi, set up in Android. The frame uses Android's network as it is.
+
+Pages for the hardware it has been tried on are in the [device database](/devices): an
+[Android photo frame](/devices/android-photo-frame) and an [Android tablet](/devices/android-tablet).
+
+## Install the app
+
+1. Pick the APK for your device's processor from the
+   [latest release](https://github.com/FrameOS/frameos/releases/latest):
+   - `frameos-<version>-android-armeabi-v7a.apk` for 32-bit ARM (most photo frames and older
+     tablets),
+   - `frameos-<version>-android-arm64-v8a.apk` for 64-bit ARM.
+
+   Not sure? With USB debugging on, `adb shell getprop ro.product.cpu.abi` prints `armeabi-v7a`
+   or `arm64-v8a`. Most 64-bit devices run the 32-bit APK too.
+2. Install it:
+   - **On the device**: copy the APK over, open it in a file manager, and allow installing apps
+     from that source when Android asks.
+   - **With adb**: turn on USB debugging (**Settings → About → tap Build number seven times**, then
+     **Developer options → USB debugging**), plug the device in, and run
+
+     ```bash
+     adb install -r frameos-<version>-android-armeabi-v7a.apk
+     ```
+3. Open **FrameOS Frame**. On its first start the frame's settings sheet opens by itself: pick how
+   the frame hangs (**Auto** follows the accelerometer, or fix it to one of the four directions).
+4. Press **Home** and choose **FrameOS Frame** as the home app, **Always**. The frame then starts
+   with the device and Home never leaves it. As an ordinary app it works too, but two **Back**
+   presses in a row close it.
+
+With no scenes yet, the frame shows "No scenes installed yet" and the address of its admin page.
+That's the first-run state, not an error.
+
+## The frame's settings sheet
+
+Hold one finger in the **top-left corner** for about a second to open the settings sheet over the
+picture; the same hold, or **Done**, closes it. A scene never sees the hold. The sheet has what
+only the device knows:
+
+- **Orientation** - Auto, or a fixed direction for a frame hung on its side.
+- **Brightness**, **night dimming** (on by default, 23:00 to 08:00, the hours yours to change) and
+  **keep awake**. On a rooted device night dimming goes darker than Android's own minimum.
+- The frame's **admin page** link with its access key, a QR code of it, and the admin login.
+- **Redraw** and **Restart FrameOS**, a link to Android's **settings** (Wi-Fi lives there), and
+  **Leave the frame**, which opens Android's home app setting so you can pick another launcher.
+
+## Manage it
+
+Scan the QR code on the settings sheet, or type the address it shows (the device's address, port
+`8787`) in a browser on the same network, and log in with the admin login the sheet shows. From there:
+
+- **Standalone**: add scenes, change settings and install from the scene store on that admin page,
+  exactly as on a [standalone Pi](/guide/standalone).
+- **FrameOS Cloud**: open **Settings → FrameOS Cloud → Connect to cloud.frameos.net**. The frame
+  draws a link code and a QR code; scan it, or type the code at cloud.frameos.net/device
+  ([linking a frame](/guide/cloud#link-a-frame-that-already-runs)).
+- **A self-hosted backend**: in the backend, **Add frame → Adopt frame**, pick the admin login,
+  and type the device's address, port `8787` and the login from the sheet. The backend imports the
+  frame's scenes and settings and manages it from then on
+  ([adopting](/guide/first-deploy#add-the-frame)).
+
+The backend or the cloud then pushes scenes and settings like any other frame.
+
+## Touch and tilt
+
+Every finger reaches the scene as a pointer, so taps, drags and scrolls work as on a touch Pi.
+A device with an accelerometer lends it to the frame: scenes made for tilting read it, and
+**tilt**, **flick**, **shake** and **orientation** reach the scene, as on the reTerminal Sticky.
+
+## Updates
+
+A new FrameOS comes as a new app. To update, install the next release's APK over the old one, the
+same way you installed it (`adb install -r` keeps everything). The frame keeps its scenes,
+settings and link. The backend and the cloud don't offer **Update FrameOS** for an Android frame:
+its FrameOS is the one inside the app.
+
+Every release's APK is signed with the same FrameOS key, which is what lets it install over the
+last one. An APK you built yourself is signed with another key: Android only installs it after
+you uninstall the app, and uninstalling removes the frame's scenes, settings and link.
+
+## Good to know
+
+- **Wi-Fi is Android's.** The admin page has no Wi-Fi settings; change networks in Android's
+  settings (the sheet links there).
+- **No setup hotspot and no frame page on the panel.** The settings sheet takes their place.
+- **Uninstalling removes everything**: the app keeps the frame's files in its own storage.
+- Under the hood, `docs/android-frame.md` in the FrameOS repository describes how the app and the
+  runtime share the screen.
