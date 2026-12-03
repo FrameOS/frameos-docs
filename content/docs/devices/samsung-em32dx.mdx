@@ -1,0 +1,110 @@
+---
+title: "Samsung EMDX 32\" Color E-Paper (EM32DX)"
+description: "Samsung's 32\" 2560×1440 Spectra 6 e-paper sign, driven over your network by a FrameOS frame - setup, how it works, and how to help test it."
+device:
+  vendor: "Samsung"
+  model: "EMDX 32\" Color E-Paper (EM32DX)"
+  driver: "samsung.em32dx"
+  label: "Samsung EMDX 32\" 2560x1440 Spectra 6 Color (EM32DX, over the network)"
+  technology: "E-ink"
+  interface: "Network (MDC + HTTP)"
+  diagonal: 31.5
+  width: 2560
+  height: 1440
+  colors: "6 colors (Spectra 6)"
+  colorCount: 6
+  colorClass: "spectra"
+  productUrl: "https://www.samsung.com/us/business/smart-signage/e-paper/32-inch-emdx-series-color-e-paper-qhd-smart-signage-sku-lh32emdibgbxza"
+  image: "/images/devices/placeholders/samsung-em32dx.svg"
+  links:
+    - label: "node-samsung-emdx (the protocol)"
+      url: "https://github.com/WeeJeWel/node-samsung-emdx"
+    - label: "FrameOS driver source"
+      url: "https://github.com/FrameOS/frameos/tree/main/frameos/src/drivers/samsungEmdx"
+  status: "untested"
+---
+
+The **Samsung EMDX 32"** (EM32DX) is Samsung's color e-paper sign: a 31.5″ E Ink Spectra 6 panel at
+**2560×1440 pixels** in a slim case with its own battery and Wi-Fi. Like all e-paper it keeps its
+picture with no power and only uses power to change it.
+
+No cable runs to it from the frame. A FrameOS frame on the same network (a Raspberry Pi, or any
+Linux computer running FrameOS) renders your [scene](/guide/scenes), and the display downloads
+each new picture from the frame. The smaller sibling is the [Samsung EMDX 13"](/devices/samsung-em13dx).
+
+<Callout type="warn" title="New, and not tested on a real display yet">
+  The driver speaks the protocol of Samsung's own E-Paper app, but so far it has only talked to a
+  stand-in. If you have one of these displays, you can be the first to try it: see
+  [Help test it](#help-test-it).
+</Callout>
+
+## How it works
+
+The `samsung.em32dx` device uses FrameOS's `samsungEmdx` driver. It speaks the protocol Samsung's
+E-Paper app uses, as worked out by [node-samsung-emdx](https://github.com/WeeJeWel/node-samsung-emdx):
+
+1. After each render, the frame connects to the display on port 1515 (Samsung's MDC network
+   control), encrypts the connection and sends the display's PIN.
+2. It tells the display where to fetch the picture: an address on the frame that is open for that
+   one picture only.
+3. The display downloads the picture over your network and refreshes the panel. The frame closes
+   the download once the display has the whole picture, or after 90 seconds.
+
+A picture identical to the last one is not sent again. If a push fails (the display is asleep or
+out of reach, or the PIN is wrong), the frame logs why and tries the same picture again after a
+minute, then two, then four, up to half an hour apart.
+
+## Setup
+
+<Callout type="warn" title="Self-hosted backend only">
+  [FrameOS Cloud](/guide/cloud) can't set up these displays yet: it has no way to give the frame
+  the display's address and PIN. Use a [self-hosted backend](/guide/backend), and a FrameOS release
+  newer than 2026.11.17.
+</Callout>
+
+You need a FrameOS frame on the same network as the display. A [Raspberry Pi](/guide/raspberry)
+with no display of its own is plenty: it only renders.
+
+1. Set the display up on your Wi-Fi with Samsung's E-Paper app, and note its IP address and the PIN
+   the app connects to it with. Give the display a fixed address in your router so it doesn't move.
+2. [Add a frame](/guide/first-deploy) and pick
+   **Samsung EMDX 32" 2560x1440 Spectra 6 Color (EM32DX, over the network)** as its display driver.
+   The width and height follow from the model.
+3. In the frame's settings, under **Device settings**, fill in **Display address** and
+   **Display PIN**.
+4. Save & deploy. The next picture the scene renders goes to the display.
+
+Two settings are optional:
+
+- **Display MAC address**: if the display sleeps between pictures, the frame wakes it with
+  Wake-on-LAN before each new one. Wake-on-LAN doesn't cross routers, so the frame and the display
+  need to be on the same network.
+- **Download port**: by default the display downloads each picture from any free port on the
+  frame, open only while that picture is sent. If a firewall sits between the two, pick a port
+  here and open it on the frame for the display.
+
+Every new picture wakes the display and refreshes the panel, which is slow and costs battery. Set
+the scene's refresh interval to how often its picture really changes.
+
+The picture crosses your network as plain HTTP, so the frame never sends this display the codes it
+would otherwise draw on its own screen, such as the code to link it to a backend. Add the frame
+from the backend instead.
+
+## Help test it
+
+What helps most, once you have a display:
+
+- **Does the picture arrive?** Samsung lists JPEG, PNG and BMP for these displays, and the frame
+  sends PNG.
+- **What does the frame's log say?** Every push that works logs `driver:samsungEmdx` with the bytes
+  sent, how many requests the display made and how many seconds it took. One that fails logs
+  `driver:samsungEmdx:error` with the reason. The PIN is never logged, so the lines are safe to
+  share.
+- **On battery,** does the display answer when the frame calls, and does Wake-on-LAN wake it?
+
+## Status
+
+🟡 **Should work, not yet confirmed on real hardware.** The driver is tested against a stand-in
+that speaks the display's protocol, not a real EM32DX. If you have this display, tell us how it
+went on [GitHub](https://github.com/FrameOS/frameos/issues/new) or
+[Discord](https://discord.gg/9dT9y7EzUw) and we'll mark it confirmed.

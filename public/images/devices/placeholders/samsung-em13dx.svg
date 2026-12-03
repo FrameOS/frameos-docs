@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#ffffff"/>
+<defs><pattern id="d" width="4" height="4" patternUnits="userSpaceOnUse">
+<rect width="4" height="4" fill="#f4f4f0"/><rect width="1" height="1" fill="#d8d8d2"/></pattern></defs>
+<rect x="80.0" y="40.0" width="240" height="180" rx="6" fill="#d9d9d6" stroke="#2b2b2b" stroke-width="3"/>
+<rect x="90.0" y="50.0" width="220" height="160" fill="url(#d)" stroke="#9a9a94"/>
+<rect x="272.0" y="48.0" width="44" height="36" rx="6" fill="#ffffff" fill-opacity="0.9"/>
+<g fill="none" stroke="#1f6feb" stroke-width="4" stroke-linecap="round"><path d="M280.0 62.0a20 20 0 0 1 28 0"/><path d="M286.0 68.0a11 11 0 0 1 16 0"/></g><circle cx="294.0" cy="74.0" r="3" fill="#1f6feb"/>
+<rect x="143" y="252" width="14" height="14" rx="3" fill="#111111" stroke="#00000022"/><rect x="163" y="252" width="14" height="14" rx="3" fill="#f4f4f0" stroke="#00000022"/><rect x="183" y="252" width="14" height="14" rx="3" fill="#e8c832" stroke="#00000022"/><rect x="203" y="252" width="14" height="14" rx="3" fill="#d1352b" stroke="#00000022"/><rect x="223" y="252" width="14" height="14" rx="3" fill="#2956c5" stroke="#00000022"/><rect x="243" y="252" width="14" height="14" rx="3" fill="#2e8b3a" stroke="#00000022"/>
+<text x="200" y="286" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#555">13&quot; · 1600×1200 · over the network</text>
+</svg>
