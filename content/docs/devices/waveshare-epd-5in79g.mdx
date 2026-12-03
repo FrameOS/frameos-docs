@@ -19,7 +19,7 @@ device:
   links:
     - label: "Waveshare wiki"
       url: "https://www.waveshare.com/wiki/5.79inch_e-Paper_Module_(G)"
-  status: "untested"
+  status: "tested"
 ---
 
 The **Waveshare 5.79" (G) e-Paper** is a 5.79″ e-ink panel with a resolution of
@@ -45,8 +45,12 @@ Make sure the letter suffix on your panel's ribbon cable matches the driver - Wa
 product names across revisions. More tips in the
 [Waveshare buying guide](/devices/waveshare-other-displays).
 
+## ESP32 support
+
+An [ESP32-S3](/guide/esp32) drives it too: wire the panel to the board over SPI, set it up as a
+**Custom ESP32 board**, pick this panel (`EPD_5in79g`) and set the pins. Scenes render on the
+microcontroller itself.
+
 ## Status
 
-🟡 **Should work, not yet confirmed on real hardware.** The driver shares its controller logic
-with panels that are confirmed working. If you have this display,
-tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or [Discord](https://discord.gg/9dT9y7EzUw) and we'll mark it confirmed.
+🟢 **Confirmed working** - tested on real hardware, wired to an ESP32-S3.
