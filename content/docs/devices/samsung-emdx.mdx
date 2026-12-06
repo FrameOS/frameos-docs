@@ -58,16 +58,19 @@ turned into the display's shape, as on every FrameOS panel.
 
 1. **Charge it.** The battery ships at about 30% and has to see the charger once before it powers
    the display on its own.
-2. **Decide on Samsung's app.** The display's first start shows QR codes for the **Samsung
+2. **Set it up in Samsung's app.** The display's first start shows QR codes for the **Samsung
    E-Paper** app (Android 10, iOS 15 or later). Setting it up there joins it to your Wi-Fi over
    Bluetooth and asks you to choose a **six-digit PIN**: write the PIN down, the network ways need
    it.
-   - For the **network** ways, set it up in the app and leave it there.
+3. **Choose the Vivid color profile** for the display in the app. Vivid makes the colors properly
+   saturated, and FrameOS adjusts its palette for that before each picture goes out: on another
+   profile the pictures come out duller than they should.
+4. **Leave it in the app, or take it out.**
+   - For the **network** ways, leave it there.
    - For the **USB** ways, the display must **not** be registered in the app: while it is, it
      copies a stick's pictures and never shows them, whatever its schedule says. Remove it from
-     the app first. (Samsung says a display whose setup was skipped only plays pictures from USB,
-     which is all these ways need; that's not tried yet.)
-3. **Find the right port.** Of the two USB-C ports on the back, one is for charging and one for
+     the app once it's on Vivid. The profile stays.
+5. **Find the right port.** Of the two USB-C ports on the back, one is for charging and one for
    copying pictures. The ESP32-S3 goes into the second.
 
 ## An ESP32-S3 as the display's USB stick [#usb]
@@ -107,7 +110,7 @@ The same board can work either way, and you choose when you add the frame:
 
 ### With FrameOS Cloud [#usb-cloud]
 
-1. Take the display out of Samsung's app (above).
+1. Set the display to Vivid and take it out of Samsung's app ([above](#display)).
 2. In [FrameOS Cloud](https://cloud.frameos.net), click **Add frame** and
    [flash an ESP32 from the browser](/guide/cloud#flash-an-esp32-from-the-browser), with the board
    plugged into your computer.
@@ -121,7 +124,7 @@ The same board can work either way, and you choose when you add the frame:
 
 ### With a self-hosted backend [#usb-backend]
 
-1. Take the display out of Samsung's app (above).
+1. Set the display to Vivid and take it out of Samsung's app ([above](#display)).
 2. Click **New frame → Flash embedded device**, pick **ESP32-S3** and **Custom board** (any panel
    will do, it's replaced next), enter your Wi-Fi and add the frame.
 3. In the frame's **Settings**, under **Device**, pick from the **Samsung** group:
@@ -194,7 +197,8 @@ Samsung's app, its buttons keep working, and FrameOS reads its battery.
 - **Any [Raspberry Pi](/guide/raspberry) FrameOS runs on** - a Pi Zero 2 W is plenty - or any other
   Linux machine running FrameOS, on the same network as the display. No screen is wired to it.
 - **A [self-hosted backend](/guide/backend)** to manage it.
-- The display set up in Samsung's app, and its **PIN**.
+- The display set up in Samsung's app on the **Vivid** color profile ([above](#display)), and its
+  **PIN**.
 
 ### Set it up [#network-setup]
 
@@ -249,8 +253,8 @@ A self-hosted backend's [virtual frame](/guide/virtual) renders its scenes on th
 an EMDX as its display and the backend sends each picture to the display over the network itself,
 the same way a Pi does: no Pi, no board, nothing but the backend.
 
-1. Set the display up in Samsung's app, note its PIN and give it a fixed address (as
-   [above](#network-setup)).
+1. Set the display up in Samsung's app on the Vivid color profile ([above](#display)), note its
+   PIN and give it a fixed address (as [above](#network-setup)).
 2. In the backend, click **New frame → Virtual frame**.
 3. In the frame's settings, under **Virtual frame**, set **Display** to **Samsung EMDX 32"
    (EM32DX) on the network** or the 13". The size follows from the display, turned by
@@ -279,6 +283,10 @@ hands the display nothing but pure ink colors. The display shows FrameOS's dithe
 everything in the frame's **Colors** section applies - the automatic fit, the palette, a photo's
 own [color profile](/guide/colors).
 
+Set the display's color profile to **Vivid** in Samsung's E-Paper app, on every way above. Vivid
+makes the colors properly saturated, oversaturated even, and FrameOS adjusts its palette for that
+before it sends a picture. On another profile the same picture comes out flatter.
+
 ## Scenes for a display this size [#scenes]
 
 - **It's slow color e-paper.** Scenes know it as such and draw for it, and every new picture is
@@ -296,6 +304,8 @@ own [color profile](/guide/colors).
 - **USB, and nothing shows**: the display is still registered in Samsung's app (remove it), the
   cable charges but carries no data, or the board is in the charging port. The frame's logs show
   `usb_disk:unread` when the display never took the stick.
+- **Colors look dull or flat**: the display isn't on the **Vivid** color profile. Set it in
+  Samsung's app (for the USB ways, before you take the display out of it again).
 - **USB, and an old picture shows**: the file name lost its `{n}`, so every picture has the same
   name and the display shows the copy it already has.
 - **Network, and nothing shows**: the frame's logs say why on a `driver:samsungEmdx:error` line - a
