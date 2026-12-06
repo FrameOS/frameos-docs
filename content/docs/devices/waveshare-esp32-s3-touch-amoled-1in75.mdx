@@ -17,6 +17,7 @@ device:
   platforms:
     - "esp32-s3"
   flasherBoard: "waveshare_esp32_s3_touch_amoled_1_75"
+  image: "/images/devices/placeholders/waveshare-esp32-s3-touch-amoled-1in75.svg"
   status: "tested"
 ---
 
@@ -45,8 +46,9 @@ Pick the **Waveshare ESP32-S3-Touch-AMOLED-1.75** hardware preset
   ([input events](/guide/scenes#input)), and a swipe in from the rim is the frame's: up for the
   scene switcher, down for the frame's settings, left and right for back and forward.
 - **Two keys** ([button standard](/guide/buttons)): PWR pressed turns the screen off
-  or on, held it opens the scene switcher; BOOT held is the [voice chat](/guide/esp32#voice-chat)
-  key.
+  or on, held it opens the scene switcher; BOOT held is the [voice chat](/guide/esp32#voice-chat):
+  the board's microphones listen while you hold it, and its speaker plays the frame's sounds. The
+  voice chat's switches are under **Settings → Buzzer, LED and microphone**.
 - **Brightness and dimming.** **Power** sets the screen's **Brightness**, and **Dim when idle**
   lowers it after a while without a touch or a key; the frame's own page has a Brightness bar too
   ([settings](/guide/settings#power-and-battery)).
@@ -58,8 +60,8 @@ Pick the **Waveshare ESP32-S3-Touch-AMOLED-1.75** hardware preset
 
 ## Not tried yet
 
-The TF slot, the speaker and the microphones are wired up in the preset but haven't been tried
-on the board yet, so the voice chat on BOOT is untested.
+The TF slot is wired up in the preset but hasn't been tried on the board yet, and neither has a
+whole voice chat turn on BOOT.
 
 ## Setup
 

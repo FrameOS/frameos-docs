@@ -3,7 +3,8 @@ title: The ESP32
 description: Run FrameOS on an ESP32-S3 microcontroller - flash from the browser, render full scenes on-device, sleep on a battery, update over the air.
 ---
 
-FrameOS runs on **ESP32-S3 microcontrollers** - no Linux, no SD card, no SSH. The backend,
+FrameOS runs on **ESP32-S3 microcontrollers** (and the ESP32-S31 of Espressif's
+[ESP-Mosaico](/devices/espressif-esp-mosaico)) - no Linux, no SD card, no SSH. The backend,
 [FrameOS Cloud](/guide/cloud#flash-an-esp32-from-the-browser) or
 [flash.frameos.net](/guide/flasher) flashes a firmware image over USB straight from the browser, and
 from then on the device renders its scenes **itself**, drives the panel, and - with a backend or
@@ -21,15 +22,17 @@ do is a short, specific list - it's [at the bottom of this page](#what-it-cannot
   account: [flash.frameos.net](https://flash.frameos.net/) flashes it over USB with your board,
   WiFi and starter scenes, and its board tools change the WiFi or update the firmware later over
   the same cable - an ESP32 has no admin page of its own. The **thin-client** boards below
-  can't run standalone: an ESP32-C3 is rendered for by a self-hosted backend or by the cloud,
+  can't run standalone: an ESP32-C3 or a [classic ESP32](#classic-esp32) is rendered for by a
+  self-hosted backend or by the cloud,
   where it counts as one of a paid plan's [cloud-rendered frames](/guide/cloud#limits), and a
   [Pico](/guide/pico) needs the self-hosted backend.
 </Callout>
 
 <Callout title="Two kinds of microcontroller frame">
-  An **ESP32-S3 with PSRAM** renders scenes on the device itself. A **PSRAM-less board**
-  (ESP32-C3, and the [Pico W boards](/guide/pico)) can't hold a renderer, so it runs as a *thin
-  client*: the backend renders and dithers the scene and the device streams the finished panel
+  An **ESP32-S3 with PSRAM** (or the ESP-Mosaico's S31) renders scenes on the device itself. A
+  **PSRAM-less board** (ESP32-C3, the [classic ESP32](#classic-esp32) and the
+  [Pico W boards](/guide/pico)) can't hold a renderer, so it runs as a *thin client*: the backend
+  or the cloud renders and dithers the scene and the device streams the finished panel
   bytes. Both are set up the same way and look identical in the backend. An S3 can work the same
   way by choice - see [rendering on the server](#render-on-server).
 </Callout>
@@ -42,12 +45,16 @@ do is a short, specific list - it's [at the bottom of this page](#what-it-cannot
   The reference bare board is the
   [Seeed XIAO ESP32-S3](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html?sensecap_affiliate=NK0JMuC&referring_service=link)
   (8&nbsp;MB flash, 8&nbsp;MB octal PSRAM), but most people start from an
-  [all-in-one board](#supported-boards) that already has a panel attached.
+  [all-in-one board](#supported-boards) that already has a panel attached. The ESP-Mosaico's
+  ESP32-S31 renders on the device too. A board without PSRAM - an ESP32-C3 or a
+  [classic ESP32](#classic-esp32) - runs as a thin client instead.
 - **A panel**: any Waveshare-family SPI e-paper panel, wired over SPI, the 10.3" IT8951 panel,
   one tiny I2C OLED, the touch LCDs of the [SenseCAP Indicator](/devices/seeed-sensecap-indicator),
   the [Sunton ESP32-8048S070](/devices/sunton-esp32-8048s070) and the
   [Guition ESP32-4848S040](/devices/guition-esp32-4848s040), the round AMOLED of the
-  [Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), the LCDs
+  [Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), the square
+  AMOLED of the [ESP-Mosaico](/devices/espressif-esp-mosaico), the reflective LCD of the
+  [Waveshare ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2), the LCDs
   of Elecrow's CrowPanel [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0),
   [Advance 2.8"](/devices/elecrow-crowpanel-advance-2in8), round
   [1.46" rotary](/devices/elecrow-crowpanel-1in46-rotary) and
@@ -77,6 +84,8 @@ filled in for you:
 | [Sunton ESP32-8048S070](/devices/sunton-esp32-8048s070) | S3 | 7" 800×480 color LCD, touch | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, BOOT button, microSD |
 | [Guition ESP32-4848S040](/devices/guition-esp32-4848s040) | S3 | 4" 480×480 color LCD, touch | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, no button - the edges swipe |
 | [Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) | S3 | 1.75" round 466×466 AMOLED, touch | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 2 buttons, everything drawn inside the circle |
+| [Waveshare ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2) | S3 | 4.2" 400×300 reflective black/white LCD | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 2 buttons, speaker and microphones, clock, TF card, 18650 battery |
+| [Espressif ESP-Mosaico](/devices/espressif-esp-mosaico) | S31 | 2.16" 480×480 AMOLED, touch | 32&nbsp;MB PSRAM, 16&nbsp;MB flash, AI and BOOT keys, speaker and microphone, accelerometer, battery gauge |
 | [Elecrow CrowPanel 5.79"](/devices/elecrow-crowpanel-5in79) | S3 | 5.79" black/white, partial refresh | 5 keys, TF card |
 | [Elecrow CrowPanel 4.2"](/devices/elecrow-crowpanel-4in2) | S3 | 4.2" black/white, partial refresh | The 5.79"'s 5 keys, TF card |
 | [Elecrow CrowPanel Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0) | S3 | 7" 800×480 color LCD, touch | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, BOOT button, clock |
@@ -88,13 +97,16 @@ filled in for you:
 | [Seeed XIAO ePaper Display Board EE02](/devices/seeed-xiao-epaper-ee02) | S3 | 13.3" Spectra 6, portrait | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 buttons, battery |
 | [Seeed XIAO ePaper Display Board EE03](/devices/seeed-xiao-epaper-ee03) | S3 | 10.3" 16-level grayscale (IT8951) | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 buttons, battery, temperature sensor |
 | [Seeed XIAO ePaper Display Board EE04](/devices/seeed-xiao-epaper-ee04) / [EE05](/devices/seeed-xiao-epaper-ee05) | S3 | Any 24-pin panel (EE04: also the 7.3" Spectra 6 on 50 pins) | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 buttons, battery - pick your panel and the preset stays |
+| [XTEINK X4 Pro](/devices/xteink-x4-pro) | S3 | 4.26" black/white, touch | A reader: 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 keys and a Home pad, frontlight, battery gauge, TF card |
 | [TRMNL OG](/devices/trmnl-og) | C3 | 7.5" black/white | Thin client - backend or cloud renders |
 | [TRMNL BWRY](/devices/trmnl-bwry) | C3 | 7.5" 4-color | Thin client - backend or cloud renders |
 | [XTEINK X4](/devices/xteink-x4) | C3 | 4.26" 4-grey | Thin client - backend or cloud renders |
 | [Seeed XIAO 7.5" ePaper Panel](/devices/seeed-xiao-7in5-epaper-panel) | C3 | 7.5" black/white | Thin client - backend or cloud renders |
 | [ESP32-C3 0.42" OLED board](/devices/esp32-c3-oled-0in42) | C3 | 0.42" SSD1306 OLED, 72×40 (I2C) | The tiny HW-675 / 01Space dev board, 4&nbsp;MB flash, BOOT button - thin client |
 
-Anything else is a **Custom ESP32 board**: pick the panel, set the pins, done. The
+Anything else is a **Custom ESP32 board**: pick the panel, set the pins, done - an ESP32-S3
+renders on the device, and a [classic ESP32](#classic-esp32) (the WROOM-32 dev boards) works as a
+thin client. The
 [Pimoroni Inky Frame](/guide/pico) boards carry a Pico instead of an ESP32 and have
 [their own page](/guide/pico). The [Seeed Studio buying guide](/devices/seeed-buying-guide) compares
 the reTerminals and Seeed's XIAO boards.
@@ -107,18 +119,20 @@ Boards people ask about that FrameOS can't drive yet. Each has a device page say
   [E1003](/devices/seeed-reterminal-e1003) drives its 10.3" glass through an IT8951 controller; the
   TRMNL X drives its glass without one.
 - [Seeed reTerminal D1001](/devices/seeed-reterminal-d1001) - an ESP32-P4 with an 8" MIPI-DSI LCD.
-  The firmware builds for the S3 and C3.
+  The firmware builds for the S3, the S31, the C3 and the classic ESP32.
 
 ## Flash the device
 
 1. Click **New frame** in the backend and choose **Flash embedded device**.
-2. Pick the platform (**ESP32-S3** or **ESP32-C3**), your hardware preset or panel, and enter
-   your WiFi credentials.
+2. Pick the platform (**ESP32-S3**, **ESP32-S31** for the ESP-Mosaico, **ESP32-C3 (thin client)**
+   or **ESP32 classic (thin client)**), your hardware preset or panel, and enter your WiFi
+   credentials.
 3. Connect the board over USB on the **Connect over USB** card. It reads the board and offers the
    next step: **Flash FrameOS & set up this frame** on a blank board, **Set up as this frame** on
    one that runs FrameOS but isn't provisioned yet, and **Update over USB** / **Apply frame settings** later on.
 4. The browser writes the published release image that matches the board's chip and flash size (it
-   reads the flash id, so a 16&nbsp;MB board gets the 16&nbsp;MB layout and a 4&nbsp;MB C3 its own)
+   reads the chip and its flash id, so a 16&nbsp;MB board gets the 16&nbsp;MB layout, a 4&nbsp;MB C3 or
+   classic ESP32 its own, and no board another chip's image)
    and then sends this frame's settings over the USB console - preset, panel, pins, WiFi, backend
    address, API key, hostname, HTTP response limit and admin login. What a console line can't carry
    (an HTTPS certificate, service keys, the schedule) arrives with the first settings sync over
@@ -130,10 +144,13 @@ Boards people ask about that FrameOS can't drive yet. Each has a device page say
    log come back to the frame's Logs panel. Every browser flasher checks the image against the
    FrameOS release signature before it writes a byte. Either USB port a board offers works: the chip's own
    *USB JTAG/serial debug unit*, or a *USB Single Serial* UART bridge like the CH340 on the Seeed
-   reTerminals. Or download the image from the
+   reTerminals. The ESP-Mosaico's USB-C is the chip's own USB port, which comes back as another
+   USB device when the board restarts to be flashed and again when FrameOS starts: the page asks
+   you to **Choose the port** each time. Or download the image from the
    [release](https://github.com/FrameOS/frameos/releases) and flash it by hand - there is one per
    chip and flash layout (`-generic` is 8&nbsp;MB on an S3 and 4&nbsp;MB on a C3, next to `-4mb`,
-   `-8mb`, `-16mb` and `-32mb`):
+   `-8mb`, `-16mb` and `-32mb`; a classic ESP32's are `esp32-generic` and `esp32-8mb` and up, and
+   the ESP-Mosaico has one, `esp32-s31-generic`, which needs esptool 5.7 or later):
 
    ```bash
    esptool.py --chip esp32s3 --port /dev/tty.usbmodem* --baud 460800 \
@@ -150,8 +167,8 @@ a crowded 2.4&nbsp;GHz band.
 
 ### Standalone, from flash.frameos.net [#standalone]
 
-[flash.frameos.net](https://flash.frameos.net/) flashes and sets up an ESP32-S3 with no backend and
-no account. Pick a hardware preset or a panel, name the frame, enter your WiFi, and tick the scenes
+[flash.frameos.net](https://flash.frameos.net/) flashes and sets up an ESP32-S3 (or the ESP-Mosaico)
+with no backend and no account. Pick a hardware preset or a panel, name the frame, enter your WiFi, and tick the scenes
 to start with: every sample scene a standalone frame can run (nothing that needs a Pi or an
 account's API key), each with its picture, grouped by category with a tickbox per category and a
 search. Presets fill the list for you - *A few to start*, *Interactive LCD scenes*, *Best for
@@ -160,15 +177,17 @@ didn't fit. The [Scene store](/guide/scenes#frame-apps) is always in, so the fra
 scenes by itself later. A **Layout** select under the presets picks the
 [layout](/guide/scenes#layouts) the scenes wear, each with its picture: *No layout*, the layouts
 *Made for this board*, the *Desktops* and the *Full screen* ones. The reTerminal Sticky starts on
-its own layout and the E1001 to E1004 on *reTerminal*. The scenes go over the cable compressed and
-in batches, so even *Everything* - a hundred-odd scenes - is on a reTerminal Sticky in three to five
-minutes. Your browser's time zone goes along. A board that takes taps and has
+its own layout and the E1001 to E1004 on *reTerminal*. The scenes go over the cable compressed, in
+one upload the board unpacks straight into its storage and switches to in one go, so a cable pulled
+halfway leaves the scenes it had: a megabyte of scenes is on a reTerminal Sticky in about 40
+seconds. A board that can't take the whole set at once - older firmware, or too little room - gets
+it in batches. Your browser's time zone goes along. A board that takes taps and has
 nothing marked to start on opens on the [scene switcher](/guide/scenes#input); a board of keys starts
 on the first scene you picked.
 
 Afterwards the page's board tools work over the same cable: the USB log, a new WiFi network, a
 restart, and a firmware update that keeps every setting - a standalone board has no control plane
-to update it over the air. The ESP32-C3 boards aren't on it: they need a backend or
+to update it over the air. The ESP32-C3 boards and the classic ESP32 aren't on it: they need a backend or
 [FrameOS Cloud](/guide/cloud#flash-an-esp32-from-the-browser) to render for them. The page counts,
 anonymously, how often it's opened and how flashes end; nothing is kept on your computer.
 [The flasher](/guide/flasher) walks through every step of the page.
@@ -339,7 +358,8 @@ their drawn size, as on a Pi.
   that migrates something can be declared a required stop: a frame further behind installs that
   release first and the next update takes it the rest of the way, and both control planes say so
   before you press Update. (The 4&nbsp;MB flash profile has no OTA slot; those boards update over
-  USB.)
+  USB. A [classic ESP32](#classic-esp32) with more flash doesn't look for updates itself: it installs
+  one the backend or the cloud sends it.)
 - **Deploys and update progress**: the backend's deploy drawer has three buttons for an ESP32 -
   **Deploy scenes & settings**, **Deploy new firmware** and **Deploy both** - and both control
   planes show a running update on the frame's card: *updating firmware 42%*, *rebooting into
@@ -360,7 +380,7 @@ their drawn size, as on a Pi.
   own page, a list as on a phone: **Render again**, **Restart FrameOS** and **Reboot**, then
   **Current scene** (the scene's own settings) and a row each for **Wi-Fi** (with a scan and
   *Other network…*), [Bluetooth](#bluetooth), **Display** (the rotation, auto-rotate, the
-  [scale](/guide/settings#render-scale), brightness), **Layout**, **Sounds**, **Power** (the
+  [scale](/guide/settings#render-scale), brightness, a frontlit reader's light), **Layout**, **Sounds**, **Power** (the
   battery and **Stay awake after a press or tap**), **Date and time** when it's offline,
   **Updates** (**Check for updates**, **Install update** and **Update scenes**), **Managed by**,
   **Service keys** - the keys the apps use, typed on the frame itself - and **About**, what the
@@ -376,12 +396,14 @@ their drawn size, as on a Pi.
 - **Logs and metrics** stream to the backend, and the last 128 lines are kept in a ring buffer on
   the device, readable over the serial console when the network is down. When the backend doesn't
   answer, the frame keeps its lines and tries again once a minute instead of waiting out a timeout
-  at every step of a render.
+  at every step of a render. After a crash, the first line the board logs when it's back - a `wake`
+  with `"cause":"panic"` - says what went wrong, in which task and at which code addresses: paste
+  it into a bug report.
 - **An on-device scheduler**: per-scene render intervals plus minute/hour/weekday schedules that
   switch scenes, fire events, or restart/reboot the device (a **Maintenance** entry in the
   Schedule panel), evaluated on the device in the frame's
-  [time zone](/guide/settings#time-zone). The
-  JavaScript `format()` helper follows the frame's time zone too. The wait between
+  [time zone](/guide/settings#time-zone). An entry, or the whole schedule, switched off in the
+  panel doesn't fire. The JavaScript `format()` helper follows the frame's time zone too. The wait between
   renders counts from when the render was due, so a scene that renders every second does so every
   second, not every other one.
 - **Buttons**: GPIO buttons (the board presets know where they are, and which
@@ -390,7 +412,10 @@ their drawn size, as on a Pi.
   `gpio` `down` / `up` edges
   ([details](/guide/scenes#input)), so a press can change a scene, re-render, or run anything you
   wire up in the editor. Every edge is timestamped by the button task, so a tap made during a
-  30-second panel refresh is still a tap, and a 30&nbsp;ms debounce catches quick double taps.
+  30-second panel refresh is still a tap, and a 30&nbsp;ms debounce catches quick double taps. On
+  e-paper that refreshes whole and slowly - the 13.3" E1004, say - a picture a key asked for waits
+  until the keys have been still for a tenth of the last refresh (a second at most), so Next pressed
+  twice is one refresh that lands two steps on.
   Change the button map in the frame's settings; the board picks it up on its next
   settings sync and restarts. What a press does whatever scene is showing - the next scene, say -
   is a [button action](#button-actions).
@@ -399,7 +424,8 @@ their drawn size, as on a Pi.
   know when to let go, and a press the board had no room for sounds a dull "no". **Button beep
   GPIO** and **Button beep tone (Hz)** sit under the frame's GPIO buttons; on the console it's
   `set buzzer_pin`, `set buzzer_tone_hz` and `beep` to test. The Waveshare
-  PhotoPainter and 13.3E6 play the same notes on their speaker, and the CrowPanel 2.01" watch on its
+  PhotoPainter, 13.3E6, RLCD-4.2 and round AMOLED and the ESP-Mosaico play the same notes on their
+  speaker, and the CrowPanel 2.01" watch on its
   vibration motor. **Tap and click sounds** set to
   *Silent* mutes the clicks and the loading chirp on any board that makes them.
 - **Sounds from scenes**: a scene can play notes of its own with `frameos.tone()` - the frame's
@@ -459,9 +485,10 @@ nothing was heard. It's one conversation per frame, so a follow-up like *"no, th
 knows what the last sentence did. A sentence can be up to 30 seconds long.
 
 - **Which boards**: the reTerminal E1001 and E1002 (hold REFRESH), the E1003
-  (REFRESH), the reTerminal Sticky (the Action key), the Waveshare PhotoPainter (KEY1) and 13.3E6
-  (BOOT) through their codec's microphones, the round AMOLED (BOOT), and Elecrow's CrowPanel 2.01"
-  watch (the crown) and Advance 2.8" (BOOT). The E1004 has no microphone; a PDM microphone on its J2
+  (REFRESH), the reTerminal Sticky (the Action key), the Waveshare PhotoPainter (KEY1), 13.3E6
+  (BOOT), ESP32-S3-RLCD-4.2 (BOOT) and round AMOLED (BOOT) through their codec's microphones, the
+  [ESP-Mosaico](/devices/espressif-esp-mosaico) (AI), and Elecrow's CrowPanel 2.01" watch (the crown)
+  and Advance 2.8" (BOOT). The E1004 has no microphone; a PDM microphone on its J2
   header works once **Microphone GPIO** in Settings names its pins. A Pi frame can't do this yet.
 - **Which key**: the Action key held ([Buttons](/guide/buttons)), or any
   [button action](#button-actions) set to *Voice chat*, always on a long press - the frame listens
@@ -483,19 +510,25 @@ knows what the last sentence did. A sentence can be up to 30 seconds long.
 The [SenseCAP Indicator](/devices/seeed-sensecap-indicator)'s 4" 480×480 color touch LCD, the 7"
 800×480 of the [Sunton ESP32-8048S070](/devices/sunton-esp32-8048s070), the 4" of the
 [Guition ESP32-4848S040](/devices/guition-esp32-4848s040), the round 1.75" AMOLED of the
-[Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) and
+[Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), the square
+2.16" AMOLED of Espressif's [ESP-Mosaico](/devices/espressif-esp-mosaico) and
 Elecrow's CrowPanels - the [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0) and
 [Advance 2.8"](/devices/elecrow-crowpanel-advance-2in8), the round
 [1.46" rotary](/devices/elecrow-crowpanel-1in46-rotary) and the
-[2.01" watch](/devices/elecrow-crowpanel-2in01-watch) - bring a fast screen to the ESP32. That changes what a microcontroller frame can do:
+[2.01" watch](/devices/elecrow-crowpanel-2in01-watch) - bring a fast screen to the ESP32. So does the
+reflective LCD of the [Waveshare ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2): black on
+white with no backlight, so it reads like paper, but a picture shows the moment it's written. That
+changes what a microcontroller frame can do:
 
 - **Animation.** A scene whose render interval is under a second runs back to back: the store's
   *DVD Logo Bounce*, written in JSX, moves at about 29 frames a second, and the board's talk with
   the backend - scenes, settings, commands, logs and the picture - runs on a task of its own
   meanwhile. The scene draws straight into the LCD's own frame buffer, and only the part of the
-  picture that changed is drawn again.
-- **Touch.** The touch glass of these boards, the [reTerminal Sticky](/devices/seeed-reterminal-sticky)
-  and the [E1003](/devices/seeed-reterminal-e1003) reaches scenes as the same `pointerDown`,
+  picture that changed is drawn again. A list you drag follows the finger, a flick glides on and
+  eases to a stop, and a scroll moves what's already on the screen and draws only what scrolled in.
+- **Touch.** The touch glass of these boards, the [reTerminal Sticky](/devices/seeed-reterminal-sticky),
+  the [XTEINK X4 Pro](/devices/xteink-x4-pro) and the [E1003](/devices/seeed-reterminal-e1003) reaches
+  scenes as the same `pointerDown`,
   `pointerMove`, `pointerUp`, `tap`, `doubleTap`, `longPress` and `swipe` events a Pi's
   touchscreen sends ([details](/guide/scenes#input)), and two fingers on the E1003 or the Sticky
   make a `pinch`. A swipe in from the screen's edge is the
@@ -543,7 +576,7 @@ Elecrow's CrowPanels - the [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in
   since there's no room for two.
 - **Storing scenes.** While a push writes scenes to flash, an RGB LCD shows the FrameOS mark and
   *Updating*: a flash write stops the chip from refreshing the screen, so the picture would tear.
-  The new scene replaces it when it's stored. The round AMOLED keeps its own picture and needs
+  The new scene replaces it when it's stored. The AMOLEDs keep their own picture and need
   neither.
 - **Round screens.** On the round AMOLED and the CrowPanel 1.46" rotary the switcher, the
   settings, the frame page, the keyboard and the edge swipes keep inside the circle, and scenes can do the same
@@ -568,16 +601,16 @@ Keys are read as a US keyboard unless the frame's storage has a `keyboard.json` 
 as `{"inherits": "us", "keys": {"KeyY": ["z", "Z"], "KeyZ": ["y", "Y"]}}` - each key's unshifted,
 shifted and AltGr character, everything it doesn't list as on a US keyboard. On the console, `bt`
 lists the paired devices, `bt pair` and `bt connect <address>` pair one, and `bt forget` forgets
-them. The ESP32-C3 has no Bluetooth support.
+them. The thin clients - the ESP32-C3 and the classic ESP32 - have no Bluetooth support.
 
 FrameOS isn't a Bluetooth-qualified product. If you sell hardware with FrameOS and Bluetooth
 switched on, qualifying it and the radio approvals of your market are yours to do.
 
 ## The accelerometer [#accelerometer]
 
-The [reTerminal Sticky](/devices/seeed-reterminal-sticky) and the round
-[Waveshare AMOLED 1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) have an accelerometer, and
-FrameOS reads it:
+The [reTerminal Sticky](/devices/seeed-reterminal-sticky), the round
+[Waveshare AMOLED 1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) and the
+[ESP-Mosaico](/devices/espressif-esp-mosaico) have an accelerometer, and FrameOS reads it:
 
 - **Auto-rotate**, in the frame's settings and under Display on its own page, turns the picture to
   stand upright as you turn the frame, at once and without a restart.
@@ -634,7 +667,7 @@ in about a tenth of a second instead of scanning, and loads the scene while WiFi
 
 **Buttons wake the frame.** Every GPIO button on a wake-capable pin is armed as a wake source
 next to the timer, and so is the touch glass where the board keeps its touch controller powered
-through the sleep (the Sticky and the round AMOLED; the E1003 wakes on its keys). A press brings the frame up early and reaches the scene like any
+through the sleep (the Sticky, the E1003 and the round AMOLED). A press brings the frame up early and reaches the scene like any
 other press - held, it's a `longPress` - and that
 pass renders, so "next photo" works on a sleeping frame. A press made while a battery frame is
 still rendering holds the sleep for one more pass instead of being lost. While
@@ -664,8 +697,8 @@ device, so a value set from the control page survives the deep sleep instead of 
 render, and a frame awake on USB is nudged to pull at once.
 
 The board presets carry the battery wiring - the PhotoPainter and 13.3E6 headers, the Seeed
-reTerminals' switched divider, the XIAO ePaper boards, the TRMNL and the XTEINK X4 (only the
-E1004's is verified on hardware so far) - and the [reTerminal E1004](/devices/seeed-reterminal-e1004)
+reTerminals' switched divider, the XIAO ePaper boards, the TRMNL, the XTEINK X4 and the
+RLCD-4.2's 18650 (only the E1004's is verified on hardware so far) - and the [reTerminal E1004](/devices/seeed-reterminal-e1004)
 preset also switches on `deep_sleep_on_battery` with a 15-minute `wake_check`, so it sleeps on its
 5000&nbsp;mAh cell and stays connected on USB out of the box. A frame provisioned before its preset
 knew the wiring keeps `battery_pin -1` until you re-run `set hardware` on the console or fill in the
@@ -674,7 +707,8 @@ three values under **Power**.
 The reTerminal E-series also carry a charger and a clock chip, which FrameOS reads. With USB plugged in the charger says so, and the frame never counts as on battery -
 so it doesn't deep-sleep on your desk - and the metrics show whether the cell is charging. The
 clock sets the time on a cold boot, before WiFi is up, and every time sync writes it back. The
-[reTerminal Sticky](/devices/seeed-reterminal-sticky) has a fuel gauge instead of a divider, which
+[reTerminal Sticky](/devices/seeed-reterminal-sticky), the [XTEINK X4 Pro](/devices/xteink-x4-pro)
+and the [ESP-Mosaico](/devices/espressif-esp-mosaico) have a fuel gauge instead of a divider, which
 reports the charge itself, and the [PhotoPainter](/devices/waveshare-esp32-s3-photopainter)
 reads its cell and its charging from its power chip, and powers its audio chips and panel down
 before each deep sleep.
@@ -717,8 +751,62 @@ scene's data sources - so a battery frame's wake is WiFi, one request and the re
 - **The board holds nothing a scene does.** It's sent one empty scene, no service keys and no
   scene state.
 
-This is how the thin-client boards (ESP32-C3, Pico) always work; on an S3 it's a choice you can
-undo at any time. The frame changes over at its next render.
+This is how the thin-client boards (ESP32-C3, [classic ESP32](#classic-esp32), Pico) always work; on
+an S3 it's a choice you can undo at any time. The frame changes over at its next render.
+
+A board without PSRAM - an ESP32-C3 or a classic ESP32 - has room for one secure connection at a
+time, so on FrameOS Cloud it keeps no line to the cloud open beside its picture pulls. It checks in
+after a pull instead: it hears what's waiting for it - a command, a settings push, an update
+notice - and closes the line again, at most once a minute while it's awake and before every deep
+sleep. Between check-ins the workspace says *next check-in in 4 min*, and what you send waits for
+it.
+
+## The classic ESP32 [#classic-esp32]
+
+The original ESP32 - the WROOM-32 modules on most cheap dev boards - has no PSRAM, so like the
+ESP32-C3 it's a [thin client](#render-on-server): a [self-hosted backend](/guide/backend), or
+[FrameOS Cloud](/guide/cloud#limits) on a paid plan, renders every scene and the board draws the
+picture. Choose **ESP32 classic (thin client)** as the platform when you add the frame.
+
+- **Panels.** The picture has to fit in the chip's own memory beside the WiFi: 96,000 bytes at most,
+  the [7.5" (B V2)](/devices/waveshare-epd-7in5b-v2)'s. The black-and-white, grey and three- and
+  four-ink panels up to 7.5" fit. The six- and seven-color ones (Spectra 6, ACeP), the 7.5" B HD
+  and the 10" and bigger ones don't: the backend warns you before you flash, and the cloud's
+  flasher lists only the panels that fit.
+- **Wiring.** Its default pins are the VSPI ones - RST 16, DC 19, CS 5, BUSY 17, SCK 18, MOSI 23 -
+  clear of the module's flash and its console. `set pins` changes them, as on any board.
+- **Flashing.** From a backend's **Connect over USB** card, through flash.frameos.net
+  [for a backend](/guide/flasher#backend), or from FrameOS Cloud's **Add frame**, where it has a
+  group of its own: *Classic ESP32 + Waveshare panel, drawn by FrameOS Cloud*. The cloud checks
+  that your plan has room for another cloud-rendered frame before it writes a byte. The console is
+  the chip's UART behind the board's USB-UART bridge, at 115200 baud.
+- **Images.** The release has its own: `esp32-generic` for the 4&nbsp;MB modules, and `esp32-8mb`,
+  `-16mb` and `-32mb` for bigger flash. The browser flashers pick one by the chip and its flash
+  size, and won't write an S3's or a C3's image onto it. A 4&nbsp;MB board updates over USB; a bigger
+  one installs an update the backend or the cloud sends it, but doesn't look for one itself.
+- **Sleep.** It deep-sleeps like the other boards, and one key - the first the board names - wakes
+  it.
+
+The 7.5" (B V2) suits it well. On any ESP32 a new picture whose red hasn't changed goes up on that
+panel as a black-and-white update in about 2.5 seconds, where its three-color refresh takes about
+26. A change in the red, the first picture after a boot or a wake, and every eleventh picture get
+the full refresh, which clears the ghosts.
+
+## An ESP32-S3 as a USB stick [#usb-stick]
+
+An ESP32-S3 can also drive a display that shows the pictures on a USB stick - Samsung's
+[EMDX color e-paper](/devices/samsung-emdx), a TV, a digital picture frame. Plugged into the
+display's USB port, the board poses as a stick holding one picture, and each time the scene draws a
+new one it unplugs itself in software for a moment and comes back with the new picture, which the
+display copies and shows. The board renders the scene itself, or a backend or FrameOS Cloud renders
+for it and it hands the finished picture on.
+
+Pick **USB disk for a display that shows a USB stick (ESP32-S3)** or one of the Samsung devices
+in the frame's settings, or in FrameOS Cloud's flasher the group **An ESP32-S3 as a USB stick,
+plugged into a display**. Once it's in the display, the board's USB port is the display's, so its
+logs come through the backend or the cloud and updates over the air; hold **BOOT** while you plug
+it into a computer to flash it again. The [Samsung EMDX guide](/devices/samsung-emdx#usb) has the
+steps and every setting.
 
 ## How fast is it? [#performance]
 
@@ -777,25 +865,22 @@ Default pins target the XIAO ESP32-S3 (a board preset overrides all of these):
 
 Remap at runtime with `set pins rst=5,dc=4,cs=3,busy=6,sck=7,mosi=9,pwr=-1` on the serial
 console, in the captive portal, or per-frame in the backend. The 13.3" Spectra 6 panel has two
-controllers and needs `cs2` as well.
+controllers and needs `cs2` as well. A [classic ESP32](#classic-esp32) defaults to its VSPI pins
+instead.
 
 ## What it cannot do [#what-it-cannot-do]
 
 Straight, so you can decide before you buy:
 
 - **Panels**: Waveshare-family SPI e-paper, the 10.3" IT8951, one small I2C OLED, and the LCDs
-  of the SenseCAP Indicator, the Sunton and Guition boards, Elecrow's CrowPanels and Waveshare's
-  round AMOLED only. No
+  of the SenseCAP Indicator, the Sunton and Guition boards, Elecrow's CrowPanels, Waveshare's
+  round AMOLED and reflective LCD and the ESP-Mosaico's AMOLED only. No
   HDMI, no other LCDs, no Pimoroni Inky HATs, no Python-backed drivers. The 12.48"
   multi-controller panels need a Pi.
 - **Two apps are missing**: *Chromium screenshot* and *RTSP camera snapshot*. Both need to launch
   a real program on a real OS.
 - **No video.** The [video scenes](/guide/scenes#video) play through ffmpeg on a Pi; the store
   doesn't offer them to an ESP32.
-- **No Nim app editing.** Scenes run [interpreted](/guide/scenes#execution), like everywhere else.
-  You can write and fork apps in **JavaScript/TypeScript** and use JS code nodes, but editing an
-  app's Nim source means compiling, which means a Pi. The backend warns you when a scene contains
-  Nim, and offers **Convert to an interpreted scene** to port it to JavaScript.
 - **Fonts come from the card.** One built-in typeface, plus TrueType files and color emoji from
   the SD card ([Fonts](#fonts)); other formats need converting first.
 - **No on-device admin web app.** The frame answers the HTTP API and serves a setup page, but the
@@ -813,10 +898,10 @@ Straight, so you can decide before you buy:
 
 | | Raspberry Pi | ESP32-S3 |
 | --- | --- | --- |
-| Displays | [120+ drivers](/devices): e-ink, HDMI, LCD | Waveshare SPI e-paper and eight boards' LCDs, every driver in one image |
+| Displays | [120+ drivers](/devices): e-ink, HDMI, LCD | Waveshare SPI e-paper and the boards' own LCDs and AMOLEDs, every driver in one image |
 | Video | [Plays it](/guide/scenes#video), hardware-decoded on a Pi 0-4 | - |
 | Voice | - | [Hold a key and talk](#voice-chat), on boards with a microphone |
-| Custom code | JavaScript, or Nim in a compiled scene | JavaScript/TypeScript |
+| Custom code | JavaScript/TypeScript, [interpreted](/guide/scenes#execution) | The same |
 | Apps | All of them | All but Chromium screenshots and RTSP |
 | Fonts | Any TTF you upload, emoji fallback | Built-in typeface, plus TTFs and emoji on the SD card |
 | Power | ~1 W, wall-powered | Deep sleep between refreshes - battery is viable |

@@ -9,8 +9,7 @@ built in a visual editor, then deployed onto the frame, where it runs.
 <Callout title="Self-hosted backend, FrameOS Cloud and standalone frames">
   The same editor ships in the [self-hosted backend](/guide/backend), in
   [FrameOS Cloud](/guide/cloud), and on a [standalone frame's](/guide/standalone) own admin page.
-  Everything here works in all three, except [compiled scenes](#execution), which need the
-  self-hosted backend.
+  Everything here works in all three.
 </Callout>
 
 ## Create a scene
@@ -273,9 +272,12 @@ once or has no limit and has a screen of at least 640×480, and one scene elsewh
   own over all the others, with a bar to drag it by.
 - **Memory.** On an ESP32 only so many scenes run at once, by the memory its panel leaves: two on
   an 8&nbsp;MB LCD or 7.5" board, one on the 13.3" E1004, four with 16&nbsp;MB or more. The
-  desktop closes the window that's been in the background longest, and a window behind another
-  runs at most every five seconds until it's brought forward. A Pi and the browser have no limit.
-  A scene brought forward from its window doesn't reload.
+  desktop closes the window that's been in the background longest. A Pi and the browser have no
+  limit. A scene brought forward from its window doesn't reload.
+- **Pace.** Each run of a window behind another draws the whole desktop again, so it waits at
+  least ten times as long as its last run took before the next - a fast animation in the
+  background takes a tenth of the frame's time, not all of it - and on an ESP32 at least five
+  seconds. Brought to the front, it runs at its own pace at once.
 - **Another size.** A new render scale, a turn of the frame or a resized browser window puts every
   window at the same place on the new desktop, in proportion.
 
@@ -313,8 +315,9 @@ with a touch screen or a [Bluetooth keyboard or mouse](/guide/esp32#bluetooth), 
 `keyUp` with the key in the frame's keyboard layout, `textInput`, and the gestures `tap`,
 `doubleTap`, `longPress`, `swipe` and `pinch` (two fingers that moved, as one event when they
 lift, with the `scale` they ended at) - all in the scene's own pixels, rotated frames included.
-The older `mouseMove` / `mouseDown` / `mouseUp` names keep working. The *Touch test* and
-*Keyboard test* sample scenes show every event as it arrives, and the Touch test draws a drag's
+A pointer event's `atMs` is when the glass or the mouse saw it, so a flick read after a slow
+render is still as fast as it was. The older `mouseMove` / `mouseDown` / `mouseUp` names keep
+working. The *Touch test* and *Keyboard test* sample scenes show every event as it arrives, and the Touch test draws a drag's
 path. The browser preview sends the same events from your mouse and keyboard, two fingers on a
 touch screen reach the scene as a pinch instead of zooming the page, and a preview button you hold
 down is held like a frame's key. A `pointerDown` or `tap` says which of Shift, Ctrl, Alt and Meta
@@ -365,7 +368,8 @@ The switcher is a folder's icon view, as Explorer and Finder show one: each scen
 scrolls, opened on the row of the scene you came from. Its icons keep one size, so a bigger
 screen shows more of them, not bigger ones. Where it's wider than tall - a frame held sideways,
 the 5.79" strip - each name sits beside its icon, so more scenes fit, and on a round panel the
-columns sit in the middle of the circle. A search field in its header keeps the scenes whose
+columns sit in the middle of the circle. On a touch LCD a flicked list glides on and eases to a
+stop, as on a phone. A search field in its header keeps the scenes whose
 name, category or id hold what you type, the first one lit for Enter. On a desktop it's the
 desktop's window of every scene, in the desktop's look. A touch frame that was given no scene to
 start on opens on the switcher as its home: there it has no Close and never times out, and a scene
@@ -429,8 +433,10 @@ scenes with a **Round screen** tag and filters by it, and a round frame's store 
 A frame on a Raspberry Pi plays video: a folder of files left playing for ever, a camera, a
 stream, old films. The samples are *Video player* - played like a phone's: a tap for the controls,
 a bar to drag, a double tap on either side to skip ten seconds, a swipe for the next video, and
-the keys too - *Immich videos*, *Camera wall*, *Video from URL*, *Archive films* and *Slow movie*
-(a film as e-paper stills), and *Files* plays the videos it lists. They need a Pi: the store
+the keys too - *Immich videos*, *Camera wall*, *Video from URL*, *Archive films* (old films from
+archive.org: a tap pauses and shows the film before, pause, the film after and a bar to drag
+through it, and a swipe or the keys change film) and *Slow movie* (a film as e-paper stills), and
+*Files* plays the videos it lists. They need a Pi: the store
 doesn't offer them to an ESP32, and a backend installs ffmpeg on Raspberry Pi OS when a scene
 needs it.
 
@@ -527,19 +533,19 @@ their own.
 
 For quick data plumbing there are inline **code nodes** (green when not selected): single
 JavaScript or TypeScript expressions that combine or transform values mid-graph - string
-concatenation, math, formatting. (A [legacy compiled scene](#execution) may still carry Nim
-expressions; those nodes show a "Legacy Nim" chip with a **Convert scene** button.)
+concatenation, math, formatting. (An old scene may still carry
+[Nim expressions](#nim), which no frame runs any more; those nodes show a "Legacy Nim" chip with
+a **Convert scene** button.)
 
 ![Code nodes](/images/app/code-nodes.gif)
 
 ## How scenes run [#execution]
 
 Scenes are **interpreted**: nothing about them is built into the frame's binary. When a scene
-starts, the frame turns its graph into one small JavaScript program and runs that. New scenes are
-created that way, every scene FrameOS ships is built that way, and it's the only way
-[ESP32](/guide/esp32) and [Pico](/guide/pico) frames can work at all. What you get:
+starts, the frame turns its graph into one small JavaScript program and runs that. Every scene
+runs this way, on a Pi, an [ESP32](/guide/esp32) and in the browser preview alike. What you get:
 
-- **Deploys are near-instant** - nothing is recompiled, so a change is on the frame in seconds.
+- **Deploys are near-instant** - nothing is compiled, so a change is on the frame in seconds.
 - **Code nodes are JavaScript, TypeScript or JSX**, and apps can be customised in JavaScript.
 - It costs a little more per render, which matters very little on a display that takes 20 seconds
   to refresh anyway.
@@ -547,39 +553,32 @@ created that way, every scene FrameOS ships is built that way, and it's the only
   on a Pi and on an ESP32 with more than 8&nbsp;MB of PSRAM, so one that runs out of memory takes no
   other scene with it. On an 8&nbsp;MB board each gets a sandbox of its own in a shared runtime.
 
-There is a second, older mode - **compiled** - which turns the scene into native code inside the
-frame's binary. It is a **legacy** path: it's the only mode that can run custom **Nim** app source
-and Nim code nodes, but it forces a FrameOS source build on every deploy, and it only works on a
-Raspberry Pi deployed from a [self-hosted backend](/guide/backend). The cloud refuses compiled
-scenes outright, at upload and at install. Nothing in the editor creates one any more: new code
-nodes are always JavaScript, and saving or installing a Nim-only app asks before it flips a scene
-to compiled. Compiled scenes wear an amber **legacy compiled** tag - on the frame list, in the
-deploy drawer and in the scene sidebar.
+### Old scenes with Nim in them [#nim]
 
-The way out is the converter: **Convert to an interpreted scene**, in the scene's menu, in Scene
-Settings and on any "Legacy Nim" node. It ports Nim code nodes and scene-local Nim apps to
-JavaScript - simple expressions convert deterministically, the rest goes through an AI pass, and
-whatever can't be ported is reported as needing a manual port. It converts the editor's unsaved
-copy in place, so check the result, then save or deploy. The Nim does not survive the conversion -
-export the scene first if you want a backup. A backend forwards the conversion to the cloud, using
+FrameOS used to have a second mode, **compiled**, which built a scene into the frame's binary and
+could run Nim code nodes and Nim apps. Compiled scenes are gone: a deploy
+installs the release binary and its driver libraries, nothing is ever built for one frame, and
+frames that were set to **Build from source** get the release binary too. A frame on an OS no
+release is built for - Debian or Raspberry Pi OS bullseye - can't take a full deploy any more:
+upgrade it to bookworm or newer. Scene and settings deploys still reach it.
+
+A scene that still carries Nim - a Nim code node, an app with only Nim source - keeps working as
+far as the interpreter can take it: the rest of the scene renders, and the Nim parts do nothing
+and log that they need converting. It wears an amber **NEEDS CONVERSION** tag, a frame holding
+such scenes says how many, and the deploy drawer lists them (the deploy goes ahead). Old exports,
+backups and templates are read the same way, whatever execution mode they say they have.
+
+The way out is the converter. Open the frame: a banner over its scenes has **Convert all**. One
+scene converts from its tag, from **Convert Nim to JavaScript** in its **…** menu, from **Convert
+to JavaScript** in Scene Settings or from **Convert scene** on any "Legacy Nim" node. It ports
+Nim code nodes and scene-local Nim apps to JavaScript - simple expressions convert
+deterministically, the rest goes through an AI pass, and whatever can't be ported is reported as
+needing a manual port. It converts the editor's unsaved copy in place, so check the result, then
+save or deploy. The Nim does not survive the conversion - export the scene first if you want a
+backup. The converter is FrameOS Cloud's and free: a backend forwards the conversion to it, using
 your OpenAI key from **Settings → OpenAI** when one is set. The same converter is a public page at
-[scenes.frameos.net/nim-converter](https://scenes.frameos.net/nim-converter) (paste scene JSON, no
-login) and a `scene_convert` MCP tool.
-
-<Callout title="Compiled scenes are the explicit exception">
-  A scene is interpreted unless it says otherwise: templates, imports, backups and AI-built scenes
-  that carry no execution mode all run interpreted. A scene that carries Nim without saying it is
-  compiled stays interpreted too, and Scene Settings flags the Nim it can't run. The **Execution**
-  select and the frame's *Installation mode* live under an **Advanced** disclosure on a Pi frame.
-  Build new scenes interpreted unless you specifically need Nim. If you switch an existing scene
-  between modes, do a full deploy afterwards; the editor warns you when a scene still contains Nim
-  source that interpreted mode can't run.
-</Callout>
-
-On the frame side there are two ways a binary gets built: **precompiled** (the release binary plus
-its driver libraries, scenes interpreted - the default) and **static** (everything compiled into
-one binary, which is what a compiled scene forces). Frames still configured with the retired
-`shared` or `shared-scenes` modes are moved to `static` automatically.
+[scenes.frameos.net/nim-converter](https://scenes.frameos.net/nim-converter) (paste scene JSON or
+a `scene.json`, no account) and a `scene_convert` MCP tool.
 
 ## Push, activate, preview
 
@@ -667,5 +666,5 @@ With an AI assistant on your backend or in the cloud, you can also describe a sc
 to one - in the editor's chat drawer, and it builds or edits the graph, renders it to check, and
 hands it to the editor unsaved.
 
-When the visual editor isn't enough, write your own apps - in Nim or JavaScript.
+When the visual editor isn't enough, write your own apps in JavaScript or TypeScript.
 [Editing apps](/guide/apps) is next.

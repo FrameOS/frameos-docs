@@ -1,0 +1,88 @@
+---
+title: "Espressif ESP-Mosaico"
+description: "Espressif ESP-Mosaico - a square 2.16\" 480x480 touch AMOLED on an ESP32-S31 with 32 MB of PSRAM, a speaker, a microphone and an accelerometer, running FrameOS on-device."
+device:
+  vendor: "Espressif"
+  model: "ESP-Mosaico"
+  driver: "amoled.co5300_480x480"
+  label: "CO5300 2.16\" AMOLED 480x480 (ESP32 QSPI, Espressif ESP-Mosaico)"
+  technology: "AMOLED"
+  interface: "ESP32-S31 board"
+  diagonal: 2.16
+  width: 480
+  height: 480
+  colors: "65K colors (16-bit)"
+  colorClass: "rgb"
+  buttons: 2
+  platforms:
+    - "esp32-s31"
+  flasherBoard: "espressif_esp_mosaico"
+  image: "/images/devices/placeholders/espressif-esp-mosaico.svg"
+  status: "tested"
+---
+
+The **Espressif ESP-Mosaico** is a small square board: a 2.16" 480×480 **AMOLED** with capacitive
+touch on an **ESP32-S31** - Espressif's chip with two RISC-V cores - with 16&nbsp;MB of flash and
+32&nbsp;MB of PSRAM. Beside the screen it has an AI key and BOOT, an ES8311 audio codec that is both
+its speaker and its microphone, a BMI270 accelerometer and a BQ27220 battery gauge.
+
+FrameOS runs on it as a full [ESP32 frame](/guide/esp32): scenes render on the board itself, as on
+an ESP32-S3. The S31 has a release image of its own, `esp32-s31-generic`, which the backend,
+FrameOS Cloud and flash.frameos.net all pick for it, and it updates itself over the air like the S3
+boards.
+
+## What it does
+
+Pick the **Espressif ESP-Mosaico** hardware preset (`espressif_esp_mosaico`, platform
+**ESP32-S31**) and:
+
+- **Scenes animate and answer a touch.** It's an [LCD-class screen](/guide/esp32#lcd): the AMOLED
+  keeps its own picture and is sent only the part that changed. A list you drag follows the
+  finger - the scene switcher draws a new picture about every 70&nbsp;ms - and a flick glides on
+  and eases to a stop.
+- **Touch** reaches scenes as taps, drags, swipes and pointer events
+  ([input events](/guide/scenes#input)), and a swipe in from an edge is the frame's: up for the
+  scene switcher, down for the frame's settings, left and right for back and forward.
+- **Keys** ([button standard](/guide/buttons)): AI is the Action key, and held it's the
+  [voice chat](/guide/esp32#voice-chat). BOOT turns the screen off and on, and held opens the scene
+  switcher. POWER belongs to the board's power chip.
+- **Sound and voice**: the codec's speaker plays the frame's clicks and a scene's tones, and its
+  microphone listens while AI is held. `beep` and `mic` on the console try them.
+- **The accelerometer**: **Auto-rotate**, and the tilts, flicks and shakes scenes can listen for
+  ([accelerometer](/guide/esp32#accelerometer)). Its axes follow Espressif's map, which hasn't been
+  checked by tilting the board yet: if the picture turns the wrong way, `set imu_axes` on the
+  console fixes it.
+- **The battery gauge** reports the charge to the backend or the cloud.
+- **Room to spare.** With 32&nbsp;MB of PSRAM, each scene with code of its own runs in a JavaScript
+  runtime of its own, and a [desktop layout](/guide/scenes#windows) keeps several scenes open side
+  by side.
+
+There's no card slot: files live in the board's **Internal storage**, which the **Files** panel and
+the *Files* scene show.
+
+## Its USB-C port
+
+The Mosaico's USB-C is the ESP32-S31's own USB port, not a serial bridge. When a flasher restarts
+the board to write it, it comes back as a different USB device, and again when FrameOS starts. So
+every browser flasher - the backend's, FrameOS Cloud's and flash.frameos.net - asks you to
+**Choose the port** each time; pick the board in the browser's list again. On the command line use
+esptool 5.7 or later, which finds it again by itself; older versions can't read its flash.
+
+Its first start prepares the storage for about a minute and a half before the console answers;
+the flashers wait for it.
+
+## Setup
+
+1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
+   device** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=espressif_esp_mosaico).
+2. Choose **ESP32-S31**, select the **Espressif ESP-Mosaico** preset, and enter your WiFi details.
+3. Flash it over USB from the browser, choosing the port again when the page asks. A touch board
+   sets up on its own screen too: swipe down from the top and join a network under **Wi-Fi**.
+4. Install scenes as usual - they sync over WiFi, and the device updates itself over the air.
+
+## Status
+
+🟢 **Confirmed working** - tested on real hardware: flashing from the browser, the panel, WiFi,
+taps and scrolling, both keys, the battery gauge, the accelerometer's readings, and the speaker
+heard through the microphone. Not yet confirmed: a whole voice chat turn, and auto-rotate's axes.

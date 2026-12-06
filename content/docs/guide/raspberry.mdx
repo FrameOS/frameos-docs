@@ -78,7 +78,9 @@ You can get an image three ways:
 
 Flash the image with [Raspberry Pi Imager](https://www.raspberrypi.com/software/) ("Use custom
 image"), [balenaEtcher](https://etcher.balena.io/), or plain `dd`. The partitions expand to fill
-your SD card on first boot.
+your SD card on first boot, and the boot and assets partitions are checked and repaired at every
+boot, so a frame that is unplugged rather than shut down doesn't end up with a read-only assets
+folder.
 
 On first boot an HDMI frame shows its progress on screen - "Checking network…", then
 "Network connected. Loading scenes…" - and any frame without scenes shows the FrameOS status
@@ -147,7 +149,8 @@ swipe down from the top and change the WiFi on the frame's own
 If you prefer a standard OS underneath - or you want to run other things on the same Pi:
 
 1. Download the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and pick the **Lite**
-   version of Raspberry Pi OS (no desktop needed).
+   version of Raspberry Pi OS (no desktop needed), bookworm or newer: FrameOS releases aren't
+   built for bullseye.
    - 64-bit for Pi 3, 4, 5, Zero 2 W.
    - 32-bit for Pi 1, 2 and the original Zero W.
 
@@ -173,9 +176,10 @@ If you prefer a standard OS underneath - or you want to run other things on the 
    sudo apt update -y && sudo apt upgrade -y
    ```
 
-That's all. Given SSH access, the FrameOS backend does the rest - including installing
-dependencies and (for most targets) deploying **precompiled binaries**, so there's no slow
-on-device compilation.
+That's all. Given SSH access, the FrameOS backend does the rest - installing dependencies and the
+FrameOS release binary, so nothing is compiled on the Pi. A Pi already running FrameOS on bullseye
+keeps getting scene and settings deploys, but needs its OS upgraded to bookworm for a full
+deploy.
 
 ## Option 3: no SSH? install with a script
 

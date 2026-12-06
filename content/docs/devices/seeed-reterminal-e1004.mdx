@@ -52,6 +52,10 @@ the clock chip sets the time at boot, and the charger tells the frame when USB i
 E1004 has no microphone, so no [voice chat](/guide/esp32#voice-chat) unless you add one to its J2
 header.
 
+Presses in a row make one refresh, not one each: the picture a key asked for waits until the keys
+have been still for a tenth of the last refresh, a second at most. So RIGHT, RIGHT on the scene
+list is one refresh that lands two tiles on.
+
 ## Battery
 
 The E1004 carries a 5000&nbsp;mAh cell, and the preset treats it as a battery frame from the start:

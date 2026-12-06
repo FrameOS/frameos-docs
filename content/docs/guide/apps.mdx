@@ -230,7 +230,9 @@ export function get(app: FrameOSApp) {
   `pointerMove` that stands for several moves the frame was too busy to send one by one carries
   where the finger passed in `e.points`, so a drawing keeps every point of a stroke. An event says where the pointer is in its element (`localX`, `localY`) and
   how big the element is (`width`, `height`), so `e.localX / e.width` is how far
-  along a slider a finger is on any frame. A mouse passing over an element sends it moves too, with
+  along a slider a finger is on any frame. `e.atMs` is when the glass or the mouse saw the event,
+  in milliseconds on the frame's own clock (not the time of day), so a speed worked out from it
+  stays true when a busy frame hands over several moves at once. A mouse passing over an element sends it moves too, with
   `e.buttons` at 0, so a slider should follow a move only while `e.buttons` says something is held.
   `onPinch` comes once, when two fingers that moved lift, with `e.scale`: below 1 drawn together,
   above 1 spread apart.
@@ -263,15 +265,18 @@ export function get(app: FrameOSApp) {
 - **Select boxes**: `<select>` with its `<option>`s, controlled as in React. A tap opens the list
   on top of everything, as wide as the select, scrolling what doesn't fit.
 - **Boxes that scroll**: `overflow-y-auto` follows a finger or the mouse wheel, with
-  a scroll bar, `onScroll` hears it and setting `scrollTop` scrolls it, and `overflow-hidden`
-  clips to a rectangle. `frameos.measureText()` says how tall a text will be set, for an app that
+  a scroll bar. On a fast touch screen a box let go while it's moving glides on and eases to a
+  stop, as on a phone, and a finger on it again stops it; on e-paper a drag is taken whole and the
+  box lands where the finger left it, in one picture. `onScroll` hears it and setting `scrollTop`
+  scrolls it, and `overflow-hidden` clips to a rectangle. `frameos.measureText()` says how tall a text will be set, for an app that
   lays out long lists itself. Negative insets (`-top-1`,
   `left-[-40px]`) hang a box off its parent's edge, as in a browser.
 - **Laid out for a smaller screen**: a `.tsx` or `.jsx` app lays out at the panel's
   size divided by the frame's [render scale](/guide/settings#render-scale) and is drawn sharp at
   full size. `app.frame.scale` says which scale, for anything drawn in the canvas's own pixels.
-- **Only what changed is redrawn** on an LCD, and `memo(Component)` skips components whose props
-  didn't change, as in React.
+- **Only what changed is redrawn** on an LCD - a box that scrolled over a plain background moves
+  the pixels it already shows and draws only what scrolled in - and `memo(Component)` skips
+  components whose props didn't change, as in React.
 - **Signals**: `signal(value)` holds a value (`.value` reads and sets it). A `memo()`'d component
   that reads `.value` is subscribed to it, and a handler that sets signals and nothing else runs
   only the components that read them, not `get()`: a tap on one key of a calculator lays out and

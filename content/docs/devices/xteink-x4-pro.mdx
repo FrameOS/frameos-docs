@@ -1,0 +1,79 @@
+---
+title: "XTEINK X4 Pro"
+description: "The XTEINK X4 Pro 4.26\" e-ink reader running FrameOS on its ESP32-S3 - scenes render on the reader itself, with touch, a frontlight and a battery gauge."
+device:
+  vendor: "XTEINK"
+  model: "X4 Pro"
+  driver: "waveshare.EPD_4in26_X4PRO"
+  label: "XTEINK X4 Pro 4.26\" 800x480 Black/White (ESP32, controller detected)"
+  technology: "E-ink"
+  interface: "ESP32-S3 board"
+  diagonal: 4.26
+  width: 800
+  height: 480
+  colors: "Black/White"
+  colorCount: 2
+  colorClass: "bw"
+  buttons: 3
+  links:
+    - label: "FreeInk SDK (the X4 Pro's bring-up)"
+      url: "https://github.com/Free-Ink/freeink-sdk"
+  platforms:
+    - "esp32-s3"
+  flasherBoard: "xteink_x4_pro"
+  image: "/images/devices/placeholders/xteink-x4-pro.svg"
+  status: "untested"
+---
+
+The **XTEINK X4 Pro** is the [X4](/devices/xteink-x4)'s 4.26" 800×480 e-ink reader on an
+**ESP32-S3** with 16&nbsp;MB of flash and 8&nbsp;MB of PSRAM, with touch glass, a frontlight and a
+fuel gauge. Unlike the X4, whose ESP32-C3 is a thin client, the Pro renders its scenes on the
+reader itself, so it runs [standalone](/guide/flasher) with no backend and no account, or from a
+[self-hosted backend](/guide/backend) or [FrameOS Cloud](/guide/cloud). 800×480 on a 4.26" panel
+is a lot of pixels per inch, so small text stays sharp.
+
+Pick the **XTEINK X4 Pro** hardware preset (`xteink_x4_pro`) and:
+
+- **The panel**: depending on the batch, the glass has one of three controllers - an SSD1677, a
+  UC8179 or a UC8279. FrameOS asks the panel which one it has at start and drives it in black and
+  white; on the UC8179 and UC8279 batches a tap updates only what changed. If the detection ever
+  picks the wrong one, `set panel EPD_4in26`, `EPD_4in26_UC8179` or `EPD_4in26_UC8279` on the
+  console - or the flasher's **Panel** pick - names it by hand.
+- **Held portrait**: a new frame starts turned to portrait, the way you hold a reader.
+- **Keys** ([buttons](/guide/buttons)): POWER is the Action key, and held it opens the scene list
+  (the reader has no microphone). LEFT and RIGHT are Prev and Next as you hold it, and held they
+  walk the scenes. The **HOME** pad under the glass opens the scene list, and held, the scene's
+  settings. **LEFT and RIGHT held together** for a second are the
+  [screen lock](/guide/buttons#screen-lock), never Back: Back is a swipe in from the left edge.
+- **Touch**: taps, long presses and swipes reach scenes ([input events](/guide/scenes#input)), and
+  the edges are the frame's, as on the other touch boards: up from the bottom for the
+  [scene switcher](/guide/scenes#input), down from the top for the frame's settings, in from the
+  left or right for back and forward.
+- **The frontlight**: **Light** and **Light color** (Cool to Warm) in the **Display** section of the
+  frame's own page, or `set frontlight` and `set frontlight_warmth` on the console. It stays off
+  until you turn it on.
+- **The battery**: the CW2017 fuel gauge reports the charge, and whether it's charging, to the
+  backend or the cloud.
+- **The rest**: the BM8563 clock, and the TF slot for assets.
+
+The preset doesn't [deep-sleep](/guide/esp32#power) between renders: the board doesn't keep its
+power rails up through a sleep, so the reader stays awake.
+
+## Setup
+
+1. Flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=xteink_x4_pro) - or, in the FrameOS backend
+   or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded device**.
+2. Choose **ESP32-S3**, select the **XTEINK X4 Pro** preset, and enter your WiFi details.
+3. Flash it over USB from the browser. It's a touch board, so you can also join WiFi on its own
+   screen: swipe down from the top and pick a network under **Wi-Fi**.
+4. Install scenes as usual - or add them from the [Scene store](/guide/scene-store) on the reader
+   itself.
+
+## Status
+
+🟡 **Should work, not yet confirmed on real hardware.** The pins, keys, panel batches and
+peripherals follow FreeInk's hardware-confirmed bring-up of the reader, but nobody has run FrameOS
+on an X4 Pro yet. Which of LEFT and RIGHT is Prev hasn't been checked either: if they feel the
+wrong way round, swap them under [button actions](/guide/esp32#button-actions).
+Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or [Discord](https://discord.gg/9dT9y7EzUw) if you try it.

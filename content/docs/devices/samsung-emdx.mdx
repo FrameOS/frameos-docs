@@ -1,0 +1,332 @@
+---
+title: Samsung EMDX color e-paper
+description: Put your own calendars, photos and art on Samsung's 32" EM32DX and 13" EM13DX Spectra 6 color e-paper displays with FrameOS - no VXT subscription. Four ways to set it up, step by step - an ESP32-S3 in its USB port, a Raspberry Pi or a self-hosted backend on your network.
+---
+
+Samsung's **EMDX** displays are big, battery-powered color e-paper screens: the 32" **EM32DX**
+(and the newer EM32DX-A) and the 13.3" **EM13DX**, on E Ink's Spectra 6 glass. Samsung sells them
+as business signage, filled from its **Samsung E-Paper** phone app or its paid **VXT** cloud. The
+display runs no code of yours, so on its own it shows pictures you upload and nothing more.
+
+FrameOS turns one into a frame that draws its own content: a calendar, the weather, a photo album,
+paintings, a dashboard, anything from the [scene store](/guide/scene-store), redrawn as often as
+the scene says. Something else renders each picture and hands it to the display. There are four
+ways to do that, and each needs different things - pick one below and follow its steps.
+
+<Callout title="Self-hosted backend or FrameOS Cloud">
+  Every way works from a [self-hosted backend](/guide/backend). [FrameOS Cloud](/guide/cloud)
+  covers the two USB ways: an ESP32-S3 plugged into the display, drawing its own pictures (any
+  plan) or drawn for by the cloud (a paid plan). The two network ways need a backend, because the
+  cloud can't set the display's address and PIN or reach a display on your network. None of them
+  is standalone yet: [flash.frameos.net](/guide/flasher) doesn't offer the USB stick.
+</Callout>
+
+## The displays [#models]
+
+| Model | Glass | Pictures | FrameOS |
+| --- | --- | --- | --- |
+| [EM32DX](/devices/samsung-em32dx) | 31.5" Spectra 6, 2560×1440 | 1440×2560, portrait | 🟢 Tested - over the network and with an ESP32-S3 on its USB |
+| EM32DX-A | The same glass, a newer model | 1440×2560, portrait | 🟡 Should work the same, not tried yet. It can also be woken over the network |
+| [EM13DX](/devices/samsung-em13dx) | 13.3" Spectra 6, 1600×1200 | 1200×1600, portrait | 🟡 Over the network, should work. Not tried yet |
+
+All three have Wi-Fi 5 and Bluetooth, a battery (the EM32DX's is 4,600&nbsp;mAh, which Samsung
+rates at about 200 days with one new picture a day), a USB-C port for charging and a second USB-C
+port for copying pictures from a USB stick. Their glass is **portrait**: a picture of any other
+shape is shrunk into the middle with white above and below. To hang one in landscape, keep the
+portrait size and set the frame's **Rotation** to 90 or 270: the scene is drawn landscape and
+turned into the display's shape, as on every FrameOS panel.
+
+## Pick a way [#choose]
+
+| | What draws the scenes | What you need besides the display | Managed from |
+| --- | --- | --- | --- |
+| [An ESP32-S3, drawn by the board](#usb) | The board itself | An ESP32-S3 with PSRAM and a USB-C data cable | A backend, or FrameOS Cloud on any plan |
+| [An ESP32-S3, drawn by the control plane](#usb) | Your backend, or FrameOS Cloud | An ESP32-S3 with PSRAM and a USB-C data cable | A backend, or FrameOS Cloud on a paid plan |
+| [A Raspberry Pi on the network](#network) | The Pi | Any Pi FrameOS runs on, on the same network | A self-hosted backend |
+| [Straight from a backend](#virtual) | Your backend | Nothing: the backend is the frame | A self-hosted backend |
+
+- **No network between frame and display, nothing to configure on the display:** an ESP32-S3 in
+  its USB port. The display has to be taken out of Samsung's app for this.
+- **Full resolution on a cheap board:** let the backend or FrameOS Cloud draw for the ESP32-S3.
+  A board drawing for itself needs 16&nbsp;MB of PSRAM for the EM32DX's whole 1440×2560: an
+  8&nbsp;MB one draws at half size and the display scales it up, which looks softer.
+- **Keep using Samsung's app and buttons, read the display's battery:** a Raspberry Pi, or the
+  backend itself, on the network. The display stays in the app, and nothing is plugged into it.
+- **No extra hardware at all:** the backend's virtual frame sends the pictures itself.
+
+## Before you start: the display [#display]
+
+1. **Charge it.** The battery ships at about 30% and has to see the charger once before it powers
+   the display on its own.
+2. **Set it up in Samsung's app.** The display's first start shows QR codes for the **Samsung
+   E-Paper** app (Android 10, iOS 15 or later). Setting it up there joins it to your Wi-Fi over
+   Bluetooth and asks you to choose a **six-digit PIN**: write the PIN down, the network ways need
+   it.
+3. **Choose the Vivid color profile** for the display in the app. Vivid makes the colors properly
+   saturated, and FrameOS adjusts its palette for that before each picture goes out: on another
+   profile the pictures come out duller than they should.
+4. **Leave it in the app, or take it out.**
+   - For the **network** ways, leave it there.
+   - For the **USB** ways, the display must **not** be registered in the app: while it is, it
+     copies a stick's pictures and never shows them, whatever its schedule says. Remove it from
+     the app once it's on Vivid. The profile stays.
+5. **Find the right port.** Of the two USB-C ports on the back, one is for charging and one for
+   copying pictures. The ESP32-S3 goes into the second.
+
+## An ESP32-S3 as the display's USB stick [#usb]
+
+The board plugs into the display's picture port and poses as a USB stick holding one picture.
+Every time the scene draws a new one, the board unplugs itself in software for a moment and comes
+back as a new stick with the new picture. The display does what it always does with a stick: it
+copies the picture and shows it, about a minute later. Nothing goes over the network between the
+two, and nothing is set on the display. The board itself is on your Wi-Fi, to get its scenes and
+settings from the backend or FrameOS Cloud.
+
+### What you need [#usb-hardware]
+
+- **An ESP32-S3 board with PSRAM** whose USB-C port is wired to the chip's own USB (most S3
+  boards with one port are; on a board with two, it's the one marked USB rather than UART). The
+  [Seeed XIAO ESP32-S3](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html?sensecap_affiliate=NK0JMuC&referring_service=link)
+  (8&nbsp;MB of PSRAM) is what it was tested on.
+- **A USB-C to USB-C cable that carries data** - a charge-only cable shows nothing. Samsung says a
+  stick in that port must be under 7&nbsp;mm thick, so use a short cable rather than plugging a
+  board straight in.
+
+### Drawn by the board, or by the control plane [#usb-modes]
+
+The same board can work either way, and you choose when you add the frame:
+
+- **Drawn by the board** ("native"): the board renders every scene itself, as any
+  [ESP32 frame](/guide/esp32) does, and the display reads the picture straight out of its memory.
+  It works with a backend or FrameOS Cloud on any plan, and keeps drawing if the control plane is
+  away. With 16&nbsp;MB of PSRAM it draws the whole 1440×2560. With 8&nbsp;MB it draws 720×1280:
+  scenes are laid out on half the pixels (text comes out twice as large) and the display scales
+  the picture up, which looks softer than the full size.
+- **Drawn by the control plane** ("thin client"): your backend, or FrameOS Cloud on a
+  [paid plan](/guide/cloud#limits) (where it counts as one of the plan's cloud-rendered frames),
+  renders each scene at the full 1440×2560 and sends the board the finished picture, which it
+  hands to the display as it is. Any 8&nbsp;MB ESP32-S3 will do, but the plane has to be reachable
+  whenever the frame wants a new picture.
+
+### With FrameOS Cloud [#usb-cloud]
+
+1. Set the display to Vivid and take it out of Samsung's app ([above](#display)).
+2. In [FrameOS Cloud](https://cloud.frameos.net), click **Add frame** and
+   [flash an ESP32 from the browser](/guide/cloud#flash-an-esp32-from-the-browser), with the board
+   plugged into your computer.
+3. In the board list, under **An ESP32-S3 as a USB stick, plugged into a display**, pick
+   **Samsung EM32DX 32" color e-paper, drawn by the board** or **... drawn by FrameOS Cloud (paid
+   plans)**. Name the frame, enter your Wi-Fi and flash. The flasher sets the folder, the picture
+   size and the colors the display needs, and the new frame starts with them.
+4. Unplug the board from your computer and plug it into the display's picture port.
+5. If the display hangs in landscape, set **Rotation** to 90 or 270 in the frame's settings. Then
+   [install scenes](/guide/scene-store) as on any frame.
+
+### With a self-hosted backend [#usb-backend]
+
+1. Set the display to Vivid and take it out of Samsung's app ([above](#display)).
+2. Click **New frame → Flash embedded device**, pick **ESP32-S3** and **Custom board** (any panel
+   will do, it's replaced next), enter your Wi-Fi and add the frame.
+3. In the frame's **Settings**, under **Device**, pick from the **Samsung** group:
+   **Samsung EMDX 32" ... (EM32DX, native on an ESP32-S3 on its USB)** to draw on the board, or
+   **... (EM32DX, via an ESP32-S3 thin client on its USB)** to draw on the backend. Save.
+4. On the frame's **Connect over USB** card, plug the board into your computer and click
+   **Flash FrameOS & set up this frame** ([the ESP32 guide](/guide/esp32#flash-the-device) has the
+   details).
+5. Plug the board into the display's picture port, set **Rotation** if it hangs in landscape, and
+   install scenes.
+
+### The settings [#usb-settings]
+
+The frame's settings have a **USB stick** section on FrameOS Cloud, and the same fields under
+**Device** on a backend (where the picture size is the frame's own width and height). The Samsung
+devices fill them in; change them only for another display.
+
+| Setting | For an EM32DX | |
+| --- | --- | --- |
+| Folder on the stick | `SAMSUNG_E-Paper` | Where the display looks for pictures. `/` is the stick's root |
+| File name | `frameos-{n}` | `{n}` is the picture's number. Keep it: the display remembers pictures by name and shows its old copy of a name it has seen |
+| Unplug between pictures (ms) | 1500 | How long the stick is out before a new picture goes in |
+| Display colors | Spectra 6 | FrameOS dithers to the display's six inks ([colors](#colors)). *Any color* hands over the picture as it is, for a TV |
+| Picture width and height | 1440×2560 | The display's own shape, upright. A frame hung the other way is turned with Rotation |
+
+The folder, the file name, the unplug time and the colors apply from the next picture. A new
+picture size restarts the board.
+
+### Once it's plugged in [#usb-running]
+
+- **A new picture takes about a minute** from the render to the glass: the stick goes out for
+  1.5&nbsp;seconds, the display reads the picture (2 to 4 seconds for a picture the control plane
+  drew, up to 8 for one the board serves itself) and shows it about a minute later.
+- **The board's USB port is the display's now.** There is no USB console any more, so the board
+  reports each step in its logs on the backend or FrameOS Cloud instead: `usb_disk:in` (a picture
+  went in), `usb_disk:read` (the display read it) and `usb_disk:unread` (it didn't take the stick,
+  or stopped reading), and `usb_disk:refused` with the reason when the board turned down a picture
+  the control plane sent. Firmware updates still come over the air.
+- **To flash it over USB again**, hold its **BOOT** button while you plug it into your computer
+  (or while you press RESET): it starts in the chip's download mode and the browser flasher finds
+  it.
+- **Power:** the display's port powers the board. Whether it keeps doing so while the display
+  sleeps hasn't been measured yet.
+
+### Any other display that reads a USB stick [#usb-other]
+
+The same board works for any display, TV or picture frame that shows the pictures on a stick: pick
+**USB disk for a display that shows a USB stick (ESP32-S3)** under **Generic** on a backend, or
+**Any display that shows the pictures on a USB stick** in FrameOS Cloud's flasher. It starts at
+1920×1080 with the picture in the stick's root and its colors as they are; set the folder, the
+size and the colors your display wants in the frame's settings.
+
+The **EM13DX** reads the same `SAMSUNG_E-Paper` folder, at 1200×1600, but has no named device yet:
+use the generic USB disk with that folder, that size and **Display colors** set to Spectra 6. Nobody
+has tried it yet - [tell us](https://github.com/FrameOS/frameos/issues/new) if you do.
+
+On a computer, keep the unplug time above 0: with 0 the board swaps the picture without leaving,
+which the EMDX notices and macOS doesn't.
+
+## A Raspberry Pi on the same network [#network]
+
+The Pi renders the scene and hands the picture to the display over your network, the way
+Samsung's own app does: it connects to the display's network control port with your PIN, over
+TLS, and tells it to download the picture from the Pi. The display fetches it in under a second
+and shows it. The protocol is Samsung's MDC, as worked out by the open-source
+[node-samsung-emdx](https://github.com/WeeJeWel/node-samsung-emdx) project. The display stays in
+Samsung's app, its buttons keep working, and FrameOS reads its battery.
+
+### What you need [#network-hardware]
+
+- **Any [Raspberry Pi](/guide/raspberry) FrameOS runs on** - a Pi Zero 2 W is plenty - or any other
+  Linux machine running FrameOS, on the same network as the display. No screen is wired to it.
+- **A [self-hosted backend](/guide/backend)** to manage it.
+- The display set up in Samsung's app on the **Vivid** color profile ([above](#display)), and its
+  **PIN**.
+
+### Set it up [#network-setup]
+
+1. **Find the display's address.** Look for it in your router's list of devices (it calls itself
+   *EMDX* and a few characters), and give it a fixed address there so it doesn't move.
+2. **Add the Pi** in the backend as you would any [Raspberry Pi frame](/guide/raspberry), and pick
+   **Samsung EMDX 32" ... (EM32DX, over LAN)** or **Samsung EMDX 13" ... (EM13DX, over LAN)** as
+   its display.
+3. In the frame's **Settings**, under **Device**, fill in:
+   - **Display address**: the display's IP address.
+   - **Display PIN**: the six digits you chose in Samsung's app.
+   - **Display MAC address** (optional): only for a display that can be woken over the network -
+     Samsung's manual says that's the EM32DX-A, on a 2.4&nbsp;GHz network. FrameOS then wakes it
+     before each new picture.
+   - **Download port** (optional): leave it empty unless a firewall sits between the Pi and the
+     display. Then pick a port, and open it on the Pi for the display.
+4. Set **Rotation** to 90 or 270 if the display hangs in landscape, and **deploy**.
+
+Every new picture the scene draws now goes to the display. A picture identical to the last one is
+not sent again, but every one that is costs a full refresh of the glass and some of the display's
+battery: set each scene's refresh interval to how often its picture really changes.
+
+The **EM13DX** starts at 1600×1200. Samsung's manual says its pictures are best at 1200×1600,
+portrait like the 32": if yours shows the picture shrunk into the middle, set the frame's width
+and height to 1200 and 1600 and turn it with Rotation.
+
+### When the display sleeps [#network-sleep]
+
+A display on battery sleeps, and asleep it's off the network. FrameOS keeps the picture and looks
+for the display once a minute, without waking it, and sends the picture within a minute of it
+waking up - at a wake-up time set in Samsung's app, when its power button is pressed, or when the
+app wakes it. The frame's logs say once that it's waiting, and how long it waited when the picture
+goes out. The display's sleep is set in the app's **Power and Energy Saving** menu (sleep mode,
+sleep after, network standby). On its charger it stayed on the network in our tests.
+
+### The battery [#network-battery]
+
+Each push also asks the display for its battery, so the frame shows the display's charge, and
+whether it's on its charger, wherever FrameOS shows a battery: the frame list, the frame's page
+and its metrics. A reading is as fresh as the last picture; FrameOS never wakes the display just
+to ask.
+
+### What travels over the network [#network-security]
+
+The PIN goes over TLS. The picture goes as plain HTTP on your LAN, from a port the Pi opens for
+that one picture, under an address made for it, and closes once the display has it (or after 90
+seconds).
+
+## Straight from a self-hosted backend [#virtual]
+
+A self-hosted backend's [virtual frame](/guide/virtual) renders its scenes on the backend. Give it
+an EMDX as its display and the backend sends each picture to the display over the network itself,
+the same way a Pi does: no Pi, no board, nothing but the backend.
+
+1. Set the display up in Samsung's app on the Vivid color profile ([above](#display)), note its
+   PIN and give it a fixed address (as [above](#network-setup)).
+2. In the backend, click **New frame → Virtual frame**.
+3. In the frame's settings, under **Virtual frame**, set **Display** to **Samsung EMDX 32"
+   (EM32DX) on the network** or the 13". The size follows from the display, turned by
+   **Rotation**. Fill in **Display address**, **Display PIN** and, for a display that can be woken
+   over the network, its **Display MAC address**.
+4. **Wait for the display (minutes)** says how long a picture is tried for when the display
+   doesn't take it: a day, unless you set it. After that, the scene's next picture tries again.
+
+The display downloads each picture from the backend, at the backend's address under **Backend
+access** in the frame's settings, so the backend must be reachable from the display. A Docker
+install's published port is. A sleeping display is handled as with a Pi: the picture is tried
+every minute until it wakes, and a newer picture of the scene takes its place in the meantime.
+The battery shows the same way.
+
+FrameOS Cloud can't do this one: it can't reach a display on your network.
+
+## Colors [#colors]
+
+The EMDX has the six inks of E Ink's Spectra 6: black, white, red, yellow, blue and green. Given a
+pure ink color it shows that ink as it is. Given any other color it dithers to its inks itself,
+with an algorithm of its own that smears small text.
+
+So FrameOS does the dithering, on every way above: it fits each picture to what the inks can show
+and dithers it to them with your frame's palette, as on every [Spectra 6 frame](/guide/colors), then
+hands the display nothing but pure ink colors. The display shows FrameOS's dither unchanged, and
+everything in the frame's **Colors** section applies - the automatic fit, the palette, a photo's
+own [color profile](/guide/colors).
+
+Set the display's color profile to **Vivid** in Samsung's E-Paper app, on every way above. Vivid
+makes the colors properly saturated, oversaturated even, and FrameOS adjusts its palette for that
+before it sends a picture. On another profile the same picture comes out flatter.
+
+## Scenes for a display this size [#scenes]
+
+- **It's slow color e-paper.** Scenes know it as such and draw for it, and every new picture is
+  a full refresh. Clocks with a second hand and animations are not for it; calendars, photos and
+  paintings are.
+- **Photos and art fill 32 inches well.** Play an album from [Photos](/guide/photos), or pick a
+  gallery from the [scene store](/guide/scene-store).
+- **Every new picture costs some of the display's battery.** A scene that changes once an hour
+  lets it run far longer than one that changes every five minutes.
+
+## When something's wrong [#troubleshooting]
+
+- **The picture is small, with white bands above and below**: the picture's shape isn't the
+  display's. Keep the portrait size and set Rotation instead.
+- **USB, and nothing shows**: the display is still registered in Samsung's app (remove it), the
+  cable charges but carries no data, or the board is in the charging port. The frame's logs show
+  `usb_disk:unread` when the display never took the stick.
+- **Colors look dull or flat**: the display isn't on the **Vivid** color profile. Set it in
+  Samsung's app (for the USB ways, before you take the display out of it again).
+- **USB, and an old picture shows**: the file name lost its `{n}`, so every picture has the same
+  name and the display shows the copy it already has.
+- **Network, and nothing shows**: the frame's logs say why on a `driver:samsungEmdx:error` line - a
+  wrong PIN, or a display that couldn't download the picture (a firewall: set **Download port** and
+  open it). A failed push is tried again after a minute, then two, four and so on, up to half an
+  hour.
+- **Network, and a picture waits for hours**: the display is asleep. Wake it with its power
+  button to check, then set its sleep in Samsung's app, or keep it on its charger.
+
+## What's been tried [#status]
+
+On an **EM32DX** (firmware S-RSEDWWC-1050.1, no network wake-up): pictures pushed over the
+network in under a second, a picture held while the display was off the network sent 35 seconds
+after it came back, the battery read at each push, and an 8&nbsp;MB ESP32-S3 on its USB port
+drawing its own pictures, drawn for by a backend and drawn for by FrameOS Cloud.
+
+Not tried yet: the EM13DX and the EM32DX-A, waking a display over the network, the backend's
+virtual frame on a real display (it is tested against a stand-in), and whether the display keeps
+powering a board while it sleeps. Tried one of those? Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or
+[Discord](https://discord.gg/9dT9y7EzUw).
+
+<small>Samsung, EMDX and VXT are trademarks of Samsung Electronics. FrameOS is an independent
+open-source project, not made, endorsed or supported by Samsung.</small>

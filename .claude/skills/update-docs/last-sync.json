@@ -1,7 +1,7 @@
 {
-  "frameos_sha": "eed706e3950ce48074004cb72c5460d4e35c8e3a",
-  "frameos_version": "2026.11.17",
-  "synced_at": "2026-11-30",
-  "docs_commit": "42a35bf51c0df1b3b4744e04983ae4c56c1613d8",
-  "previous_frameos_sha": "4cdb7c39433957fde623dace117f8fb9830d5ab4"
+  "frameos_sha": "85077bc6ae88fd4baad0a92e27dc72276f776284",
+  "frameos_version": "2026.12.2",
+  "synced_at": "2026-12-06",
+  "docs_commit": "dd8fee6",
+  "previous_frameos_sha": "eed706e3950ce48074004cb72c5460d4e35c8e3a"
 }

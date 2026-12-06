@@ -19,9 +19,9 @@ const DOCKER_HUB_URL = 'https://hub.docker.com/r/frameos/frameos';
 
 // flash.frameos.net flashes and sets up a standalone ESP32-S3 from the
 // browser over USB, with no account (cloud/docs/flasher.md in the main repo).
-// A C3 or a Pico is a thin client: something has to render for it (a backend,
-// or for a C3 the cloud on a paid plan), so it is listed here only to say
-// where to go instead.
+// A C3, a classic ESP32 or a Pico is a thin client: something has to render
+// for it (a backend, or for a C3 or classic ESP32 the cloud on a paid plan),
+// so it is listed here only to say where to go instead.
 const FLASHER_URL = 'https://flash.frameos.net/';
 
 const platformGroups = [
@@ -36,13 +36,21 @@ const platformGroups = [
   {
     label: 'ESP32',
     options: [
-      { id: 'esp32-s3', label: 'ESP32-S3 (Seeed reTerminal, Waveshare PhotoPainter, XIAO and more)' },
-      { id: 'esp32-c3', label: 'ESP32-C3 (TRMNL OG, XTEINK X4) - thin client' },
+      { id: 'esp32-s3', label: 'ESP32-S3 or ESP32-S31 (Seeed reTerminal, Waveshare PhotoPainter, ESP-Mosaico, XIAO and more)' },
+      { id: 'esp32-c3', label: 'ESP32-C3 or classic ESP32 (TRMNL OG, XTEINK X4, WROOM-32 dev boards) - thin client' },
     ],
   },
   {
     label: 'Raspberry Pi Pico',
     options: [{ id: 'pico', label: 'Pico W / Pico 2 W (Pimoroni Inky Frame) - thin client, needs a backend' }],
+  },
+  // The Android frame (docs/android-frame.md in the main repo) is an app: every
+  // release carries frameos-<version>-android-<abi>.apk for arm64-v8a and
+  // armeabi-v7a. Which one fits is the device's, so the chooser links to the
+  // latest release rather than picking an asset.
+  {
+    label: 'Android',
+    options: [{ id: 'android', label: 'Android phone, tablet or photo frame (Android 7.0+, ARM) - the FrameOS Frame app' }],
   },
   {
     label: 'Anything else',
@@ -83,7 +91,7 @@ const installOptions = [
     id: 'frame',
     icon: Cpu,
     title: 'Standalone frame',
-    description: 'Flash a Pi and set it up over its WiFi hotspot, flash an ESP32 at flash.frameos.net, or install on any Linux. No backend, no account.',
+    description: 'Flash a Pi and set it up over its WiFi hotspot, flash an ESP32 at flash.frameos.net, install the Android app, or install on any Linux. No backend, no account.',
     // logo gold #c8a247
     tint: 'from-[#c8a247]/30 via-[#c8a247]/10 to-fd-background dark:from-[#c8a247]/25 dark:via-[#c8a247]/10 dark:to-fd-background',
     glow: 'bg-[#c8a247]/50 dark:bg-[#c8a247]/30',
@@ -276,6 +284,11 @@ export function InstallPathChooser({
                       <Usb className="size-3.5" aria-hidden="true" />
                       Open flash.frameos.net
                     </LinkButton>
+                  ) : board === 'android' ? (
+                    <LinkButton href={RELEASES_URL} dataAttr="install-frame-android-apk">
+                      <Download className="size-3.5" aria-hidden="true" />
+                      Get the APK
+                    </LinkButton>
                   ) : board === 'esp32-c3' || board === 'pico' ? (
                     <button
                       type="button"
@@ -300,6 +313,11 @@ export function InstallPathChooser({
                   <p className="mt-2 text-xs text-fd-muted-foreground">
                     No account and nothing to install: it flashes over a USB cable from Chrome or Edge
                     on a computer.
+                  </p>
+                ) : board === 'android' ? (
+                  <p className="mt-2 text-xs text-fd-muted-foreground">
+                    Latest release, two APKs: <code>arm64-v8a</code> for most phones and tablets,{' '}
+                    <code>armeabi-v7a</code> for older devices and photo frames.
                   </p>
                 ) : null}
               </div>
@@ -354,7 +372,8 @@ export function InstallPathChooser({
                 </>
               ) : board === 'esp32-c3' ? (
                 <p className="mt-3 text-fd-muted-foreground">
-                  An <TextLink href="/guide/esp32">ESP32-C3</TextLink>{' '}
+                  An <TextLink href="/guide/esp32">ESP32-C3</TextLink> or a{' '}
+                  <TextLink href="/guide/esp32#classic-esp32">classic ESP32</TextLink>{' '}
                   has no PSRAM, so it can&apos;t render a scene itself or run standalone. It&apos;s a{' '}
                   <TextLink href="/guide/esp32#render-on-server">thin client</TextLink>: something
                   else renders every refresh and the board draws the result. That&apos;s either a{' '}
@@ -364,6 +383,28 @@ export function InstallPathChooser({
                   a paid plan&apos;s <TextLink href="/guide/cloud#limits">cloud-rendered frames</TextLink>{' '}
                   (from $2 a month).
                 </p>
+              ) : board === 'android' ? (
+                <ol className="mt-3 space-y-2 text-fd-muted-foreground">
+                  <li>
+                    1. On the device, download the APK from the{' '}
+                    <TextLink href={RELEASES_URL}>latest release</TextLink>. Not sure which? Try{' '}
+                    <code>arm64-v8a</code>; if Android won&apos;t install it, take{' '}
+                    <code>armeabi-v7a</code>.
+                  </li>
+                  <li>
+                    2. Open it and let your browser or file manager install apps when Android asks.
+                  </li>
+                  <li>
+                    3. Open <strong>FrameOS Frame</strong>, pick how the frame hangs, and{' '}
+                    <TextLink href="/guide/android#home-screen">make it the home screen</TextLink> so
+                    it starts by itself.
+                  </li>
+                  <li>
+                    4. Open <code>http://&lt;frame-ip&gt;:8787/admin</code>, sign in with the admin
+                    login its settings sheet shows, and{' '}
+                    <TextLink href="/guide/standalone#3-open-the-admin-page">add scenes</TextLink>.
+                  </li>
+                </ol>
               ) : board === 'pico' ? (
                 <p className="mt-3 text-fd-muted-foreground">
                   A <TextLink href="/guide/pico">Pico W or Pico 2 W</TextLink>{' '}
@@ -407,6 +448,12 @@ export function InstallPathChooser({
                   <TextLink href="/guide/cloud#flash-an-esp32-from-the-browser">FrameOS Cloud</TextLink> and a{' '}
                   <TextLink href="/guide/backend">self-hosted backend</TextLink> flash ESP32s from the
                   browser too. Details in <TextLink href="/guide/esp32">the ESP32 guide</TextLink>.
+                </p>
+              ) : board === 'android' ? (
+                <p className="mt-3 border-t pt-3 text-fd-muted-foreground">
+                  Details in <TextLink href="/guide/android">the Android frame guide</TextLink>. You can
+                  hand the frame to a <TextLink href="/guide/backend">backend</TextLink> or{' '}
+                  <TextLink href="/guide/cloud">the cloud</TextLink> later - no reinstall.
                 </p>
               ) : isPiImage(board) || board === 'other' ? (
                 <p className="mt-3 border-t pt-3 text-fd-muted-foreground">

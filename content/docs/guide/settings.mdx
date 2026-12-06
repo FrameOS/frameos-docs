@@ -252,9 +252,12 @@ vectors stay sharp.
 Set the frame's time zone so schedules, clocks and calendars line up: the on-device scheduler
 fires in the frame's zone, and so do clocks in JavaScript apps and the weather forecast. Pick it
 under **Device settings → Timezone** (IANA names like `Europe/Brussels`); on Raspberry Pi OS the
-first option, **Detect from frame**, keeps whatever the OS already has. The backend's
-**Settings → Default timezone** is what a new frame starts with, and an SD image built in the
-backend or the cloud carries the zone with it. Time sync itself works out of the box.
+first option, **Detect from frame**, keeps whatever the OS already has. An ESP32 frame has the
+field too and takes a new zone at its next settings check - no reflash, no reboot. The backend's
+**Settings → Defaults → Default timezone** is what an SD image or an ESP32 frame starts with when
+it's added; a frame added earlier keeps its own, so change that one in the frame's settings. An SD
+image built in the backend or the cloud carries the zone with it. Time sync itself works out of
+the box.
 
 In [FrameOS Cloud](/guide/cloud) every way of adding a frame - SD image, ESP32 flasher, claim
 code - seeds the new frame's zone from the browser you used, so a frame comes up in local time
@@ -263,7 +266,7 @@ without a visit to its settings.
 An [ESP32](/guide/esp32) keeps a zone too: it stores the name plus a few-kilobyte slice of time
 zone data for that one zone, so daylight saving switches correctly without a full database on the
 chip. It takes the zone from the backend or the cloud, or from `set time_zone Europe/Brussels` on
-the serial console. If the zone
+the serial console - a frame the backend has no zone for keeps the console's. If the zone
 arrives without its data slice (the console command, say), the frame fetches the
 slice once from `tz.frameos.net` on its next online render pass and stays on UTC until then - worth
 knowing on a locked-down network, where SD images also poll `networkcheck.frameos.net` on boot.
@@ -311,12 +314,15 @@ key** in the frame's settings resets it (there is one for the build host too).
 
 ## Builds (self-hosted backend only)
 
-FrameOS is distributed as released binaries, and a normal deploy compiles nothing. The backend's
-Settings page keeps the old build machinery under **Advanced: legacy source builds**, collapsed
-behind a **Show** link: local Docker cross-compilation, a remote SSH build host, or building on the
-device itself. A source build only happens for a [legacy compiled scene](/guide/scenes#execution),
-for a frame whose installation mode you set to **Build from source** by hand, or for a distro
-outside the release matrix. Releases cover Debian / Raspberry Pi OS bookworm and trixie and Ubuntu
-24.04 and 26.04, so a frame still on bullseye builds from source until you upgrade its OS. The
-Home Assistant add-on has no Docker socket, so it stays on precompiled binaries unless you point
-it at a build host.
+FrameOS is distributed as released binaries: a deploy installs the release binary and its driver
+libraries and never compiles anything, and nothing is built for one frame
+([compiled scenes](/guide/scenes#nim) are gone). Releases cover Debian /
+Raspberry Pi OS bookworm and trixie and Ubuntu 24.04 and 26.04. A frame on an older OS - Raspberry
+Pi OS bullseye, say - can't take a full deploy until you upgrade it; scene and settings deploys
+still reach the FrameOS it runs.
+
+The backend's Settings page keeps a build environment under **Advanced: build environment for SD
+images and FrameOS Remote**, collapsed behind a **Show** link: Docker on the backend's host, a
+build host over SSH, or Modal sandboxes. It's only for building a Buildroot SD image or
+[FrameOS Remote](/guide/remote) when no prebuilt one fits, and with **None (prebuilt only)** -
+the Home Assistant add-on's lot, since it has no Docker socket - deploys work just the same.

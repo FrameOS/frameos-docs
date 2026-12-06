@@ -16,10 +16,16 @@ const deviceLinkSchema = z.object({
 const devicePlatformSchema = z.enum([
   'raspberry-pi',
   'esp32-s3',
+  // The Espressif ESP-Mosaico's chip: renders on the device like an S3.
+  'esp32-s31',
   // Thin clients: no on-device renderer, the backend renders and the board draws.
   'esp32-c3',
+  // The classic ESP32 (WROOM-32), no PSRAM: a thin client like the C3.
+  'esp32',
   'pico-w',
   'pico-2w',
+  // The FrameOS Frame app on an Android phone, tablet or photo frame.
+  'android',
 ]);
 
 // Structured specs for pages in content/docs/devices - these power the

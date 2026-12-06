@@ -8,8 +8,7 @@ SSH, and manage them through [FrameOS Remote](/guide/remote) when they connect b
 backend. It's a single self-hosted web app that runs on your own machine and needs no account.
 Don't want to host anything? [FrameOS Cloud](/guide/cloud) is the hosted alternative, and a
 [standalone frame](/guide/standalone) needs neither - the backend is the most capable of the
-three, and the one to pick for legacy compiled Nim apps, custom drivers, thin-client boards and a
-terminal on the frame.
+three, and the one to pick for thin-client boards and a terminal on the frame.
 
 ![The FrameOS backend](/images/app/frameos-backend.gif)
 
@@ -56,9 +55,10 @@ If you run Home Assistant, FrameOS is one click away:
 5. Optionally enable **Start on boot** and **Watchdog**.
 6. Click **Open Web UI**.
 
-The add-on deploys precompiled release binaries; it has no Docker socket, so building FrameOS from
-source needs a [build host](/guide/settings#builds-self-hosted-backend-only) configured under
-**Settings → Builds**. Behind plain-`http://` ingress the browser has no Web Serial, so a frame's
+The add-on deploys the release binaries, as every backend does. It has no Docker socket, so the
+rare SD image or FrameOS Remote that has no prebuilt version needs a
+[build host or Modal sandboxes](/guide/settings#builds-self-hosted-backend-only) under
+**Settings → Advanced: build environment**. Behind plain-`http://` ingress the browser has no Web Serial, so a frame's
 USB card opens [flash.frameos.net](/guide/flasher#backend) in a window to flash an ESP32
 with the add-on's own release image.
 
@@ -128,11 +128,12 @@ docker run -d --name watchtower \
     containrrr/watchtower --interval 86400 frameos
 ```
 
-### Faster builds with Docker access
+### A local build environment with Docker access
 
-SD card image generation works in the default container without extra privileges. If you also want
-the backend to **cross-compile FrameOS from source** in local build containers (instead of using
-precompiled binaries or building on the device), give it access to Docker:
+SD card image generation works in the default container without extra privileges, and deploys
+install the released binaries and never compile, so the plain container is all a normal install
+needs. If you also want the backend to build a Buildroot SD image or
+[FrameOS Remote](/guide/remote) when no prebuilt one fits, give it access to Docker:
 
 ```bash
 SECRET_KEY=$(openssl rand -base64 32)
@@ -149,10 +150,10 @@ docker run -d --name frameos --restart always \
     frameos/frameos:latest
 ```
 
-This is optional, and rarely needed: FrameOS ships **precompiled binaries**, and only
-[legacy compiled scenes](/guide/scenes#execution) and distros outside the release matrix build from
-source. Remote SSH build servers, or building on the frame itself, are under **Settings → Advanced:
-legacy source builds**.
+This is optional, and rarely needed: nothing is built for a frame any more
+([compiled scenes](/guide/scenes#nim) are gone). A build host over SSH
+or Modal sandboxes do the same job and are under **Settings → Advanced: build environment**
+([details](/guide/settings#builds-self-hosted-backend-only)).
 
 <Callout title="ESP32 firmware needs no toolchain">
   Flashing an [ESP32](/guide/esp32) compiles nothing on any install: the backend writes the signed

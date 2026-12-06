@@ -147,6 +147,9 @@ claimed without reflashing:
   address) and approve. The drawer opens the frame the moment it has enrolled.
   [cloud.frameos.net/device](https://cloud.frameos.net/device) still works too.
 
+An [Android frame](/guide/android) links the same way, from its admin page: its address and admin
+login are on the app's settings sheet.
+
 Afterwards the frame's **FrameOS Cloud** box shows a **Cloud status** - *Linked, not managed* or
 *Managed from the cloud* - and its switches: **Ship logs and metrics to the cloud**,
 **Manage this frame from FrameOS Cloud** and **Sign in here with FrameOS Cloud**. The
@@ -166,7 +169,7 @@ the claim code empty - the frame shows a link code on its display as soon as it 
 
 ### Flash an ESP32 from the browser
 
-Plug an [ESP32-S3 board](/guide/esp32#supported-boards) in over USB, pick the hardware preset
+Plug an [ESP32-S3 board](/guide/esp32#supported-boards) (or the ESP-Mosaico) in over USB, pick the hardware preset
 (Waveshare PhotoPainter, TRMNL DIY kit, Seeed reTerminal, CrowPanel…), name the frame, enter WiFi
 and click flash. The browser writes the generic release firmware with Web Serial (Chrome or Edge),
 then provisions the cloud address, a claim token and your browser's time zone over the serial
@@ -174,16 +177,33 @@ console. Either port a board offers works - the chip's *USB JTAG/serial debug un
 *USB Single Serial* bridge such as the CH340 on the Seeed reTerminals (the flasher used to refuse
 those). A brand-new board formats its storage on first boot - about four minutes on a 32&nbsp;MB
 board - so the flasher waits as long as the image's storage takes to format, gives up only after
-90 seconds of silence, and tells you what it saw if the prompt never comes. It also refuses to
-write an S3 image onto a different chip.
+90 seconds of silence, and tells you what it saw if the prompt never comes. It writes each chip only its own image.
+The [ESP-Mosaico](/devices/espressif-esp-mosaico)'s USB-C is the chip's own USB port, which comes back as another USB device when the board restarts to be
+flashed and again when FrameOS starts, so the flasher asks you to **Choose the port** each time.
 
 ESP32 frames are full frames in the cloud too: scenes render on the chip, with logs, metrics,
-previews, schedules and signed over-the-air updates. The PSRAM-less ESP32-C3 boards - the TRMNL
-OG and BWRY, the XTEINK X4, the Seeed XIAO 7.5" ePaper Panel, the C3 OLED dev board - are in the
-flasher's list too, in a group of their own: the cloud [renders every refresh](/guide/esp32#render-on-server)
-for them, so each counts as one of your plan's [cloud-rendered frames](#limits). The flasher checks
+previews, schedules and signed over-the-air updates. The PSRAM-less boards are in the flasher's list too, in groups of their own: the ESP32-C3 ones -
+the TRMNL OG and BWRY, the XTEINK X4, the Seeed XIAO 7.5" ePaper Panel, the C3 OLED dev board - and
+**Classic ESP32 + Waveshare panel, drawn by FrameOS Cloud (paid plans)**, for a
+[classic ESP32](/guide/esp32#classic-esp32) dev board wired to a panel whose picture fits it (the
+list shows only those). For both, the cloud
+[renders every refresh](/guide/esp32#render-on-server), so each counts as one of your plan's [cloud-rendered frames](#limits). The flasher checks
 before it writes a byte, and says what your plan is missing if it has no room for another (the
 free plan has none).
+
+Such a board has room for one secure connection at a time, so it doesn't keep a line open to the
+cloud: it checks in after a picture pull, at most once a minute while it's awake and before every
+deep sleep, and hears then what's waiting - a command, a settings push, an update notice. The
+frame's page says *next check-in in 4 min*, and the deploy drawer's Connection row says *Between
+check-ins*.
+
+Another group, **An ESP32-S3 as a USB stick, plugged into a display**, is for displays that show
+the pictures on a USB stick: the board poses as one and hands the display a new picture each time
+the scene draws one. **Samsung EM32DX 32" color e-paper, drawn by the board** works on every plan,
+**... drawn by FrameOS Cloud (paid plans)** is a cloud-rendered frame, and **Any display that shows
+the pictures on a USB stick** is the generic one, for a TV or a picture frame. The flasher sets the
+folder, the picture size and the colors the display needs, and the frame's **USB stick** settings
+change them later. The [Samsung EMDX guide](/devices/samsung-emdx#usb-cloud) has the steps.
 
 ### A virtual frame
 
@@ -320,8 +340,8 @@ Everything the browser can do with your account is also available to scripts and
   [Model Context Protocol](https://modelcontextprotocol.io/) client can read: around 80 tools
   across frames (list, rename, settings and schedules, assign and activate scenes, screenshots,
   logs, metrics, assets, reboot, firmware updates, claim tokens), scenes (read and save versions,
-  create from JSON, zip or URL, fork, publish, gallery images, yank, delete, convert legacy compiled
-  scenes), the store, your [photo library](/guide/photos) (upload, albums, share links, install an
+  create from JSON, zip or URL, fork, publish, gallery images, yank, delete, convert scenes that
+  still carry Nim), the store, your [photo library](/guide/photos) (upload, albums, share links, install an
   album on a frame), a `scene_guide` with the rules for writing scene JSON, the scene AI, and
   a server-side **render** that runs the real FrameOS runtime on any scene JSON and hands the
   image back, plus the **lint** that publishing applies. Every tool that changes what a frame
@@ -371,7 +391,7 @@ storage per account, 100 MB of backups, 100 MB of logs, and 250 MB of [photos](/
 **Private** ($2 to $29 a month, 40 to 160 frames) and **Business** ($49 to $499, 199 to 999
 frames, with priority support). A slider sets the price, and $N a month is N times the free plan's
 storage plus N cloud-rendered frames: [virtual frames](/guide/virtual#in-frameos-cloud), ESP32-C3
-thin clients, and ESP32 boards set to [render on the cloud](/guide/esp32#render-on-server). Sharing frames and SSO with SAML
+and classic ESP32 thin clients, and ESP32 boards set to [render on the cloud](/guide/esp32#render-on-server). Sharing frames and SSO with SAML
 are planned for the paid plans and not part of them yet. A paid plan is bought by card from the same
 page and can be changed or cancelled there at any time: **Your plan** then leads it - when it renews,
 **Card and billing details**, and **Cancel plan**, which runs to the end of the month you paid for -
