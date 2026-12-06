@@ -31,12 +31,22 @@ so you can see where it stands before you buy.
   browser, perfect for trying FrameOS or kiosk setups.
 - **[HTTP upload](/devices/http-upload)** POSTs each rendered image to a URL of your choosing -
   drive displays FrameOS has never heard of.
+- **[Samsung EMDX](/devices/samsung-emdx)** color e-paper displays - the 32"
+  [EM32DX](/devices/samsung-em32dx) and 13" [EM13DX](/devices/samsung-em13dx) - get each picture
+  over your network from a Pi or a self-hosted backend, or from an ESP32-S3 plugged into their USB
+  port as a USB stick. That same board drives any display, TV or picture frame that shows the
+  pictures on a stick.
+- **[Android frame (app)](/devices/android-frame)** is an Android phone, tablet or photo frame
+  running the FrameOS Frame app: the device renders its scenes and its own screen is the panel,
+  with touch and the accelerometer. See [the Android frame guide](/guide/android).
 - Older or unusual **Pimoroni Inky** boards fall back to a
   [Python driver](/devices/pimoroni-inky-python) that auto-detects the panel.
 - Panels marked **ESP32** also work without a Raspberry Pi, driven by the
   [FrameOS ESP32 firmware](/guide/esp32): that's every Waveshare-family SPI e-paper panel except
   the 12.48" family, plus the 10.3" IT8951 and the boards' own LCDs. Every supported driver is compiled into one firmware
-  image and the panel is picked at runtime, so switching panels needs no rebuild.
+  image and the panel is picked at runtime, so switching panels needs no rebuild. A
+  [classic ESP32](/guide/esp32#classic-esp32) - a WROOM-32 dev board - drives the black-and-white,
+  grey and four-ink ones up to 7.5" as a thin client.
 - **All-in-one boards** - a panel with a microcontroller already attached - have their own pages
   naming the hardware preset to choose: the
   [Waveshare PhotoPainter](/devices/waveshare-esp32-s3-photopainter) and
@@ -47,8 +57,10 @@ so you can see where it stands before you buy.
   [XIAO ePaper boards](/devices/seeed-xiao-epaper-ee04), the touch LCDs of the
   [Sunton ESP32-8048S070](/devices/sunton-esp32-8048s070) and
   [Guition ESP32-4848S040](/devices/guition-esp32-4848s040), Waveshare's round
-  [ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), the [TRMNL](/devices/trmnl-og), the
-  [XTEINK X4](/devices/xteink-x4), Elecrow's CrowPanels - the
+  [ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) and reflective
+  [ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2), Espressif's square
+  [ESP-Mosaico](/devices/espressif-esp-mosaico), the [TRMNL](/devices/trmnl-og), the
+  [XTEINK X4](/devices/xteink-x4) and [X4 Pro](/devices/xteink-x4-pro), Elecrow's CrowPanels - the
   [5.79"](/devices/elecrow-crowpanel-5in79) and [4.2"](/devices/elecrow-crowpanel-4in2) e-paper,
   the [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0) and
   [Advance 2.8"](/devices/elecrow-crowpanel-advance-2in8) LCDs, the round
@@ -60,7 +72,8 @@ so you can see where it stands before you buy.
 
 New to e-ink? Start with the [Waveshare buying guide](/devices/waveshare-other-displays) for panels
 to build into a frame, or the [Seeed Studio buying guide](/devices/seeed-buying-guide) for finished
-frames that need no wiring at all. Or jump straight to a crowd favourite: the
+frames that need no wiring at all. Got a Samsung EMDX, or want a 32" color e-paper wall? The
+[Samsung EMDX guide](/devices/samsung-emdx) has every way to put your scenes on one. Or jump straight to a crowd favourite: the
 [Seeed reTerminal E1002](/devices/seeed-reterminal-e1002) for a finished 7.3" Spectra 6 color
 frame, or the [Seeed reTerminal E1004](/devices/seeed-reterminal-e1004) for a big, vivid 13.3"
 art frame. Any ESP32-S3 board paired with a Spectra 6 panel is a great pick too, such as the

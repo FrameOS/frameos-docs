@@ -1,0 +1,55 @@
+---
+title: "Samsung EM13DX"
+description: "Samsung's 13.3\" EM13DX Spectra 6 color e-paper display running your own FrameOS scenes, sent over your network from a Raspberry Pi or a self-hosted backend."
+device:
+  vendor: "Samsung"
+  model: "EM13DX"
+  driver: "samsung.em13dx"
+  label: "Samsung EMDX 13\" 1600x1200 Spectra 6 Color (EM13DX, over LAN)"
+  technology: "E-ink"
+  interface: "Network (MDC)"
+  diagonal: 13.3
+  width: 1600
+  height: 1200
+  colors: "6 colors (Spectra 6)"
+  colorCount: 6
+  colorClass: "spectra"
+  productUrl: "https://www.samsung.com/uk/business/smart-signage/others/color-e-paper-emdx-13-inch-lh13emdibgbxen/"
+  links:
+    - label: "Samsung user manual (PDF)"
+      url: "https://downloadcenter.samsung.com/content/UM/202609/20260920055647001/BN81-27642A-04_WUG_EM32DX%20EM32DX-A%20EM13DX_EU_ENG_260903.0.pdf"
+    - label: "Protocol (node-samsung-emdx)"
+      url: "https://github.com/WeeJeWel/node-samsung-emdx"
+  platforms:
+    - "raspberry-pi"
+  image: "/images/devices/placeholders/samsung-em13dx.svg"
+  status: "untested"
+---
+
+The **Samsung EM13DX** is the 13.3" member of Samsung's EMDX color e-paper line: E Ink's
+**Spectra 6** glass at 1600×1200, Wi-Fi, Bluetooth and a battery, sold as signage and filled from
+Samsung's E-Paper app or its paid VXT cloud. With FrameOS it draws your own scenes instead.
+
+FrameOS sends it pictures over your network the way it does the 32"
+[EM32DX](/devices/samsung-em32dx): a [Raspberry Pi](/devices/samsung-emdx#network) running the
+scene, or a [self-hosted backend's virtual frame](/devices/samsung-emdx#virtual), connects to the
+display with its PIN and has it download each picture. Pick **Samsung EMDX 13" 1600x1200 Spectra 6
+Color (EM13DX, over LAN)** as the frame's display. The [Samsung EMDX guide](/devices/samsung-emdx)
+has every step.
+
+- **Orientation.** FrameOS starts it at 1600×1200, but Samsung's manual says its pictures are best
+  at 1200×1600, portrait like the 32". If yours shows the picture shrunk into the middle, set the
+  frame's width and height to 1200 and 1600 and turn it with **Rotation**.
+- **USB.** It reads pictures from a USB stick's `SAMSUNG_E-Paper` folder like the EM32DX, so an
+  ESP32-S3 plugged into its picture port as FrameOS's
+  [generic USB disk](/devices/samsung-emdx#usb-other) should work too, set to that folder,
+  1200×1600 and Spectra 6 colors.
+
+## Status
+
+Not tried with FrameOS yet: it speaks the same protocol as the EM32DX, which is tested. Tried one?
+Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or
+[Discord](https://discord.gg/9dT9y7EzUw).
+
+<small>Samsung and EMDX are trademarks of Samsung Electronics. FrameOS is an independent
+open-source project, not made, endorsed or supported by Samsung.</small>

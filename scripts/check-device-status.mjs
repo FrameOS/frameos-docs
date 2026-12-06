@@ -20,6 +20,8 @@ const devicesDir = join(docsDir, 'devices');
 const markers = { '🟢': 'tested', '🟡': 'untested', '⚪': 'unsupported' };
 const markerPattern = /🟢|🟡|⚪/u;
 const deviceLinkPattern = /\]\(\/devices\/([a-z0-9.-]+)(?:#[^)]*)?\)/g;
+// The pages devices/meta.json lists (the index, the buying and setup guides) are no device's.
+const overviewPages = new Set(JSON.parse(readFileSync(join(devicesDir, 'meta.json'), 'utf8')).pages);
 
 function statusOf(source) {
   const frontmatter = source.match(/^---\n([\s\S]*?)\n---/);
@@ -64,7 +66,7 @@ for (const path of mdxFiles(docsDir)) {
     const linked = [...line.matchAll(deviceLinkPattern)].map((match) => match[1]);
 
     for (const target of linked) {
-      if (!statuses.has(target) && !['index', 'seeed-buying-guide', 'waveshare-other-displays'].includes(target)) {
+      if (!statuses.has(target) && !overviewPages.has(target)) {
         problems.push(`${where}: links /devices/${target}, which has no device page`);
       }
     }

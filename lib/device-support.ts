@@ -11,7 +11,7 @@ const esp32UnsupportedWavesharePanels = new Set([
   'EPD_7in5b_V2_old',
 ]);
 
-const esp32Platforms = new Set(['esp32-s3', 'esp32-c3']);
+const esp32Platforms = new Set(['esp32-s3', 'esp32-s31', 'esp32-c3', 'esp32']);
 
 export function deviceSupportsEsp32(device: { driver: string; esp32?: boolean; platforms?: string[] }): boolean {
   if (device.platforms) return device.platforms.some((platform) => esp32Platforms.has(platform));
@@ -26,7 +26,10 @@ export function deviceSupportsEsp32(device: { driver: string; esp32?: boolean; p
 export const platformLabels: Record<string, { label: string; href: string }> = {
   'raspberry-pi': { label: 'Raspberry Pi', href: '/guide/raspberry' },
   'esp32-s3': { label: 'ESP32-S3', href: '/guide/esp32' },
+  'esp32-s31': { label: 'ESP32-S31', href: '/guide/esp32' },
   'esp32-c3': { label: 'ESP32-C3', href: '/guide/esp32' },
+  esp32: { label: 'ESP32 classic', href: '/guide/esp32#classic-esp32' },
+  android: { label: 'Android', href: '/guide/android' },
   'pico-w': { label: 'Pico W', href: '/guide/pico' },
   'pico-2w': { label: 'Pico 2 W', href: '/guide/pico' },
 };

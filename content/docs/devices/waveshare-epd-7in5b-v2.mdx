@@ -19,6 +19,10 @@ device:
   links:
     - label: "Waveshare wiki"
       url: "https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_(B)"
+  platforms:
+    - "raspberry-pi"
+    - "esp32-s3"
+    - "esp32"
   status: "tested"
 ---
 
@@ -40,6 +44,17 @@ dithers it to the panel's palette, and pushes the result to the display over SPI
 2. [Add a frame](/guide/first-deploy) in the FrameOS backend and select the
    **Waveshare 7.5" (B V2) 800x480 Black/White/Red** driver.
 3. Save & deploy. The panel blinks through a refresh cycle and shows your scene.
+
+## On an ESP32
+
+The [ESP32 firmware](/guide/esp32) drives it too, and gives it a quicker update than the Pi's: a
+new picture whose red hasn't changed goes up as a black-and-white update in about 2.5 seconds,
+where the three-color refresh takes about 26. A change in the red, the first picture after a boot
+or a wake, and every eleventh picture get the full refresh, which clears the ghosts.
+
+Its picture, 96,000 bytes, is the biggest a [classic ESP32](/guide/esp32#classic-esp32) has room
+for, so a WROOM-32 dev board wired to its VSPI pins drives it as a thin client - a backend, or
+FrameOS Cloud on a paid plan, renders the scenes.
 
 Make sure the letter suffix on your panel's ribbon cable matches the driver - Waveshare reuses
 product names across revisions. More tips in the

@@ -11,6 +11,12 @@ two steps. A press counts the moment the key comes back up.
 A hold acts after one second, while you're still holding the key, with a short beep on boards
 with a buzzer. You never have to guess whether you held it long enough.
 
+On e-paper that refreshes whole and slowly - a big color panel like the 13.3" reTerminal E1004 -
+the frame waits for you to finish pressing before it draws: the picture a key asked for starts
+once the keys have been still for a tenth of the last refresh, a second at most. Next pressed
+twice is one refresh that lands two steps on, not two refreshes one after the other. LCDs and
+e-paper that updates only what changed draw every press at once.
+
 ## The five keys
 
 | Key | Press | Hold |
@@ -34,8 +40,10 @@ Most boards don't have all five, so the missing ones are covered like this:
 
 - **No Back key**: press **two keys together** - any two. Press and let go is Back; hold them for
   a second and it's Home. Nobody presses two keys at once by accident, so this never gets in the
-  way of anything else. (The reTerminal Sticky is the exception: its keys sit under one thumb, so
-  its UP and DOWN held are the [screen lock](#screen-lock) and the swipes are its Back.)
+  way of anything else. (A reader you hold in your hand is the exception: on the reTerminal Sticky
+  and the XTEINK X4 Pro the two page keys held together are the [screen lock](#screen-lock), never
+  Back - squeezing Prev and Next to go back is nothing anyone would guess - and a swipe in from
+  the left edge is their Back.)
 - **No microphone**: **Action held** is Home.
 - **A touch screen**: swipe in from the left edge for back, from the right for forward, up from
   the bottom for Home, and down from the top for the frame's settings, whose first row is the
@@ -54,8 +62,10 @@ Most boards don't have all five, so the missing ones are covered like this:
 | [reTerminal E1003](/devices/seeed-reterminal-e1003) | REFRESH (voice chat) | the arrow beside REFRESH / the outer arrow | both arrows, or swipe in from the left | both arrows held, or swipe up | - |
 | [reTerminal E1004](/devices/seeed-reterminal-e1004) | REFRESH (Home) | RIGHT / LEFT | both arrows together | REFRESH held, or both arrows held | - |
 | [reTerminal Sticky](/devices/seeed-reterminal-sticky) | AI (voice chat) | DOWN / UP | swipe in from the left | swipe up (UP and DOWN held: the [screen lock](#screen-lock)) | - |
+| [XTEINK X4 Pro](/devices/xteink-x4-pro) | POWER (Home) | RIGHT / LEFT | swipe in from the left | the HOME pad, POWER held, or swipe up (LEFT and RIGHT held: the [screen lock](#screen-lock)) | - |
 | [CrowPanel 5.79"](/devices/elecrow-crowpanel-5in79) and [4.2"](/devices/elecrow-crowpanel-4in2) e-paper | OK (Home) | NEXT / PREV | EXIT | HOME, or EXIT held | - |
 | [Waveshare PhotoPainter](/devices/waveshare-esp32-s3-photopainter) | KEY1 (voice chat) | BOOT is Next | KEY1 and BOOT together | both held | - |
+| [Waveshare ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2) | BOOT (voice chat) | KEY is Next | BOOT and KEY together | both held | - |
 | Seeed XIAO ePaper [EE02](/devices/seeed-xiao-epaper-ee02)-[EE05](/devices/seeed-xiao-epaper-ee05) | KEY2 (Home) | KEY3 / KEY1 | two keys together | two keys held | - |
 | [TRMNL 7.5" (OG) DIY Kit](/devices/trmnl-og-diy-kit), [XIAO driver board + 4.26"](/devices/trmnl-4in26-diy-kit) | BOOT (Home) | KEY3 or KEY1 is Next | both together | both held | - |
 | [TRMNL OG](/devices/trmnl-og), [BWRY](/devices/trmnl-bwry), [XIAO 7.5"](/devices/seeed-xiao-7in5-epaper-panel), [C3 OLED](/devices/esp32-c3-oled-0in42), [XTEINK X4](/devices/xteink-x4) | the one key (Home) | - | - | the key held | - |
@@ -63,6 +73,7 @@ Most boards don't have all five, so the missing ones are covered like this:
 | [SenseCAP Indicator](/devices/seeed-sensecap-indicator), [Sunton 7"](/devices/sunton-esp32-8048s070), [CrowPanel Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0) | - | - | swipe | swipe up, or the key held | the key |
 | [CrowPanel Advance 2.8"](/devices/elecrow-crowpanel-advance-2in8) | - | - | swipe | swipe up | BOOT (held: voice chat) |
 | [Waveshare AMOLED 1.75"](/devices/waveshare-esp32-s3-touch-amoled-1in75) | BOOT (voice chat) | - | swipe | swipe up, or PWR held | PWR |
+| [ESP-Mosaico](/devices/espressif-esp-mosaico) | AI (voice chat) | - | swipe | swipe up, or BOOT held | BOOT (POWER is the board's power key) |
 | [CrowPanel 2.01" watch](/devices/elecrow-crowpanel-2in01-watch) | the crown, pushed (voice chat) | the crown, turned | swipe | the power key, BOOT held, or swipe up | BOOT |
 | [CrowPanel 1.46" rotary](/devices/elecrow-crowpanel-1in46-rotary) | the knob, pushed (Home) | the knob, turned | swipe | BOOT or the knob held, or swipe up | BOOT |
 | [Guition 4848S040](/devices/guition-esp32-4848s040), every [HyperPixel](/devices/pimoroni-hyperpixel-4-touch) | - | - | swipe | swipe up | - |
@@ -74,7 +85,7 @@ frame: seen from the front, the key labelled RIGHT is the left one of the pair. 
 where the keys are as you look at the picture, so the arrow beside the green REFRESH key is Next.
 
 The order of the XIAO ePaper boards' three keys hasn't been checked on every board yet, and
-neither has which of the PhotoPainter's two keys is the easier one to reach. If yours feels the
+neither has which of the PhotoPainter's or the RLCD-4.2's two keys is the easier one to reach. If yours feels the
 wrong way round, swap them under [button actions](#change-what-a-key-does).
 
 ## A frame hung another way
@@ -90,11 +101,12 @@ hangs.
 
 A frame you carry about can be locked, so nothing pressed or touched does anything. On the
 reTerminal Sticky, hold **UP and DOWN** together for a second - one thumb does it - and every
-picture fades half way to white, with a black tab beside each of the two keys and a padlock.
+picture fades half way to white, with a black tab beside each of the two keys and a padlock. On the
+XTEINK X4 Pro, a reader held the same way, it's **LEFT and RIGHT**.
 Keys, taps, swipes and motion do nothing until you hold the same pair again. What comes over the
-API, from the backend or from the cloud still works, and a restart unlocks the frame. On the Sticky
+API, from the backend or from the cloud still works, and a restart unlocks the frame. On these two
 no other pair of keys does anything: two keys at once are hard to hit with one hand, and the swipes
-are its Back and Home. Any key of any board can be made a screen lock under
+are their Back and Home. Any key of any board can be made a screen lock under
 [button actions](#change-what-a-key-does).
 
 ## Change what a key does [#change-what-a-key-does]
@@ -108,7 +120,8 @@ together on a board without a Back key. A press bound there never reaches the sc
 the scene and frame actions, a row can be **Scene settings**, **Frame settings** (the list of the
 frame's own pages) or **Screen lock**.
 
-On a frame with an accelerometer - the reTerminal Sticky and the round AMOLED - a flick, a tilt
+On a frame with an accelerometer - the reTerminal Sticky, the round AMOLED and the ESP-Mosaico -
+a flick, a tilt
 toward one side, a shake or laying the frame face down can be bound the same way. No preset binds
 one: a motion bound there is taken from every scene, a tilting game included, so a flick that turns
 a reader's pages belongs in that scene's own **Map buttons**.

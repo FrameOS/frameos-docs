@@ -1,0 +1,65 @@
+---
+title: "Waveshare ESP32-S3-RLCD-4.2"
+description: "Waveshare ESP32-S3-RLCD-4.2 - a 4.2\" 400x300 reflective black-and-white LCD with an ESP32-S3: read like paper, fast like an LCD, running FrameOS on-device."
+device:
+  vendor: "Waveshare"
+  model: "ESP32-S3-RLCD-4.2"
+  driver: "rlcd.st7305_400x300"
+  label: "ST7305 4.2\" reflective LCD 400x300 Black/White (ESP32 SPI, Waveshare ESP32-S3-RLCD-4.2)"
+  technology: "LCD"
+  interface: "ESP32-S3 board"
+  diagonal: 4.2
+  width: 400
+  height: 300
+  colors: "Black/White"
+  colorCount: 2
+  colorClass: "bw"
+  buttons: 2
+  platforms:
+    - "esp32-s3"
+  flasherBoard: "waveshare_esp32_s3_rlcd_4_2"
+  image: "/images/devices/placeholders/waveshare-esp32-s3-rlcd-4in2.svg"
+  status: "untested"
+---
+
+The **Waveshare ESP32-S3-RLCD-4.2** puts a 4.2" 400×300 **reflective LCD** on an ESP32-S3 with
+16&nbsp;MB of flash and 8&nbsp;MB of PSRAM, with two keys, a speaker, two microphones, a clock chip, a
+TF slot and a holder for an 18650 cell. The glass is black on white and lit by the room, with no
+backlight, so it reads like paper - but it's an LCD: a picture shows the moment it's written, with
+no refresh to wait for.
+
+FrameOS treats it as both. It's [fast](/guide/esp32#lcd), so a scene with a render interval under a
+second animates and a key's answer is on the glass at once, and it's paper to look at, so scenes
+draw it in black and white the way they draw e-paper.
+
+## What it does
+
+Pick the **Waveshare ESP32-S3-RLCD-4.2** hardware preset (`waveshare_esp32_s3_rlcd_4_2`) and:
+
+- **Keys** ([button standard](/guide/buttons)): BOOT is the Action key, and held it's the
+  [voice chat](/guide/esp32#voice-chat) through the board's microphones. KEY is Next, and held it
+  moves to the next scene. Both pressed together are Back, and held together they open the scene
+  list. Change any of them under [button actions](/guide/esp32#button-actions).
+- **Sound**: the speaker plays the frame's clicks and a scene's tones.
+- **The clock chip** keeps the time, and the **TF card** holds assets.
+- **The battery**: an 18650 in its holder is read through a divider on GPIO 4, so its charge shows
+  in the backend or the cloud.
+
+## Setup
+
+1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded
+   device** - or flash it standalone from
+   [flash.frameos.net](https://flash.frameos.net/?board=waveshare_esp32_s3_rlcd_4_2).
+2. Choose **ESP32-S3**, select the **Waveshare ESP32-S3-RLCD-4.2** preset, and enter your WiFi
+   details.
+3. Flash it over USB from the browser - it writes the release image for the board and sets it up
+   as this frame.
+4. Install scenes as usual - they sync over WiFi, and the device updates itself over the air.
+
+## Status
+
+🟡 **Should work, not yet confirmed on real hardware.** The pins and the panel's setup are from
+Waveshare's examples, and nobody has run FrameOS on the board yet. Which of the two keys is the
+easier one to reach hasn't been checked either: if they feel the wrong way round, swap them under
+[button actions](/guide/esp32#button-actions).
+Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or [Discord](https://discord.gg/9dT9y7EzUw) if you try it.

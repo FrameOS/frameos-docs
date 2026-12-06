@@ -1,0 +1,70 @@
+---
+title: "Samsung EM32DX"
+description: "Samsung's 32\" EM32DX Spectra 6 color e-paper display running your own FrameOS scenes - from an ESP32-S3 in its USB port, a Raspberry Pi or a self-hosted backend on your network."
+device:
+  vendor: "Samsung"
+  model: "EM32DX"
+  driver: "samsung.em32dx"
+  label: "Samsung EMDX 32\" 1440x2560 Spectra 6 Color (EM32DX, over LAN)"
+  technology: "E-ink"
+  interface: "Network (MDC), or USB through an ESP32-S3"
+  diagonal: 31.5
+  width: 1440
+  height: 2560
+  colors: "6 colors (Spectra 6)"
+  colorCount: 6
+  colorClass: "spectra"
+  productUrl: "https://www.samsung.com/uk/business/smart-signage/others/colour-e-paper-emdx-32-inch-lh32emdibgbxen/"
+  links:
+    - label: "Samsung user manual (PDF)"
+      url: "https://downloadcenter.samsung.com/content/UM/202609/20260920055647001/BN81-27642A-04_WUG_EM32DX%20EM32DX-A%20EM13DX_EU_ENG_260903.0.pdf"
+    - label: "Protocol (node-samsung-emdx)"
+      url: "https://github.com/WeeJeWel/node-samsung-emdx"
+  platforms:
+    - "raspberry-pi"
+    - "esp32-s3"
+  image: "/images/devices/placeholders/samsung-em32dx.svg"
+  status: "tested"
+---
+
+The **Samsung EM32DX** is a 31.5" color e-paper display on E Ink's **Spectra 6** glass, 2560×1440,
+with Wi-Fi, Bluetooth and a 4,600&nbsp;mAh battery Samsung rates at about 200 days with one new
+picture a day. It's sold as signage, filled from Samsung's E-Paper app or its paid VXT cloud.
+With FrameOS it draws your own scenes instead: calendars, photo albums, paintings, the weather,
+anything from the [scene store](/guide/scene-store).
+
+The display runs no code of yours, so something else draws each picture and hands it over. The
+[Samsung EMDX guide](/devices/samsung-emdx) walks through every way, step by step:
+
+- **An ESP32-S3 in its USB port** poses as a USB stick holding the picture. The board draws the
+  scenes itself (**Samsung EMDX 32" ... (EM32DX, native on an ESP32-S3 on its USB)**), or your
+  backend or FrameOS Cloud draws for it (**... via an ESP32-S3 thin client on its USB**). Nothing
+  to set on the display, but it has to be out of Samsung's app.
+  [Set it up](/devices/samsung-emdx#usb).
+- **A Raspberry Pi on your network** draws the scenes and the display downloads each picture from
+  it, using the display's PIN (**... (EM32DX, over LAN)**). The display stays in Samsung's app and
+  FrameOS reads its battery. [Set it up](/devices/samsung-emdx#network).
+- **A self-hosted backend's virtual frame** does the same with no Pi at all.
+  [Set it up](/devices/samsung-emdx#virtual).
+
+## Before you buy
+
+- **The glass is portrait**, 1440×2560. A picture of any other shape is shrunk into the middle,
+  so a display hung in landscape is a FrameOS frame with **Rotation** 90 or 270.
+- **It's slow color e-paper**: a new picture shows about a minute after it goes in by USB, and every
+  one is a full refresh. Made for calendars, photos and art, not clocks.
+- **FrameOS dithers for it.** The display dithers any color that isn't one of its six inks with
+  an algorithm that smears text, so FrameOS hands it pure inks, dithered with your frame's
+  [colors](/guide/colors).
+- **The EM32DX-A** is the newer model of the same display, and Samsung's manual says it can be woken
+  over a 2.4&nbsp;GHz network: give FrameOS its MAC address and it wakes the display before each
+  picture. Not tried with FrameOS yet.
+
+## Status
+
+Tested on an EM32DX (firmware S-RSEDWWC-1050.1): pictures over the network, waiting for a
+sleeping display, its battery, and an 8&nbsp;MB ESP32-S3 on its USB port, drawing its own pictures
+and drawn for by a backend. [What's not tried yet](/devices/samsung-emdx#status).
+
+<small>Samsung and EMDX are trademarks of Samsung Electronics. FrameOS is an independent
+open-source project, not made, endorsed or supported by Samsung.</small>

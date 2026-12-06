@@ -1,0 +1,199 @@
+---
+title: The Android frame
+description: Turn an Android phone, tablet or digital photo frame into a FrameOS frame with the FrameOS Frame app - the real runtime renders on the device, its screen is the panel, and touch and the accelerometer reach your scenes.
+---
+
+An old tablet, a phone from a drawer or an Android digital photo frame can be a FrameOS frame.
+Install the **FrameOS Frame** app and the device runs the same FrameOS runtime a Raspberry Pi
+runs: it renders your scenes itself, keeps its own schedule, serves its admin page on port 8787,
+and its own screen is the panel. Touch reaches your scenes as on any touch frame, and so does the
+accelerometer.
+
+This is not a web page showing a picture rendered somewhere else - that's a
+[virtual frame](/guide/virtual). Nothing renders the scene but the device, and it keeps going
+with no backend and no account.
+
+<Callout title="Applies to all three ways of running FrameOS">
+  An Android frame is a [standalone frame](/guide/standalone) the moment the app starts: you manage
+  it from the admin page it serves. Hand it to a [self-hosted backend](/guide/backend) or
+  [FrameOS Cloud](/guide/cloud) whenever you like, without reinstalling - see
+  [Standalone, backend or cloud](#control-plane).
+</Callout>
+
+## What you need [#requirements]
+
+- **Android 7.0 or newer** on an **ARM** chip, 64-bit or 32-bit. There is no build for x86 Android
+  devices.
+- **WiFi**, set up in Android's own settings.
+- No root, and nothing else to install: everything FrameOS needs is inside the app.
+
+It has been tested on a **DPF103** digital photo frame (1280×800, Android 7.1, 32-bit) and a
+**Motorola Razr+ 2025** (Android 16, 64-bit). If your device misbehaves,
+[tell us](https://github.com/FrameOS/frameos/issues).
+
+## Install the app [#install]
+
+Every FrameOS release carries the app as two APKs. On the
+[latest release](https://github.com/FrameOS/frameos/releases/latest), take the one that fits the
+device:
+
+| APK | For |
+| --- | --- |
+| `frameos-<version>-android-arm64-v8a.apk` | 64-bit Android: most phones and tablets of the last several years |
+| `frameos-<version>-android-armeabi-v7a.apk` | 32-bit Android: older devices, and photo frames like the DPF103 |
+
+Not sure? Try `arm64-v8a` first. If Android won't install it, the device runs 32-bit Android and
+wants `armeabi-v7a`.
+
+1. Download the APK on the device itself - open the release page in its browser - or copy it over
+   from a computer.
+2. Open it. The first time, Android asks you to allow installs from that source: on Android 8 and
+   newer it's the **Install unknown apps** switch for your browser or file manager, on Android 7
+   the **Unknown sources** switch under **Security**. The wording varies a little between
+   manufacturers.
+3. Install it, then open **FrameOS Frame**.
+
+With USB debugging on, `adb install -r <the APK>` from a computer does the same.
+
+## First start [#first-start]
+
+The first time it opens, the app shows its [settings sheet](#settings-sheet) straight away, so you
+can say how the frame hangs before anything is on the screen: **Auto** turns the picture as you
+turn the device, or pick a fixed **0°**, **90°**, **180°** or **270°** for a frame mounted on a
+wall. Press **Done**.
+
+Behind the sheet FrameOS has already started. With no scenes yet, it shows its status screen:
+"No scenes installed yet", the frame's address and its network.
+
+The sheet's **Sign in** section has what you need to reach the frame from another device:
+
+- **Page** - the link to the frame's [control page](/guide/control#the-frames-web-app), with its
+  access key in it. Until the device is on a network it says **(no address yet)**.
+- **Admin** - the admin login: `admin`, and a password of eight characters this frame made up on
+  its first start, picked to be easy to type off the screen.
+- A **QR code** of the link. Scan it with your phone and you're on the frame's page.
+
+To install scenes and change settings, open `http://<address>:8787/admin` in a browser on the same
+network and sign in with that login. It's the same [admin page](/guide/control#the-admin-panel) a
+standalone Pi serves: the [scene store](/guide/scene-store) in the **Add scene** drawer, the
+[scene editor](/guide/scenes), the schedule, logs and settings. Change the admin password there
+and the sheet shows the new one.
+
+The frame takes the device's time zone when it first starts.
+
+## Make it the home screen [#home-screen]
+
+A frame on the wall should come back by itself when the device restarts, and shouldn't be one tap
+away from the app drawer. The app can be Android's **home screen** for that:
+
+- Press **Home**. Android usually asks which app to use as home: choose **FrameOS Frame** and
+  **Always**. If it doesn't ask, set it in Android's settings, usually under **Apps → Default
+  apps → Home app**.
+- As the home screen, the frame starts by itself when the device boots, **Home** always brings it
+  back, and **Back** doesn't leave it.
+- Installed as an ordinary app instead, press **Back** twice in a row to leave it - the first press
+  says "Press Back again to leave FrameOS" - and FrameOS stops with it.
+- To give the home screen back, press **Leave the frame** on the settings sheet: it opens Android's
+  home app setting, where you pick another one.
+
+## The settings sheet [#settings-sheet]
+
+Hold a finger still in the **top-left corner** of the screen for about a second and the app's
+settings sheet, titled **Panel**, opens over the picture. The scene keeps running behind it. The
+same hold, **Done** or **Back** closes it, and the hold that opens it never reaches the scene.
+
+| Setting | What it does |
+| --- | --- |
+| **Orientation** | **Auto** follows the device's sensor: turn the device and the scene is drawn again the new way up, filling the screen. A fixed angle turns the picture for a frame hung on its side. |
+| **Brightness in the day** | The screen's brightness outside the night hours. |
+| **Night** | **Night dimming**, on by default from 23:00 to 08:00 (**Dim from**, **Dim until**). In those hours the screen is as dim as Android lets it go. |
+| **Keep the screen on** | On by default. Turn it off and Android switches the screen off after its own timeout. |
+| **Sign in** | The frame page's link, the admin login and a QR code of the link. |
+| **Status** | The network (WiFi name and address), the scene's size and rotation, frames per second, whether touches are reaching FrameOS, and how long ago the last picture arrived. |
+| **Redraw** | Draws the scene again. |
+| **Restart FrameOS** | Restarts FrameOS on the device. |
+| **Network** | Opens Android's WiFi settings. |
+| **Android settings** | Opens Android's settings. |
+| **Leave the frame** | Opens Android's home app setting: the way out when the frame is the home screen. |
+
+These settings belong to the app and stay on the device. The orientation is the one FrameOS hears
+too, since it draws the scene at the turned size.
+
+## Touch, motion and the screen [#input]
+
+- **Touch**: every finger is a pointer of its own, so scenes hear taps, drags, swipes and pinches
+  as on any [touch frame](/guide/scenes#input), and [JSX interfaces](/guide/apps#jsx-uis) - buttons,
+  fields, lists - work as they do there.
+- **The accelerometer**: on a device that has one, scenes hear `tilt`, `flick`, `shake` and
+  `orientation`, and `frameos.accelerometer()` says which way is down, as on the
+  [ESP32 boards with one](/guide/esp32#accelerometer). The gestures are named along the picture as
+  it shows, so with **Auto** orientation a quarter turn of the device is no `orientation` change:
+  the picture stays upright.
+- **The screen**: the scene is drawn at the screen's full resolution and fills it, with Android's
+  status and navigation bars out of the way. It's a fast screen, like an LCD on a Pi: animated
+  scenes, games and touch interfaces work as they do there.
+
+## WiFi [#wifi]
+
+The network is Android's. Join WiFi in Android's settings - the sheet's **Network** button opens
+them - and FrameOS uses whatever network the device is on. An Android frame has no setup hotspot,
+and the frame's own settings have no WiFi section.
+
+## Standalone, backend or cloud [#control-plane]
+
+**Standalone** is where it starts: the frame needs nothing else, and you manage it from its
+[admin page](/guide/control#the-admin-panel).
+
+**FrameOS Cloud**: on the frame's admin page, open **Settings**, find **FrameOS Cloud** and press
+**Connect to cloud.frameos.net**. The frame draws a short code and a QR code on its screen. Scan
+it, or type the code under **Add frame → Link a frame that already runs** in the cloud, and approve
+([details](/guide/cloud#link-a-frame-that-already-runs)).
+
+**A self-hosted backend**: in the backend, choose **New frame → Adopt frame** and give it the
+frame's address and the admin login from the settings sheet
+([adopting a frame](/guide/first-deploy#add-the-frame)). The backend imports the frame's settings
+and scenes and takes over. In the backend its display shows as **Android frame (app)**.
+
+Either way:
+
+- The frame still renders its own scenes, like a Pi, and keeps going with the backend or the cloud
+  switched off. If the control plane offers **Render scenes** for it, leave that off: drawing on
+  the device is the point of the app.
+- Set the orientation on the settings sheet rather than in the backend or the cloud: the sheet's
+  choice is the one that sticks.
+- Keep the frame's admin login on. The app signs in with it to save the orientation, and for
+  **Redraw** and **Restart FrameOS**.
+- To unlink it again, see
+  [Moving between cloud, backend and standalone](/guide/cloud#moving-between-cloud-backend-and-standalone).
+
+## Updates [#updates]
+
+A new FrameOS is a new APK. Download the next release's APK - the same kind, `arm64-v8a` or
+`armeabi-v7a` - and install it over the one you have: the frame keeps its settings, its scenes and
+its link to a backend or the cloud.
+
+- Neither the backend nor FrameOS Cloud can update an Android frame. **Update FrameOS** in the
+  deploy drawer stays grayed out, with a note to install the new release's APK on the device, and
+  the frame's own FrameOS upgrade on its admin page doesn't apply either.
+- Every release's APK is signed with the same FrameOS key, which is why each one installs over the
+  last. An APK signed with another key - one you built yourself, say - won't install over it until
+  you uninstall the app, and uninstalling deletes the frame's settings, scenes and link with it.
+  The app keeps everything in its own storage, so an uninstall leaves nothing behind.
+
+## Known limits [#limits]
+
+- **Updates are by hand**, as above.
+- **Reboot does nothing.** An app can't restart the device: use **Restart FrameOS** on the settings
+  sheet instead.
+- **No edge swipes out of the box.** The swipes other touch frames come with - the scene switcher,
+  the scene's settings on the screen - aren't bound on an Android frame.
+- **Button actions don't offer motion yet.** Scenes hear the accelerometer's gestures, but the
+  frame's [button actions](/guide/settings#buttons) don't list them for an Android frame.
+- **A scheduled scene switch has frozen FrameOS** a couple of times, switching away from an
+  animated scene. The app notices when FrameOS goes quiet and restarts it after three minutes, so
+  the frame comes back by itself.
+- **Night dimming stops at the screen's dimmest setting.** Android doesn't let an app go below what
+  its own brightness slider reaches.
+- **Not yet tried on an Android 16 tablet.** Android 16 changes how apps on large screens hold
+  their orientation. The app asks to keep its own, which it needs to fill the screen, but nobody
+  has run it on such a tablet yet.

@@ -157,7 +157,9 @@ switch scenes, set a scene's fields or fire events - for example, a calendar dur
 in the evening. An entry's fields are the scene's own, its refresh interval included, so an entry
 can slow a slideshow down from 10 pm on. Configure it under the frame's **Schedule** tab. The schedule runs on
 the frame, in the frame's own [time zone](/guide/settings#time-zone), so it keeps working with the
-backend off. When in doubt about what the frame will do next, check **Logs**: on start and after
+backend off. **Enable schedule** turns the whole schedule off and on again without losing its
+entries, and an entry with **Entry enabled** off is kept but never fires - on every kind of
+frame. When in doubt about what the frame will do next, check **Logs**: on start and after
 every schedule change it logs `scheduler:loaded` with its zone, local time and the next due entry
 ("Mon 01:02 reboot"), and every firing logs `scheduler:fire`.
 

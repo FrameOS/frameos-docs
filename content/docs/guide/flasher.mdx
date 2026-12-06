@@ -24,14 +24,18 @@ Nothing is compiled, so a flash takes about a minute, plus however long the scen
   don't have. If the page is embedded in another page, open it in a tab of its own.
 - **A USB data cable.** Some cables only carry power. If the browser's port list stays empty,
   try another cable. Either USB port a board has will work: the chip's own *USB JTAG/serial debug
-  unit*, or a *USB Single Serial* bridge like the CH340 on the Seeed reTerminals.
+  unit*, or a *USB Single Serial* bridge like the CH340 on the Seeed reTerminals. The
+  [ESP-Mosaico](/devices/espressif-esp-mosaico)'s USB-C is the chip's own USB port, which comes back
+  as another USB device when the board restarts to be flashed and again when FrameOS starts, so the
+  page asks you to **Choose the port** each time.
 - **The board.** For a standalone frame it has to be an **ESP32-S3 with PSRAM**: one of the
-  [supported boards](/guide/esp32#supported-boards), or any S3 wired to a supported panel.
+  [supported boards](/guide/esp32#supported-boards), or any S3 wired to a supported panel. The
+  ESP-Mosaico's ESP32-S31 is on the list too.
 
-<Callout title="ESP32-C3 boards and Inky Frames">
+<Callout title="ESP32-C3 boards, the classic ESP32 and Inky Frames">
   These aren't in the standalone board list, because they can't draw their own scenes. Something
-  else renders for them: a [self-hosted backend](/guide/backend), or for an ESP32-C3,
-  [FrameOS Cloud](/guide/cloud#limits) on a paid plan. With a backend, the flasher is still how
+  else renders for them: a [self-hosted backend](/guide/backend), or for an ESP32-C3 or a
+  [classic ESP32](/guide/esp32#classic-esp32), [FrameOS Cloud](/guide/cloud#limits) on a paid plan. With a backend, the flasher is still how
   you get the frame onto the board - see [below](#backend). FrameOS Cloud has its own
   [browser flasher](/guide/cloud#flash-an-esp32-from-the-browser).
 </Callout>
@@ -63,8 +67,8 @@ sends the scenes. On its first start the board prepares its storage, which can t
 your scenes.
 
 A link to `https://flash.frameos.net/?board=<preset>` opens the page with that board already
-picked. Every ESP32-S3 board's [device page](/devices) has one: its **Flash in the browser**
-button.
+picked. Every ESP32-S3 board's [device page](/devices) has one, and the ESP-Mosaico's: its
+**Flash in the browser** button.
 
 ### The scenes to start with [#scenes]
 
@@ -90,8 +94,10 @@ tells you before it flashes. It counts the number of scenes (up to 256) and the 
 (about 70% of the board's scene partition, so roughly 1&nbsp;MB on 8&nbsp;MB of flash and much
 more on 16 or 32&nbsp;MB). The line above the search adds it up for you: how many scenes, how big,
 how much room the board has, and roughly how long they take to copy. Scenes go over the cable
-compressed and in batches. Every sample at once - a hundred-odd scenes - takes about five minutes
-on a reTerminal Sticky.
+compressed, in one upload that the board unpacks straight into its storage and switches to in one
+go, so a cable pulled halfway leaves the scenes it had. A megabyte of scenes takes about 40 seconds
+on a reTerminal Sticky. A board that can't take the whole set at once - older firmware, or too
+little room - gets it in batches instead.
 
 The **Scene store** is always included and can't be unticked: it's how the frame installs more
 scenes on its own.

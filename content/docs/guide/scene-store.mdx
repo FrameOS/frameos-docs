@@ -132,8 +132,8 @@ until you click **Make public**. Scenes get here five ways:
 - **Fork** any store scene ("Save a copy as a new private scene in your account"), then edit it in
   the hosted editor.
 - **Upload a scene ZIP** exported from a backend or a frame; the cover image in the zip becomes
-  the scene's preview. A zip holding a [legacy compiled scene](/guide/scenes#execution) (Nim code
-  nodes or Nim apps) is refused - run it through the
+  the scene's preview. A zip holding a scene that still [carries Nim](/guide/scenes#nim) (Nim code
+  nodes or Nim apps), which FrameOS no longer runs, is refused - run it through the
   [converter](https://scenes.frameos.net/nim-converter) first.
 - From a [linked backend](/guide/backend#cloud): the **Save to cloud (private)** item in a scene's
   **…** menu pushes it straight to your account, and your private scenes appear under **Add scene →
@@ -174,8 +174,11 @@ Make a scene public and it appears in the store under your publisher page. Give 
 image (in the **Preview** panel, **Save to images** uploads the current render to the scene's
 gallery; **Download PNG** hands you the same frame as a file; drag gallery images to reorder them,
 the first one leads) and a description that says which API keys it needs - it doubles as the
-summary in the card Discord and Slack unfurl for the scene's link. There are no ratings or comments
-by design - install counts and the diagram speak for the scene.
+summary in the card Discord and Slack unfurl for the scene's link, and as what search engines show.
+Every public scene's page has a title of its own ("Calendar: a FrameOS scene for e-paper and LCD
+frames") and is in the store's sitemap, beside the store front and its shelves; private, shared
+and pulled scenes never are. There are no ratings or comments by design - install counts and the
+diagram speak for the scene.
 
 A scene that plays a [Photos](/guide/photos) album carries the album's share link, and whoever has
 the scene can open the album - so the store refuses to make such a scene public or give it a

@@ -47,12 +47,11 @@ tap-driven interfaces written in [JSX and Tailwind](/guide/apps#jsx-uis), answer
 a tenth of a second.
 
 The short list of what a microcontroller frame *can't* do: Waveshare-family SPI e-paper plus a
-few special panels and boards' own LCDs only (no HDMI, no other LCDs, no Pimoroni HATs), no
-custom Nim apps (JavaScript instead), one built-in font plus TTFs and emoji off the SD card, no
+few special panels and boards' own LCDs only (no HDMI, no other LCDs, no Pimoroni HATs), one built-in font plus TTFs and emoji off the SD card, no
 video, and no headless Chromium screenshots or RTSP camera snapshots. The full picture is on the [ESP32 page](/guide/esp32#what-it-cannot-do).
 
 The **Raspberry Pi is still the broadest platform** - [120+ panels](/devices), HDMI at 60 FPS,
-custom Nim, any font you upload. Pick the Pi if you want everything; pick the ESP32 if you want a
+video, any font you upload. Pick the Pi if you want everything; pick the ESP32 if you want a
 wire-free frame, or if you already own one of the
 [all-in-one boards](/guide/esp32#supported-boards) like a Seeed reTerminal, a Waveshare
 PhotoPainter or a TRMNL.
@@ -71,6 +70,18 @@ never exists; downloads too big to hold at all spool to the SD card and stream f
 proxy, no resize server, no `?width=` parameters. See
 [Big images on small devices](/guide/images).
 
+## Can an old phone, tablet or Android photo frame be a frame? [#android]
+
+Yes. Install the [FrameOS Frame app](/guide/android) on anything running Android 7.0 or newer on
+an ARM chip, and the device runs the real FrameOS runtime: it renders its scenes itself, its
+screen is the panel, touch and the accelerometer reach your scenes, and it serves the same admin
+page as a Pi. It works standalone, with a self-hosted backend or with FrameOS Cloud. The APKs are on
+every [release](https://github.com/FrameOS/frameos/releases/latest), and a new release is a new
+APK installed over the old one.
+
+Anything with a web browser can show a [virtual frame](/guide/virtual) instead: the backend or
+the cloud renders the scene and the device only displays the picture.
+
 ## Can I run a frame with no hardware? [#virtual]
 
 Yes - a [virtual frame](/guide/virtual) is rendered by the backend and served as an image URL and
@@ -80,6 +91,14 @@ have a frame with nothing installed on the device. It's also a good way to try F
 wait for a panel to arrive. With nothing to set up at all, open
 [playground.frameos.net](https://playground.frameos.net): the frame's real runtime in your browser,
 on a Windows 98 desktop of the sample scenes.
+
+## Can it drive a Samsung EMDX color e-paper display? [#samsung-emdx]
+
+Yes. Samsung's 32" EM32DX (and the 13" EM13DX) take pictures from outside, so FrameOS draws the
+scenes and hands each picture over, with no VXT subscription: an ESP32-S3 plugged into the
+display's USB port poses as a USB stick, or a Raspberry Pi or a self-hosted backend sends it over
+your network the way Samsung's app does. FrameOS dithers to the display's six inks itself, so text
+stays sharp. The [Samsung EMDX guide](/devices/samsung-emdx) has every way, step by step.
 
 ## Can the backend and the frame run on the same Raspberry Pi?
 

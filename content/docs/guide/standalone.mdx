@@ -8,8 +8,8 @@ Pi boots a FrameOS SD image, you connect it to WiFi from your phone, and from th
 it through the web app the frame serves itself. This is the right starting point if you want one
 frame, want it quickly, and want nothing else in the picture.
 
-If you later want more - several frames in one place, compiled Nim apps, a build server - you can
-hand the same frame to a [self-hosted backend](/guide/backend) (**Adopt frame**) or to
+If you later want more - several frames managed from one place, say - you can hand the same frame
+to a [self-hosted backend](/guide/backend) (**Adopt frame**) or to
 [FrameOS Cloud](/guide/cloud) (link it with the code on its display). Nothing needs reflashing.
 
 <Callout title="An ESP32-S3 instead?">
@@ -23,6 +23,12 @@ hand the same frame to a [self-hosted backend](/guide/backend) (**Adopt frame**)
   [Pico](/guide/pico) boards can't run standalone: something has to render for them - a
   [self-hosted backend](/guide/backend), or for a C3 [FrameOS Cloud](/guide/cloud#limits) on a
   paid plan.
+</Callout>
+
+<Callout title="An Android device instead?">
+  An Android phone, tablet or photo frame runs standalone too: install the
+  [FrameOS Frame app](/guide/android) and it serves the same admin page described below - the
+  address and admin login are on the app's settings sheet. Its WiFi is Android's, so skip step 2.
 </Callout>
 
 ## 1. Flash a generic image
@@ -92,10 +98,10 @@ on any other frame, and the QR code on the display points at them.
 
 ## What you give up
 
-Only what needs a build machine or a second computer: [legacy compiled scenes](/guide/scenes#execution),
-the backend's **Terminal**, headless Chromium screenshots, managing several frames from one
-screen, and the backend's library of scene templates and fonts. JavaScript apps, code nodes,
-state fields, all ~40 built-in apps, schedules and images of any size are all there.
+Only what needs a second computer: the backend's **Terminal**, headless Chromium screenshots,
+managing several frames from one screen, and the backend's library of scene templates and fonts.
+JavaScript apps, code nodes, state fields, all ~40 built-in apps, schedules and images of any size
+are all there.
 
 To change the display later without the web UI, the FrameOS binary has a small CLI you can run over
 SSH, if you enabled root login:
@@ -108,6 +114,6 @@ cd /srv/frameos/current
 
 ## Next step
 
-Want to see a few more frames at once, or build apps in Nim? [Install the backend](/guide/backend)
+Want to see a few more frames at once? [Install the backend](/guide/backend)
 and adopt this frame. Want to manage it from anywhere without hosting anything?
 [Link it to FrameOS Cloud](/guide/cloud#link-a-frame-that-already-runs).

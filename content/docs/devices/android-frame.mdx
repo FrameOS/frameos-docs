@@ -1,0 +1,44 @@
+---
+title: "Android frame (app)"
+description: "Run FrameOS on an Android phone, tablet or digital photo frame with the FrameOS Frame app - the device's own screen, touch and accelerometer are the frame."
+device:
+  vendor: "Generic"
+  model: "Android phone, tablet or photo frame"
+  driver: "android.frame"
+  label: "Android frame (app)"
+  technology: "LCD / OLED"
+  interface: "Android app"
+  colors: "65K (16-bit RGB)"
+  colorCount: 65536
+  colorClass: "rgb"
+  platforms:
+    - "android"
+  image: "/images/devices/placeholders/android-frame.svg"
+  status: "tested"
+---
+
+**Android frame (app)** is the display of a FrameOS frame that runs inside the **FrameOS Frame**
+app on an Android device: an old tablet, a phone, or a digital photo frame that runs Android. The
+device renders its scenes itself and draws them on its own screen, at the screen's full
+resolution. Touch reaches the scene as pointer events and gestures, and on a device with an
+accelerometer so do `tilt`, `flick`, `shake` and `orientation`.
+
+## Setup
+
+1. Download the APK for the device from the
+   [latest release](https://github.com/FrameOS/frameos/releases/latest): `arm64-v8a` for most phones
+   and tablets, `armeabi-v7a` for older devices and photo frames. It needs Android 7.0 or newer on
+   an ARM chip.
+2. Install it, open **FrameOS Frame** and pick how the frame hangs.
+3. Make it the home screen so it starts by itself, then open its admin page with the login its
+   settings sheet shows.
+
+There is nothing to pick in a backend or the cloud: the app sets the frame up with this display
+and the screen's own size, and a backend or the cloud that takes the frame over sees it as
+**Android frame (app)**. The whole story - the settings sheet, linking, updates and the known
+limits - is in [the Android frame guide](/guide/android).
+
+## Status
+
+🟢 **Confirmed working** - tested on a DPF103 digital photo frame (1280×800, Android 7.1) and a
+Motorola Razr+ 2025 (Android 16).

@@ -21,12 +21,15 @@ Both URLs appear in the frame's settings once it is added.
 ## What it's for
 
 - **Old tablets, browser kiosks and signage players.** Anything that can show a web page becomes
-  a frame - no FrameOS software on the device at all.
+  a frame - no FrameOS software on the device at all. On an Android tablet, the
+  [FrameOS Frame app](/guide/android) makes the tablet the frame itself instead.
 - **Trying FrameOS**, or designing scenes, before any hardware arrives.
 - **Feeding other software**: a Home Assistant dashboard card, a Slack unfurl, a wallpaper
   script, an e-ink display driven by something else entirely - anything that can fetch a PNG.
 - **Previewing what a panel will look like.** Pick the color mode of the panel you're
   considering and the render is quantised the same way, dithering included.
+- **Driving a Samsung EMDX display** with no frame hardware at all: the backend sends each picture
+  to the display over your network ([below](#samsung-emdx)).
 
 ## Add one
 
@@ -54,6 +57,22 @@ port you published it on), since the ingress address is Home Assistant's own.
   panel-specific behaviour - has nothing to talk to.
 
 Everything else works: the same apps, the same scenes, the same state fields.
+
+## On a Samsung EMDX display [#samsung-emdx]
+
+A backend's virtual frame can also put each picture on Samsung's
+[EMDX color e-paper](/devices/samsung-emdx) - the 32" EM32DX or the 13" EM13DX - over your network.
+In the frame's settings, under **Virtual frame**, set **Display** to the EMDX and fill in the
+display's **Display address** and **Display PIN** (the six digits chosen in Samsung's E-Paper
+app), and for a display that can be woken over the network its **Display MAC address**. The size
+follows from the display, turned by **Rotation**, and every picture is dithered to its six inks.
+
+The display downloads each picture from the backend, at the address under **Backend access**, so
+the backend has to be reachable from the display. A sleeping display is off the network: the
+picture is tried every minute until it wakes, for as long as **Wait for the display (minutes)**
+says (a day unless set), and a newer picture takes its place meanwhile. The display's battery
+shows on the frame like a battery frame's. The [Samsung EMDX guide](/devices/samsung-emdx#virtual)
+has the whole setup, and the other ways to drive one.
 
 ## In FrameOS Cloud [#in-frameos-cloud]
 
