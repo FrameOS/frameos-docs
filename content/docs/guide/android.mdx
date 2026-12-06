@@ -55,6 +55,24 @@ wants `armeabi-v7a`.
 
 With USB debugging on, `adb install -r <the APK>` from a computer does the same.
 
+### On a photo frame [#photo-frame]
+
+Photo frames usually keep you inside their own app and hide Android's settings, so install from a
+computer with `adb`:
+
+1. Find Android's own settings. Where the photo app hides them differs from frame to frame; the
+   maker's manual or support page usually says. Open **About**, tap **Build number** seven times,
+   and turn on **Developer options → USB debugging**.
+2. Connect the frame to the computer with a USB cable and accept the debugging prompt on its
+   screen. `adb devices` should list it.
+3. `adb shell getprop ro.product.cpu.abi` says which APK it wants: `armeabi-v7a` or `arm64-v8a`.
+   Install that one with `adb install -r <the APK>`.
+4. Start it once from the frame's app list, or with `adb shell monkey -p net.frameos.frame 1`, and
+   pick how the frame hangs.
+5. Press **Home** (or `adb shell input keyevent KEYCODE_HOME`) and choose **FrameOS Frame** as the
+   [home app](#home-screen), **Always**. From then on the frame starts into FrameOS instead of its
+   photo app.
+
 ## First start [#first-start]
 
 The first time it opens, the app shows its [settings sheet](#settings-sheet) straight away, so you
@@ -192,6 +210,9 @@ its link to a backend or the cloud.
 - **A scheduled scene switch has frozen FrameOS** a couple of times, switching away from an
   animated scene. The app notices when FrameOS goes quiet and restarts it after three minutes, so
   the frame comes back by itself.
+- **Some photo frames' touch stops after two fingers.** The DPF103's touch controller stops
+  answering after a touch with more than one finger until the frame restarts. The settings hold
+  and the built-in scenes need only one finger.
 - **Night dimming stops at the screen's dimmest setting.** Android doesn't let an app go below what
   its own brightness slider reaches.
 - **Not yet tried on an Android 16 tablet.** Android 16 changes how apps on large screens hold

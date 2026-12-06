@@ -161,7 +161,8 @@ picture size restarts the board.
 - **The board's USB port is the display's now.** There is no USB console any more, so the board
   reports each step in its logs on the backend or FrameOS Cloud instead: `usb_disk:in` (a picture
   went in), `usb_disk:read` (the display read it) and `usb_disk:unread` (it didn't take the stick,
-  or stopped reading). Firmware updates still come over the air.
+  or stopped reading), and `usb_disk:refused` with the reason when the board turned down a picture
+  the control plane sent. Firmware updates still come over the air.
 - **To flash it over USB again**, hold its **BOOT** button while you plug it into your computer
   (or while you press RESET): it starts in the chip's download mode and the browser flasher finds
   it.
@@ -319,13 +320,12 @@ before it sends a picture. On another profile the same picture comes out flatter
 
 On an **EM32DX** (firmware S-RSEDWWC-1050.1, no network wake-up): pictures pushed over the
 network in under a second, a picture held while the display was off the network sent 35 seconds
-after it came back, the battery read at each push, and an 8&nbsp;MB ESP32-S3 on its USB port both
-drawing its own pictures and drawn for by a backend.
+after it came back, the battery read at each push, and an 8&nbsp;MB ESP32-S3 on its USB port
+drawing its own pictures, drawn for by a backend and drawn for by FrameOS Cloud.
 
 Not tried yet: the EM13DX and the EM32DX-A, waking a display over the network, the backend's
-virtual frame on a real display (it is tested against a stand-in), FrameOS Cloud drawing for a
-board on a real display, and whether the display keeps powering a board while it sleeps. Tried one
-of those? Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or
+virtual frame on a real display (it is tested against a stand-in), and whether the display keeps
+powering a board while it sleeps. Tried one of those? Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or
 [Discord](https://discord.gg/9dT9y7EzUw).
 
 <small>Samsung, EMDX and VXT are trademarks of Samsung Electronics. FrameOS is an independent
