@@ -94,7 +94,8 @@ datasheet draws them. The Pi driver reads it at start-up; an ESP32 picks it up o
 render. A photo's own palette, from the editor above, still
 wins for that photo.
 
-A [Samsung EMDX](/devices/samsung-emdx#colors) display is one of the family: FrameOS fits and
-dithers its pictures with the frame's palette like any Spectra 6 panel's, and hands the display
-its six inks as pure colors, so the display's own dither, which smears text, never runs. Set the
-display to its **Vivid** color profile in Samsung's app: FrameOS adjusts the palette for it.
+A [Samsung EMDX](/devices/samsung-emdx#colors) display is one of the family. FrameOS fits and
+dithers its pictures with the frame's palette like any Spectra 6 panel's, and sends the display
+only pure ink colors, so the display's own dithering, which smears text, never runs. On a display
+set up in Samsung's app, choose the **Vivid** color profile there: FrameOS adjusts the palette for
+it.

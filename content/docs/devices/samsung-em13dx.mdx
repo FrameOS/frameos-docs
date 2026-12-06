@@ -26,31 +26,31 @@ device:
   status: "untested"
 ---
 
-The **Samsung EM13DX** is the 13.3" member of Samsung's EMDX color e-paper line: E Ink's
-**Spectra 6** glass at 1600×1200, Wi-Fi, Bluetooth and a battery, sold as signage and filled from
-Samsung's E-Paper app or its paid VXT cloud. With FrameOS it draws your own scenes instead.
+The **Samsung EM13DX** is the 13.3" model in Samsung's EMDX color e-paper line: E Ink's
+**Spectra 6** glass, Wi-Fi, Bluetooth and a battery. Samsung sells it as signage, filled from its
+E-Paper app or its paid VXT service. With FrameOS it shows your own scenes instead.
 
-FrameOS sends it pictures over your network the way it does the 32"
-[EM32DX](/devices/samsung-em32dx): a [Raspberry Pi](/devices/samsung-emdx#network) running the
-scene, or a [self-hosted backend's virtual frame](/devices/samsung-emdx#virtual), connects to the
-display with its PIN and has it download each picture. Pick **Samsung EMDX 13" 1600x1200 Spectra 6
-Color (EM13DX, over LAN)** as the frame's display. The [Samsung EMDX guide](/devices/samsung-emdx)
-has every step.
+FrameOS sends it pictures over your network, as it does for the 32"
+[EM32DX](/devices/samsung-em32dx): a [Raspberry Pi](/devices/samsung-emdx#network) or a
+[self-hosted backend](/devices/samsung-emdx#virtual) renders the scene, connects to the display
+with its PIN, and has it download each picture. Pick **Samsung EMDX 13" 1600x1200 Spectra 6 Color
+(EM13DX, over LAN)** as the frame's display. The [Samsung EMDX guide](/devices/samsung-emdx) has
+every step.
 
-- **Colors.** Set the display to its **Vivid** color profile in Samsung's E-Paper app: FrameOS
-  dithers to its six inks itself and adjusts its palette for Vivid.
-- **Orientation.** FrameOS starts it at 1600×1200, but Samsung's manual says its pictures are best
-  at 1200×1600, portrait like the 32". If yours shows the picture shrunk into the middle, set the
-  frame's width and height to 1200 and 1600 and turn it with **Rotation**.
+- **Colors.** FrameOS dithers to the display's six inks itself. Choose the **Vivid** color profile
+  for the display in Samsung's E-Paper app: FrameOS adjusts its palette for it.
+- **Orientation.** FrameOS starts it at 1600×1200, but Samsung says its pictures are best at
+  1200×1600, portrait like the 32". If the picture shows up shrunk with white bands, set the
+  frame's width and height to 1200 and 1600 and use **Rotation** to turn it.
 - **USB.** It reads pictures from a USB stick's `SAMSUNG_E-Paper` folder like the EM32DX, so an
-  ESP32-S3 plugged into its picture port as FrameOS's
-  [generic USB disk](/devices/samsung-emdx#usb-other) should work too, set to that folder,
-  1200×1600 and Spectra 6 colors.
+  ESP32-S3 in its picture port, set up as FrameOS's
+  [generic USB disk](/devices/samsung-emdx#usb-other) with that folder, 1200×1600 and Spectra 6
+  colors, should work too.
 
 ## Status
 
-Not tried with FrameOS yet: it speaks the same protocol as the EM32DX, which is tested. Tried one?
-Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or
+Not tested with FrameOS yet. It uses the same protocol as the EM32DX, which is tested. If you try
+one, let us know on [GitHub](https://github.com/FrameOS/frameos/issues/new) or
 [Discord](https://discord.gg/9dT9y7EzUw).
 
 <small>Samsung and EMDX are trademarks of Samsung Electronics. FrameOS is an independent

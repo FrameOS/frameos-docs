@@ -94,11 +94,12 @@ on a Windows 98 desktop of the sample scenes.
 
 ## Can it drive a Samsung EMDX color e-paper display? [#samsung-emdx]
 
-Yes. Samsung's 32" EM32DX (and the 13" EM13DX) take pictures from outside, so FrameOS draws the
-scenes and hands each picture over, with no VXT subscription: an ESP32-S3 plugged into the
-display's USB port poses as a USB stick, or a Raspberry Pi or a self-hosted backend sends it over
-your network the way Samsung's app does. FrameOS dithers to the display's six inks itself, so text
-stays sharp. The [Samsung EMDX guide](/devices/samsung-emdx) has every way, step by step.
+Yes, with no VXT subscription. Samsung's 32" EM32DX and 13" EM13DX can't run FrameOS themselves,
+so FrameOS renders each picture and hands it over. The simplest way is an ESP32-S3 plugged into the
+display's USB port, acting as a USB stick, with no setup on the display at all. A Raspberry Pi or a
+self-hosted backend can also send pictures over your network, the way Samsung's app does. Either
+way, FrameOS dithers to the display's six inks itself, so text stays sharp. The
+[Samsung EMDX guide](/devices/samsung-emdx) covers each setup step by step.
 
 ## Can the backend and the frame run on the same Raspberry Pi?
 

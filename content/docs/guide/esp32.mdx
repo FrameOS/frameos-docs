@@ -794,18 +794,18 @@ the full refresh, which clears the ghosts.
 
 ## An ESP32-S3 as a USB stick [#usb-stick]
 
-An ESP32-S3 can also drive a display that shows the pictures on a USB stick - Samsung's
+An ESP32-S3 can also drive a display that shows pictures from a USB stick: Samsung's
 [EMDX color e-paper](/devices/samsung-emdx), a TV, a digital picture frame. Plugged into the
-display's USB port, the board poses as a stick holding one picture, and each time the scene draws a
-new one it unplugs itself in software for a moment and comes back with the new picture, which the
-display copies and shows. The board renders the scene itself, or a backend or FrameOS Cloud renders
-for it and it hands the finished picture on.
+display's USB port, the board acts as a stick holding one picture. Each time the scene has a new
+one, the board briefly disconnects itself in software and reconnects with the new picture, which
+the display copies and shows. The board can render the scene itself, or a backend or FrameOS Cloud
+renders it and the board passes the finished picture on.
 
-Pick **USB disk for a display that shows a USB stick (ESP32-S3)** or one of the Samsung devices
-in the frame's settings, or in FrameOS Cloud's flasher the group **An ESP32-S3 as a USB stick,
-plugged into a display**. Once it's in the display, the board's USB port is the display's, so its
-logs come through the backend or the cloud and updates over the air; hold **BOOT** while you plug
-it into a computer to flash it again. The [Samsung EMDX guide](/devices/samsung-emdx#usb) has the
+On a backend, pick **USB disk for a display that shows a USB stick (ESP32-S3)** or one of the
+Samsung devices in the frame's settings. In FrameOS Cloud's flasher, pick from the group **An
+ESP32-S3 as a USB stick, plugged into a display**. Once the board is plugged into the display, its
+USB port belongs to the display: its logs reach you through the backend or the cloud, and updates
+arrive over the air. To flash it over USB again, hold **BOOT** while plugging it into a computer. The [Samsung EMDX guide](/devices/samsung-emdx#usb) has the
 steps and every setting.
 
 ## How fast is it? [#performance]
