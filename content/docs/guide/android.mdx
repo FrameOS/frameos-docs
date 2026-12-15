@@ -75,13 +75,25 @@ computer with `adb`:
 
 ## First start [#first-start]
 
-The first time it opens, the app shows its [settings sheet](#settings-sheet) straight away, so you
-can say how the frame hangs before anything is on the screen: **Auto** turns the picture as you
-turn the device, or pick a fixed **0°**, **90°**, **180°** or **270°** for a frame mounted on a
-wall. Press **Done**.
+The first time it opens, the app shows its [settings sheet](#settings-sheet) as a welcome,
+**Welcome to FrameOS**. It starts with how to open the sheet again - hold a finger in the top-left
+corner for a second, drawn on the screen - and then offers three ways to start:
+
+- **Choose scenes**: the [scene store](/guide/scene-store)'s scenes by shelf, each with its
+  picture and a tick. A few are ticked for you; tick a whole shelf, **Select all** or
+  **Select none**, then **Install**. The frame shows the first one you picked. Scenes that need a
+  Raspberry Pi (video, a shell), layouts and scenes that need a service key aren't offered here.
+- **Just the Scene store**: installs only the *Scene store* scene, so you can look around and
+  install from the frame's own screen.
+- **Link to cloud**: a code and a QR code that link the frame to [FrameOS Cloud](#control-plane).
+  The code works until you leave the page.
+
+Further down, say how the frame hangs: **Auto** turns the picture as you turn the device, or pick
+a fixed **0°**, **90°**, **180°** or **270°** for a frame mounted on a wall. Press **Done**.
 
 Behind the sheet FrameOS has already started. With no scenes yet, it shows its status screen:
-"No scenes installed yet", the frame's address and its network.
+"No scenes installed yet", the frame's address and its network. The frame is named after the
+device's make and model until you give it a name of your own.
 
 The sheet's **Sign in** section has what you need to reach the frame from another device:
 
@@ -118,10 +130,14 @@ away from the app drawer. The app can be Android's **home screen** for that:
 
 Hold a finger still in the **top-left corner** of the screen for about a second and the app's
 settings sheet, titled **Panel**, opens over the picture. The scene keeps running behind it. The
-same hold, **Done** or **Back** closes it, and the hold that opens it never reaches the scene.
+same hold, **Done** or **Back** closes it, and the hold that opens it never reaches the scene. The
+sheet turns with the picture, so on a frame hung on its side the corner is the picture's top left
+and the sheet reads the right way up.
 
 | Setting | What it does |
 | --- | --- |
+| **Scenes** | **Show all scenes** and **Install more**, which opens the same picker as **Choose scenes** on the first start. On a frame managed by a backend or the cloud, the sheet says the scenes come from there instead. |
+| **FrameOS Cloud** | **Link to cloud**, or **Linked to FrameOS Cloud** once it is. |
 | **Orientation** | **Auto** follows the device's sensor: turn the device and the scene is drawn again the new way up, filling the screen. A fixed angle turns the picture for a frame hung on its side. |
 | **Brightness in the day** | The screen's brightness outside the night hours. |
 | **Night** | **Night dimming**, on by default from 23:00 to 08:00 (**Dim from**, **Dim until**). In those hours the screen is as dim as Android lets it go. |
@@ -162,15 +178,18 @@ and the frame's own settings have no WiFi section.
 **Standalone** is where it starts: the frame needs nothing else, and you manage it from its
 [admin page](/guide/control#the-admin-panel).
 
-**FrameOS Cloud**: on the frame's admin page, open **Settings**, find **FrameOS Cloud** and press
-**Connect to cloud.frameos.net**. The frame draws a short code and a QR code on its screen. Scan
+**FrameOS Cloud**: press **Link to cloud** on the settings sheet - or, on the frame's admin page,
+open **Settings**, find **FrameOS Cloud** and press **Connect to cloud.frameos.net**. The frame
+shows a short code and a QR code on its screen. Scan
 it, or type the code under **Add frame → Link a frame that already runs** in the cloud, and approve
 ([details](/guide/cloud#link-a-frame-that-already-runs)).
 
 **A self-hosted backend**: in the backend, choose **New frame → Adopt frame** and give it the
 frame's address and the admin login from the settings sheet
 ([adopting a frame](/guide/first-deploy#add-the-frame)). The backend imports the frame's settings
-and scenes and takes over. In the backend its display shows as **Android frame (app)**.
+and scenes and takes over. In the backend its display shows as **Android frame (app)**. The
+backend deploys to it, restarts it and sends it files through the frame's admin API, since an app
+has no SSH. **Reboot** isn't offered: the app can't reboot the device.
 
 Either way:
 
@@ -178,9 +197,11 @@ Either way:
   switched off. If the control plane offers **Render scenes** for it, leave that off: drawing on
   the device is the point of the app.
 - Set the orientation on the settings sheet rather than in the backend or the cloud: the sheet's
-  choice is the one that sticks.
+  choice is the one that sticks, and the backend takes the frame's angle rather than sending its
+  own.
 - Keep the frame's admin login on. The app signs in with it to save the orientation, and for
-  **Redraw** and **Restart FrameOS**.
+  **Redraw** and **Restart FrameOS**. Change its password on the admin page and the app picks up the
+  new one by itself.
 - To unlink it again, see
   [Moving between cloud, backend and standalone](/guide/cloud#moving-between-cloud-backend-and-standalone).
 

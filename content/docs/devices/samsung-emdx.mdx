@@ -41,17 +41,19 @@ above and below. To hang a display in landscape, keep the portrait size and set 
 
 | Setup | What renders the scenes | Extra hardware | Managed from |
 | --- | --- | --- | --- |
-| [ESP32-S3 on USB, rendering itself](#usb) | The board | An ESP32-S3 with PSRAM, a USB-C data cable | A backend, or FrameOS Cloud on any plan |
+| [ESP32-S3 on USB, rendering itself](#usb) | The board | An ESP32-S3 with 16&nbsp;MB of PSRAM (8&nbsp;MB renders at half resolution), a USB-C data cable | A backend, or FrameOS Cloud on any plan |
 | [ESP32-S3 on USB, rendered for](#usb) | Your backend or FrameOS Cloud | An ESP32-S3 with PSRAM, a USB-C data cable | A backend, or FrameOS Cloud on a paid plan |
 | [Raspberry Pi on the network](#network) | The Pi | A Pi on the same network | A self-hosted backend |
 | [Backend on the network](#virtual) | Your backend | None | A self-hosted backend |
 
-- **The simplest setup** is an ESP32-S3 in the display's USB port. The display needs no setup at
-  all: no app, no Wi-Fi, no PIN.
+- **The setup we recommend** for the 31.5" EM32DX is an ESP32-S3 with 16&nbsp;MB of PSRAM, such
+  as the [Waveshare ESP32-S3-DEV-KIT-N32R16V](https://www.waveshare.com/esp32-s3-dev-kit-n8r8.htm?sku=32837), in the display's USB port, rendering its scenes itself at the full 1440×2560. Set
+  the display up in Samsung's app first, with USB as its picture source and the
+  [sleep setting](#usb-display) that saves its battery.
 - **For full resolution on an 8&nbsp;MB board**, let your backend or FrameOS Cloud render for it.
   A board that renders for itself needs 16&nbsp;MB of PSRAM for the full 1440×2560.
-- **To keep using Samsung's app and see the display's battery level**, use one of the network
-  setups. Nothing gets plugged into the display.
+- **To see the display's battery level in FrameOS**, use one of the network setups. Nothing gets
+  plugged into the display.
 - **For no extra hardware at all**, let your backend send the pictures itself.
 
 ## ESP32-S3 as a USB stick [#usb]
@@ -66,11 +68,13 @@ to get its scenes and settings from your backend or FrameOS Cloud.
 
 ### What you need [#usb-hardware]
 
-- **An ESP32-S3 board with PSRAM**, whose USB-C port connects to the chip's own USB (most
-  single-port S3 boards do; on a board with two ports, use the one labeled USB rather than UART).
-  It's tested on the
+- **An ESP32-S3 board with 16&nbsp;MB of PSRAM**, such as the [Waveshare ESP32-S3-DEV-KIT-N32R16V](https://www.waveshare.com/esp32-s3-dev-kit-n8r8.htm?sku=32837) (32&nbsp;MB of flash, 16&nbsp;MB
+  of PSRAM), which renders the full 1440×2560 itself. A board with 8&nbsp;MB of PSRAM works too:
+  it's tested on the
   [Seeed XIAO ESP32-S3](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html?sensecap_affiliate=NK0JMuC&referring_service=link),
-  which has 8&nbsp;MB of PSRAM.
+  which renders at half the resolution or lets your backend or FrameOS Cloud render for it
+  ([below](#usb-modes)). Whichever you pick, its USB-C port has to reach the chip's own USB (most
+  single-port S3 boards do; on a board with two ports, use the one labeled USB rather than UART).
 - **A USB-C to USB-C cable that carries data.** A charge-only cable won't work. Samsung allows
   sticks no thicker than 7&nbsp;mm in that port, so use a short cable rather than plugging the board
   in directly.
@@ -91,19 +95,25 @@ You choose this when you add the frame:
 
 ### Prepare the display [#usb-display]
 
-**Charge it, and that's all.** The display needs no setup for USB: you don't need Samsung's app,
-Wi-Fi or a PIN.
-
-If the display is already set up in Samsung's app, **remove it from the app first**. While it's
-registered there, it copies the pictures from a stick but never shows them.
+1. **Charge it.** It ships at about 30%, and has to be on the charger once before it runs on
+   battery.
+2. **Set it up in Samsung's E-Paper app** (Android 10, iOS 15 or later), from the QR code the
+   display shows on its first start. The app connects the display to your Wi-Fi and asks for a
+   six-digit PIN; FrameOS doesn't need either for USB.
+3. **Choose USB as the picture source** for the display in the app.
+4. **Let it sleep as soon as a picture is up.** In the app's sleep settings, under **Power and
+   Energy Saving**, choose *When content has finished updating, sleep mode is entered
+   immediately*. Otherwise the display stays awake after every new picture, and the battery won't
+   last.
+5. **Choose the Vivid color profile.** FrameOS adjusts its colors for Vivid ([colors](#colors)).
 
 ### Set it up with FrameOS Cloud [#usb-cloud]
 
 1. Plug the board into your computer. In [FrameOS Cloud](https://cloud.frameos.net), click
    **Add frame** and [flash an ESP32 from the browser](/guide/cloud#flash-an-esp32-from-the-browser).
 2. In the board list, under **An ESP32-S3 as a USB stick, plugged into a display**, pick
-   **Samsung EM32DX 32" color e-paper, drawn by the board**, or **Samsung EM32DX 32" color e-paper,
-   drawn by FrameOS Cloud (paid plans)**.
+   **Samsung EM32DX 32" color e-paper, drawn by the board** - the one for a 16&nbsp;MB board - or
+   **Samsung EM32DX 32" color e-paper, drawn by FrameOS Cloud (paid plans)**.
 3. Name the frame, enter your Wi-Fi and flash. The flasher sets the folder, picture size and colors
    the display needs.
 4. Unplug the board from your computer and plug it into the display's picture port.
@@ -283,8 +293,7 @@ settings applies: the automatic fit, the palette, and a photo's own
 
 **Use the Vivid color profile.** On a display set up in Samsung's E-Paper app, choose **Vivid** for
 it there. Vivid gives strong, saturated colors, and FrameOS adjusts its palette for it; on other
-profiles pictures look flatter. A display set up in the app before a USB setup keeps Vivid after
-you remove it from the app.
+profiles pictures look flatter.
 
 ## Scenes that suit it [#scenes]
 
@@ -299,9 +308,12 @@ you remove it from the app.
 
 - **The picture is small, with white bands:** the picture isn't portrait. Keep the portrait size
   and use Rotation instead.
-- **USB, and nothing shows:** the display is still registered in Samsung's app (remove it), the
-  cable is charge-only, or the board is in the charging port. The frame's logs show
-  `usb_disk:unread` when the display never read the stick.
+- **USB, and nothing shows:** the display's picture source in Samsung's app isn't USB, the cable
+  is charge-only, or the board is in the charging port. The frame's logs show `usb_disk:unread`
+  when the display never read the stick.
+- **USB, and the battery runs down within days:** the display stays awake after each picture. Set
+  its sleep to *When content has finished updating, sleep mode is entered immediately* in
+  Samsung's app ([prepare the display](#usb-display)).
 - **USB, and an old picture shows:** the file name lost its `{n}`, so every picture has the same
   name and the display shows its cached copy.
 - **Network, and nothing shows:** the frame's logs explain why on a `driver:samsungEmdx:error`

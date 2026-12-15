@@ -6,7 +6,8 @@ description: Manage frames from cloud.frameos.net without running a backend - en
 [FrameOS Cloud](https://cloud.frameos.net) is the hosted way to run FrameOS. You create an account,
 point a frame at it, and manage that frame from a browser: assign scenes from the
 [scene store](/guide/scene-store), change settings, watch logs and metrics, queue firmware updates.
-There is no backend to install and nothing to keep running at home.
+There is no backend to install and nothing to keep running at home. On an iPhone or iPad, the
+[FrameOS app](/guide/ios) does the same from your phone.
 
 It is **one of three ways to run FrameOS**, next to a [standalone frame](/guide/standalone) and the
 [self-hosted backend](/guide/backend). Pick it when you don't want to host anything, or when your
@@ -180,6 +181,12 @@ board - so the flasher waits as long as the image's storage takes to format, giv
 90 seconds of silence, and tells you what it saw if the prompt never comes. It writes each chip only its own image.
 The [ESP-Mosaico](/devices/espressif-esp-mosaico)'s USB-C is the chip's own USB port, which comes back as another USB device when the board restarts to be
 flashed and again when FrameOS starts, so the flasher asks you to **Choose the port** each time.
+
+Under **Scenes to start with**, pick what the new frame starts with: a few scenes are ticked for
+you (a few more on a board that takes taps), and you can search for any store scene that runs on
+an ESP32, or untick them all. Up to 20 are installed, in that order, as soon as the board first
+connects; one that can't be installed by then is skipped and the rest go on. Scenes that need one
+of your service keys aren't offered here - install those once the frame is up.
 
 ESP32 frames are full frames in the cloud too: scenes render on the chip, with logs, metrics,
 previews, schedules and signed over-the-air updates. The PSRAM-less boards are in the flasher's list too, in groups of their own: the ESP32-C3 ones -
@@ -399,7 +406,10 @@ and classic ESP32 thin clients, and ESP32 boards set to [render on the cloud](/g
 are planned for the paid plans and not part of them yet. A paid plan is bought by card from the same
 page and can be changed or cancelled there at any time: **Your plan** then leads it - when it renews,
 **Card and billing details**, and **Cancel plan**, which runs to the end of the month you paid for -
-and **Invoices** lists each one with its VAT and a PDF. The account, enrolling and managing frames,
+and **Invoices** lists each one with its VAT and a PDF. For 14 days after your first payment for a
+plan, **Withdraw from contract** on the same page withdraws from it: the payment is refunded in
+full, the plan isn't charged again, and an email confirms it
+([refund policy](https://cloud.frameos.net/legal/refunds)). The account, enrolling and managing frames,
 and installing public store scenes are meant to stay free; nothing security-related (two-factor
 auth, revocation, signed updates, the sandbox) will ever be paywalled. [Pricing](/pricing) has the
 full table and the reasoning.
@@ -408,8 +418,9 @@ full table and the reasoning.
 
 The cloud stores your account, the frames you linked (name, hardware, version), the scenes and
 settings you give them, and - only if enabled per frame - logs and metrics. Backups from linked
-backends are encrypted in the backend before upload, with a key the cloud never sees. Data lives
-in the EU. Every sign-in, device link and permission change is listed under **Settings → Activity**.
+backends are encrypted in the backend before upload, with a key the cloud never sees. The database
+with your account, frames and scenes is in Germany, and so are its backups; files, pictures, frame
+snapshots and photos are in Cloudflare's object storage. Every sign-in, device link and permission change is listed under **Settings → Activity**.
 Photos are scanned against known abuse material before they're stored, reach frames only through
 share links you can withdraw, and leave the storage bucket when you delete them.
 **Download my data** under Security exports everything as JSON, and **Delete my account** is

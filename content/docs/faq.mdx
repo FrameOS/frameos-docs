@@ -20,6 +20,15 @@ cloud-managed frame keeps
 working when the cloud is unreachable. Self-hosting is not going anywhere - in fact, the entire
 cloud is AGPL too, and you can self-host it as well.
 
+## Is there a phone app? [#phone-app]
+
+Yes, for iPhone and iPad: [FrameOS on the App Store](https://apps.apple.com/app/frameos/id6833601416).
+It signs in to FrameOS Cloud or a self-hosted backend and manages your frames from there - switch
+and install scenes, change settings and schedules, play photo albums, ask the AI, read logs and
+update FrameOS ([the iPhone app](/guide/ios)). Adding frames and editing scenes stay on the web.
+Every frame also serves its own [web app](/guide/control#the-frames-web-app) that works in any
+phone's browser.
+
 ## Can I switch between standalone, self-hosted and cloud?
 
 Yes, without reflashing. A frame is managed by one of them at a time: **Adopt frame** in the
@@ -95,9 +104,10 @@ on a Windows 98 desktop of the sample scenes.
 ## Can it drive a Samsung EMDX color e-paper display? [#samsung-emdx]
 
 Yes, with no VXT subscription. Samsung's 32" EM32DX and 13" EM13DX can't run FrameOS themselves,
-so FrameOS renders each picture and hands it over. The simplest way is an ESP32-S3 plugged into the
-display's USB port, acting as a USB stick, with no setup on the display at all. A Raspberry Pi or a
-self-hosted backend can also send pictures over your network, the way Samsung's app does. Either
+so FrameOS renders each picture and hands it over. The way we recommend is an ESP32-S3 with
+16&nbsp;MB of PSRAM plugged into the display's USB port, acting as a USB stick: in Samsung's app,
+choose USB as the display's picture source and let it sleep as soon as a picture is up. A Raspberry
+Pi or a self-hosted backend can also send pictures over your network, the way Samsung's app does. Either
 way, FrameOS dithers to the display's six inks itself, so text stays sharp. The
 [Samsung EMDX guide](/devices/samsung-emdx) covers each setup step by step.
 
@@ -131,6 +141,61 @@ folder. Pull from **Immich** or **Google Photos**. Point the *Image from URL* ap
 Or use the gallery apps: FrameOS Gallery, Unsplash, Wikimedia Commons, OpenAI image generation.
 
 You don't need to resize anything first - see [Big images on small devices](/guide/images).
+
+## Can it show a web page or a dashboard? [#web-page]
+
+Yes, as a picture. A frame doesn't run a web browser, so let a small screenshot server on your
+network take the picture of the page - a Grafana or Home Assistant dashboard, a status page - and
+show that picture with the **Image from URL** scene. This works on any frame that draws its own
+scenes or that a self-hosted backend draws for: a Raspberry Pi, an ESP32, an Android frame. It
+doesn't work on a frame whose scenes FrameOS Cloud draws, because the cloud can't reach your
+network.
+
+It replaces the *Chromium screenshot* scene, which ran a browser on the frame itself and needed a Pi
+with about 1&nbsp;GB of memory. That scene is no longer offered; scenes that already have it keep
+working until a later release removes its app.
+
+**1. Run a screenshot server** on a computer that's always on, such as the one that runs your
+backend. These are other people's projects, not part of FrameOS:
+
+| For | Server |
+| --- | --- |
+| Most web pages | [url-to-png](https://github.com/jasonraimondi/url-to-png), for 64-bit x86 and ARM |
+| A page behind a login, or one that loads slowly | [screenshoter](https://github.com/mingalevme/screenshoter): takes cookies, headers, a password and a delay; x86 only |
+| A Home Assistant dashboard | [Puppet](https://github.com/balloob/home-assistant-addons/tree/main/puppet), a Home Assistant add-on: put a long-lived access token in its `access_token` option |
+
+With Docker, url-to-png is one command:
+
+```bash
+docker run -d --restart always --name url-to-png -p 3089:3089 \
+  -e BROWSER_WAIT_UNTIL=networkidle \
+  -e ALLOW_LIST=grafana.example.com \
+  ghcr.io/jasonraimondi/url-to-png
+```
+
+`BROWSER_WAIT_UNTIL=networkidle` waits until the page has finished loading, so a dashboard isn't
+photographed before its numbers are in. `ALLOW_LIST` names the sites it may open, separated by
+commas, each exactly as in the page's address, port included (`192.168.1.30:3000`). **Keep the
+server on your own network**: none of the three asks for a password, and whoever reaches it can
+take a picture of any page it can open, your router's included.
+
+**2. Make the picture's address.** Use the frame's size as the picture is shown - 480×800 for an
+800×480 frame that stands upright - and the server's IP address rather than a `.local` name. The
+page's own address has to be URL-encoded (`https%3A%2F%2F…`):
+
+| Server | Address |
+| --- | --- |
+| url-to-png | `http://192.168.1.20:3089/?url=https%3A%2F%2Fgrafana.example.com%2Fd%2Fhome&viewportWidth=800&viewportHeight=480&width=800` |
+| screenshoter | `http://192.168.1.20:8080/take?url=https%3A%2F%2Fgrafana.example.com%2Fd%2Fhome&viewport-width=800&viewport-height=480&delay-ms=3000` |
+| Puppet | `http://192.168.1.20:10000/lovelace/0?viewport=800x480` |
+
+url-to-png needs `width` as well as `viewportWidth`, or the picture comes back 250 pixels wide.
+Open the address in a browser first: if the picture is right there, it will be right on the frame.
+
+**3. Show it.** Install **Image from URL**, put the address in **Image URL** and set **Refresh
+interval in seconds**. The picture has to arrive within 30 seconds. A frame managed by FrameOS
+Cloud reaches your network only while [Local network access](/guide/cloud#local-network-access) is
+on.
 
 ## Can I drive it from a script or an AI agent?
 

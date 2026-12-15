@@ -1,0 +1,75 @@
+---
+title: The iPhone app
+description: FrameOS for iPhone and iPad - manage the frames on your FrameOS Cloud account or self-hosted backend from your phone. Switch and install scenes, change settings, play photo albums, read logs and update frames.
+---
+
+**FrameOS** is on the [App Store](https://apps.apple.com/app/frameos/id6833601416) for iPhone and
+iPad (iOS 17 or later). It does on your phone what the web workspace does for your frames: switch
+scenes and set their fields, install scenes from the [scene store](/guide/scene-store), change
+settings and schedules, play [photo](/guide/photos) albums, ask the AI, read logs and update
+FrameOS. It leaves the scene editor and adding frames to the web.
+
+<Callout title="For FrameOS Cloud and the self-hosted backend">
+  The app signs in to a [FrameOS Cloud](/guide/cloud) account or a
+  [self-hosted backend](/guide/backend), and manages the frames there. A
+  [standalone frame](/guide/standalone) has its own [web app](/guide/control#the-frames-web-app)
+  for your phone's browser instead - or link it to the cloud or a backend, and the app has it too.
+</Callout>
+
+This is not the [FrameOS Frame](/guide/android) app for Android, which turns an Android device
+into a frame.
+
+## Sign in [#sign-in]
+
+- **FrameOS Cloud** is the first choice: your email and password, **Sign in with Apple**,
+  **Continue with Google**, or **Use a passkey or another way**. Two-factor sign-in works as on the
+  web, and **Create account** makes a new cloud account.
+- **Self-hosted backend**: type the backend's address - as you'd open it in a browser - with your
+  login. On a backend that has no account yet, this creates the first one. The app keeps an API
+  token on the backend for itself, and revokes it when you sign out. If you type a plain `http://`
+  address that isn't on your home network, the sign-in screen warns you that the login would
+  travel unencrypted.
+
+You can be signed in to several accounts at once, a cloud account beside a backend or two: add
+them under **Settings → Accounts**, and swipe an account there to sign out of it.
+
+## What it does [#tabs]
+
+The app has five tabs.
+
+- **Frames** - every frame, grouped as on the web into active, inactive and archived, each with its
+  picture and its status, updated live. A frame's page has its current picture (tap it to fetch
+  what the frame shows right now) and its scenes: **Activate** one, set its fields, **Preview** a
+  scene without installing it, or **Add scene** and **Add layout**. Under **More** are
+  **Render**, **Restart**, **Reboot**, **Screen off** and **Screen on**, the frame's
+  **Settings**, **Schedule**, **Button actions** and **Voice chat**, its **Logs**, **Metrics** and
+  **Files**, and **Rename** and **Delete**. On a backend, **Deploy** sends FrameOS, scenes and
+  settings to the frame. On the cloud, a frame you just linked can be confirmed and its own scenes
+  imported, and [local network access](/guide/cloud#local-network-access) turned on with the code
+  on its screen.
+- **Scenes** - the scene store on the cloud, or the backend's templates and repositories. Install
+  a scene on any of your frames.
+- **Photos** - upload from your library, sort photos into albums, and play an album on a frame.
+- **AI** - the same AI chat as the web, with its history. **Ask AI about this frame** on a frame's
+  page starts it about that frame. A scene the AI proposes installs once you approve it.
+- **Settings** - your accounts, your plan, the **API keys for scenes** (OpenAI, Unsplash, Immich,
+  Home Assistant and the rest), the privacy policy and terms, **Delete account**, and **Open the web
+  workspace** for everything the app leaves to the web.
+
+**Updates.** A frame running an older FrameOS has an **update** tag in the list and an **Update
+available** section at the top of its page: the version it runs, the one waiting, and the button.
+While any active frames are behind, **Update all** above the list updates them one after another.
+Frames that can't be updated from the cloud or a backend - a virtual or Android frame, a Pico, a
+board with 4&nbsp;MB of flash - aren't offered one.
+
+## What stays on the web [#web-only]
+
+On purpose, so the phone doesn't grow a second editor:
+
+- **Adding a frame**: flashing an ESP32, building an SD card image, SSH setup, adopting a frame.
+- **The scene editor**: node graphs, code, the apps' source, publishing scenes to the store.
+- **Hardware**: display drivers, pins, GPIO buttons, the network.
+- **A photo's own [color profile](/guide/colors)** - the app shows that one is set.
+- **The backend's tools**: its terminal, deploy plan, SD images and build caches.
+
+**Settings → Open the web workspace** takes you there.

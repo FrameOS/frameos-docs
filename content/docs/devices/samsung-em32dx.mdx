@@ -36,12 +36,13 @@ anything else from the [scene store](/guide/scene-store).
 The display can't run FrameOS itself, so another device renders each picture and hands it over.
 The [Samsung EMDX guide](/devices/samsung-emdx) covers each setup step by step:
 
-- **An ESP32-S3 in its USB port** acts as a USB stick holding the picture. Either the board
-  renders the scenes itself, or your backend or FrameOS Cloud renders them for it. The display
-  needs no setup at all. [Set it up](/devices/samsung-emdx#usb).
+- **An ESP32-S3 in its USB port** acts as a USB stick holding the picture: the setup we
+  recommend. With 16&nbsp;MB of PSRAM the board renders the scenes itself at full resolution;
+  otherwise your backend or FrameOS Cloud renders them for it. In Samsung's app, choose USB as the
+  picture source and let the display sleep as soon as a picture is up, or the battery won't last.
+  [Set it up](/devices/samsung-emdx#usb).
 - **A Raspberry Pi on your network** renders the scenes, and the display downloads each picture
-  from it using the display's PIN. The display stays in Samsung's app, and FrameOS shows its
-  battery level. [Set it up](/devices/samsung-emdx#network).
+  from it using the display's PIN. FrameOS shows the display's battery level. [Set it up](/devices/samsung-emdx#network).
 - **A self-hosted backend** can send the pictures itself, with no Pi at all.
   [Set it up](/devices/samsung-emdx#virtual).
 
