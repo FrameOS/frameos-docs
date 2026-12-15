@@ -25,7 +25,7 @@ Click **+ Add new scene**, give it a name, and open the editor.
   to [buttons, touch and keyboards](#input), schedules, or custom events.
 - 🟦 **Blue - render apps.** Draw things: images, text, calendars, gradients, split layouts.
 - 🟩 **Green - data apps.** Fetch and transform data: download an image, query Home Assistant,
-  parse an iCal feed, generate an image with OpenAI, take a screenshot of a web page.
+  parse an iCal feed, generate an image with OpenAI.
 - 🟨 **Yellow - state fields.** User-editable values (text, numbers, options) that can be changed
   live from the control page without redeploying.
 
@@ -85,6 +85,26 @@ beside a portrait photo - so people pick it on the frame's page; the *SD card im
 album scenes have one. **Use as full screen** on a boolean field lets people
 [ask the layout for the whole screen](#full-screen) from the scene's settings.
 
+## A scene that is one app [#one-app]
+
+Many scenes are one JavaScript app that draws the whole picture - a clock face, a calculator, a
+photo with a caption - and such a scene is saved as just that app, with no diagram. Most of the
+sample scenes are written this way. In the editor its `scene.json` opens as a form - the scene's
+settings, its state fields and its events - instead of a diagram, and the app's files sit in the
+file tree as usual. The scene's fields are the app's: add them to the scene and read them in the
+app from `app.state` (the app has no node, so the fields in its own `config.json` keep their
+defaults). A photo the app returns is stretched over the canvas unless the app places it with
+`fit` ([photos and the canvas](/guide/apps#canvas)).
+
+**Main app**, in the scene's settings, moves a scene between the two. Pick one of the scene's own
+JavaScript apps that draw an image, and a diagram becomes that app: its nodes and their settings
+are gone, and the scene's apps stay. Pick another of its apps to switch. *None (a diagram)* turns
+the scene back into a diagram - a `render` event, the app and a **Render image** node, which draws
+the same - for when it needs more: a second app, a code node, a flow of events, a cache. The
+select is hidden when the scene has no app that could be it. The scene AI writes a scene as one
+app when one app is all it needs, and keeps it one app when it changes it, unless what you asked
+for needs a diagram.
+
 ## Icon, category and other scene settings [#icon]
 
 A scene's settings say how it shows up in lists and what it's good for:
@@ -95,7 +115,7 @@ A scene's settings say how it shows up in lists and what it's good for:
   the text around it, so it works on e-paper and in every theme. **Upload SVG** turns an `.svg`
   of filled shapes into that path (strokes and text don't convert), or paste a path in: a solid
   icon from Material Design Icons fits as it is. Every sample scene has one.
-- **Category** - one of the store's: *Photos*, *Art & galleries*, *Video*, *Clocks & time*,
+- **Category** - one of the store's: *Photos*, *AI sample images*, *Video*, *Clocks & time*,
   *Calendars & agendas*, *Weather*, *Transit*, *Home & dashboards*, *Games*, *Fun & animations*, *Notes & tools*, *AI &
   generative*, *Demos & examples* or *System*. The scene keeps the name as text (`"category": "Photos"`).
   The desktops and the scene switcher group their lists of scenes by it, *System* first, and the
@@ -106,6 +126,8 @@ A scene's settings say how it shows up in lists and what it's good for:
 - **Window size** - the size the scene opens at in a window of a [desktop](#windows): square for
   a music player, tall for a to-do list, 800×480 when it's not set. It changes nothing outside a
   desktop.
+- **Main app** - which of the scene's own apps is the whole scene, or *None* for a diagram
+  ([a scene that is one app](#one-app)).
 - **Full screen** - the scene wants no layout around it ([full screen](#full-screen)).
 - **Round screens** - whether the scene reads well in a circle ([round screens](#round-screens)).
 - **Opens files** - the kinds of file the scene reads, by extension: `pdf`, `epub`,
@@ -586,8 +608,10 @@ a `scene.json`, no account) and a `scene_convert` MCP tool.
 opens the scene's page: the same workspace as a [scene store](/guide/scene-store) page, with
 **Editor**, **AI** and **Preview** as columns you toggle and resize. The editor is a file tree
 (the scene, its apps and their files) beside the node graph, the AI edits the scene with the
-frame as context, and the preview runs it in your browser. **Save** saves it, **Save & push** puts
-it on the frame too. A saved scene on a self-hosted backend opens in the same workspace.
+frame as context, and the preview runs it in your browser, following your edits while it's open - a
+change on the diagram, an app saved in its editor, what the AI delivers. **Save** saves it,
+**Save & push** puts it on the frame too. A saved scene on a self-hosted backend opens in the same
+workspace.
 
 A frame's scene drawer has three buttons. The main one puts the scene on the frame as it stands,
 saved or not: **Push & activate** (or **Push to frame** on the scene that's already active) while

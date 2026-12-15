@@ -95,6 +95,7 @@ filled in for you:
 | [TRMNL 7.5" (OG) DIY Kit](/devices/trmnl-og-diy-kit) | S3 | 7.5" black/white | Seeed's kit: a XIAO ESP32-S3 Plus on the XIAO ePaper driver board |
 | [XIAO ePaper Driver Board + 4.26" panel](/devices/trmnl-4in26-diy-kit) | S3 | 4.26" 4-grey | XIAO ESP32-S3 on the XIAO ePaper driver board |
 | [Seeed XIAO ePaper Display Board EE02](/devices/seeed-xiao-epaper-ee02) | S3 | 13.3" Spectra 6, portrait | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 buttons, battery |
+| [Good Display ESP32-133C02](/devices/good-display-esp32-133c02) | S3 | 13.3" Spectra 6, portrait | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 keys, microSD - Good Display's own board for its GDEP133C02 |
 | [Seeed XIAO ePaper Display Board EE03](/devices/seeed-xiao-epaper-ee03) | S3 | 10.3" 16-level grayscale (IT8951) | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 buttons, battery, temperature sensor |
 | [Seeed XIAO ePaper Display Board EE04](/devices/seeed-xiao-epaper-ee04) / [EE05](/devices/seeed-xiao-epaper-ee05) | S3 | Any 24-pin panel (EE04: also the 7.3" Spectra 6 on 50 pins) | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 buttons, battery - pick your panel and the preset stays |
 | [XTEINK X4 Pro](/devices/xteink-x4-pro) | S3 | 4.26" black/white, touch | A reader: 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 3 keys and a Home pad, frontlight, battery gauge, TF card |
@@ -198,15 +199,18 @@ A board flashed by hand with a release image can be configured without the backe
 Every supported panel driver is compiled into every image - you pick the panel at runtime:
 
 - **Captive portal**: an unprovisioned device raises a WiFi hotspot called `FrameOS-XXXX`. Join
-  it and any web page redirects to the setup form (WiFi, backend URL, frame ID and API key,
-  panel, GPIO pins). The hotspot is WPA2-protected with a 10-character passphrase generated per
+  it and any web page redirects to the setup page: pick your WiFi from the networks in range,
+  type its password and press **Connect**. Everything else - backend URL, frame ID and API key,
+  panel, GPIO pins, SD card, HTTPS, the page's login - is folded under **More settings**. A touch
+  board looks for its touch panel twice before it falls back to the hotspot. The hotspot is WPA2-protected with a 10-character passphrase generated per
   device - it's on the setup screen, `config` prints it on the serial console, and `set ap_psk`
   changes it. Requests from inside the
   hotspot skip the admin login - the passphrase on the panel is the credential - so a forgotten
   admin password doesn't mean a factory reset to change WiFi. Until then the panel
   shows a QR code your phone joins the hotspot with, and the network's name, its password and the
   setup page's address under it - on a round panel all of it inside the circle. Once provisioned
-  but without scenes, it shows the frame's name, panel, IP and who manages it. Typed into a browser
+  but without scenes, it shows the frame's name, panel, IP and who manages it, and on a touch
+  board a **Settings** button that opens the frame's own [settings page](/guide/settings#on-screen). Typed into a browser
   later, the setup page of a frame with an admin login says how to open it: from the hotspot, the
   backend's **Frame setup access**, or `set admin_user` / `admin_pass` on the console.
 - **Serial console** (115200 baud) - always available, and quickest for tinkering. It answers on
@@ -661,7 +665,9 @@ someone has it in hand.
 **It shows that it sleeps.** On e-paper with a fast refresh - the Sticky and the E1003 - a frame
 going to sleep puts a small moon in the top-right corner. A tap or a key that wakes it turns the
 moon into a loading ring at once, with a quiet chirp, until the scene is up: about three seconds on
-a Sticky. A wake doesn't find out again what the chip knew when it went to sleep: it skips checking
+a Sticky. To keep the picture clean, turn **Sleep mark** off under Power (or on the frame's own
+settings page, or `set sleep_mark 0` on the console): the frame then sleeps with the scene as it
+drew it, and a waking tap answers with the chirp alone. A wake doesn't find out again what the chip knew when it went to sleep: it skips checking
 the firmware image and probing the touch glass, rejoins the access point it was on, on its channel,
 in about a tenth of a second instead of scanning, and loads the scene while WiFi joins.
 
@@ -721,7 +727,10 @@ shows the board preset's sleep settings where you set none of your own.
 
 **Processor speed** under Power picks the chip's clock. By default an e-paper board renders at
 240&nbsp;MHz and waits out the refresh at 160, and LCD and touch boards run at 240; or pick either
-([settings](/guide/settings#power-and-battery)). The same setting on a Raspberry Pi picks its CPU
+([settings](/guide/settings#power-and-battery)). That's the speed code runs at: with nothing to run,
+an S3 drops to 80&nbsp;MHz while it waits, except on an RGB LCD or with *performance* picked. A
+frame that stays awake on its battery also lets its WiFi radio doze between beacons, and a board's
+microphone is powered only while it records. The same setting on a Raspberry Pi picks its CPU
 governor.
 
 ## Rendering on the server [#render-on-server]

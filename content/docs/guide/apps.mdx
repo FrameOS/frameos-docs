@@ -13,10 +13,15 @@ What's in the box, roughly:
   schedules, JSON/XML parsing, HTTP downloads.
 - **Images**: photo galleries, albums from the [Photos](/guide/photos) library, Unsplash,
   Wikimedia Commons, Immich, Google Photos, images from any URL, files off the frame's own SD card,
-  OpenAI image generation, RTSP camera snapshots, headless Chromium screenshots.
+  OpenAI image generation, RTSP camera snapshots.
 - **Render**: text, QR codes, calendars, charts, SVG, gradients and color fills, opacity, split
   layouts, zoom/pan (Ken Burns), resize and rotate.
 - **Logic**: if/else, set state, log, sleep control.
+
+The *Chromium screenshot* app is deprecated: it's no longer offered when you add an app, nor to the
+scene AIs, and scenes that already have it keep working. To show a web page, run a screenshot
+server on your network and show its picture with the *Image from URL* scene
+([a web page on a frame](/faq#web-page)).
 
 <Callout title="Self-hosted backend, FrameOS Cloud and standalone frames">
   JavaScript apps can be written and edited in the [self-hosted backend](/guide/backend), in
@@ -34,7 +39,7 @@ Many of the apps that fetch photos and data are JavaScript apps that travel insi
 they change without a firmware release and you can fork them like your own: FrameOS Gallery,
 Unsplash, Wikimedia Commons, Google Photos, Immich, OpenAI Image and Text, Home Assistant Sensor,
 Weather (Open-Meteo), the Belgian recycling calendar, Chart, Calendar, iCal to Events, Photo album,
-Events to Agenda and Clock (formatted with `{hour/2}:{minute/2}` tokens, as code nodes are; scenes
+Events to Agenda, XML to JSON and Clock (formatted with `{hour/2}:{minute/2}` tokens, as code nodes are; scenes
 that used the old built-in clock keep its format through a port of it). The rest are [built into FrameOS](#built-in-apps): their source opens
 **read only**, with an **Open in GitHub** link; to customize one, write a JavaScript app or an
 inline code node instead.
@@ -70,7 +75,8 @@ JS apps can fetch data with `frameos.fetchText()`, `frameos.fetchJson()` and
 `frameos.httpRequest()` - headers, methods and bodies, plus a `find` option that pulls snippets
 out of a page too big to parse on a microcontroller - and photos with `frameos.fetchImage()`,
 which downloads and decodes natively, straight into the canvas on an ESP32, so the pixels never
-enter the JavaScript heap. `httpRequest()` answers the response's `headers` too, can write a
+enter the JavaScript heap, and can place the picture itself ([photos and the canvas](#canvas)).
+`httpRequest()` answers the response's `headers` too, can write a
 base64 field of the reply straight to an asset (`saveBase64Field`) and put an asset's bytes into
 the request body (`bodyAsset`), so a generated 1&nbsp;MB image never becomes a JavaScript string on
 an ESP32. `btoa`, `atob`, `TextEncoder` and `TextDecoder` are there as in a browser.
@@ -106,11 +112,17 @@ Files on the frame go through the asset calls (with the [permissions](#permissio
 and `inflate` a deflated stream inside any file, so an EPUB chapter or a PDF page costs its slice,
 never the whole file. `loadAssetImage` decodes a picture at the size asked, from a file, a ZIP
 member or a slice, even raw pixel rows (`pixels`), and `background` fills where it's transparent.
+It takes `fetchImage`'s `keep`, `fit` and `box` too, and `exif: true` brings the photo's EXIF along.
 `writeAsset` and `appendAsset` take `{ text: true }` for a string, and `deleteAsset` removes an
 empty folder too. On an ESP32 with a TF card and internal storage, `app.frame.storages` lists both
 by name and a `storage` option picks one; the *Books* and *PDF viewer* samples read both.
 `listAssets(dir, { strict: true })` answers `null` when the storage can't be read at all - a card
-that isn't answering - where plain `listAssets` would answer an empty list.
+that isn't answering - where plain `listAssets` would answer an empty list. On a Raspberry Pi,
+`storage: "files"` reaches pictures outside the assets folder - a USB disk, a share - by their
+whole path: `listAssets('/media/usb/photos', { storage: 'files' })` lists whole paths, which
+`loadAssetImage` and `assetSize` take with the same storage. No other call reads there, it needs
+the `files` [permission](#permissions), and an ESP32, whose files are all in its storages, lists
+nothing.
 
 Two calls are for scenes that compute every pixel themselves - fire, plasma, a game of Life:
 
@@ -222,6 +234,9 @@ export function get(app: FrameOSApp) {
   truncated text, `<img>` for photos and inline `<svg>` icons. Tailwind's spacing, sizes, colors
   with `/opacity`, gradients, borders, corners, text sizes and weights work, as do the `sm:`…`2xl:`
   and `portrait:` / `landscape:` variants, which follow the size of the image being drawn.
+  `stroke-2 stroke-black` puts a line around the letters - a width up to 8 and a color, both
+  needed, both inherited like the text's color - so white text reads over any photo without a
+  band behind it. It's for a caption or a headline, not a page of text.
 - **Handlers**: `onClick`, `onDoubleClick`, `onLongPress`, `onPointerDown`, `onPointerUp`,
   `onPointerMove`, `onSwipe` and `onPinch` run on a touch screen's or a mouse's events, and the frame renders
   again after each - unless a pointer handler returns `false`, which asks for no render. A press
@@ -271,6 +286,10 @@ export function get(app: FrameOSApp) {
   scrolls it, and `overflow-hidden` clips to a rectangle. `frameos.measureText()` says how tall a text will be set, for an app that
   lays out long lists itself. Negative insets (`-top-1`,
   `left-[-40px]`) hang a box off its parent's edge, as in a browser.
+- **Text that has to fit**: nothing in the layout shrinks text to its box, so measure it.
+  `frameos.measure(<div className="text-[40px]">…</div>, { width })` answers `{ width, height }`,
+  the size that block comes to when it's laid out that wide - text of several sizes, a card, a
+  list - with nothing drawn. Make the size smaller until `height` fits.
 - **Laid out for a smaller screen**: a `.tsx` or `.jsx` app lays out at the panel's
   size divided by the frame's [render scale](/guide/settings#render-scale) and is drawn sharp at
   full size. `app.frame.scale` says which scale, for anything drawn in the canvas's own pixels.
@@ -282,16 +301,38 @@ export function get(app: FrameOSApp) {
   only the components that read them, not `get()`: a tap on one key of a calculator lays out and
   draws that key. Give each item of a list a signal of its own. The store's tap-driven samples are
   written this way.
+- **Components with state** (experimental, off by default): an app whose `config.json` says
+  `"jsx": "tree"` keeps the tree it rendered, and its components work as React's.
+  `useState`, `useReducer`, `useMemo`, `useCallback` and `useRef` keep their values between
+  renders, a component whose state or signal was set runs again alone, children are matched by
+  `key`, and `get()` is the root component. There's no `useEffect` yet: start a timer or a fetch
+  in a handler or in `init()`. The state goes when the interpreter does, as module variables do,
+  so keep what must last in `app.state` or `frameos.remember`.
 - **Photos that stay**: `frameos.fetchImage(url, { keep: true, width, height })` keeps the picture
   between renders until `frameos.releaseImage(ref)`, so a UI isn't downloading it again on every
-  tap.
+  tap; `loadAssetImage` keeps one the same way. The frame lets an app's older kept pictures go
+  when a new one needs the room, so hold the ref in a module variable and fetch again when
+  `frameos.hasImage(ref)` says it's gone. `frameos.keepImage(picture)` keeps a picture the render
+  made - a `frameos.picture()`, a fetch without `keep` - in the same way.
 - **Canvases**: `frameos.canvas(key, width, height, color)` is a picture the app draws into with
   `frameos.draw(canvas, <line … />)`, kept between renders - a paint page, a chart that grows a
   point at a time. Where the frame has no room for it - a panel-sized canvas on a big e-paper ESP32 -
   it's `null`, so draw without it then. `image-rendering="pixelated"` on an `<img>` scales it as hard-edged pixels.
+  With no key, `frameos.canvas()` is the canvas of this render ([painting it](#canvas)).
+- **QR codes**: `frameos.qr(text)` is a code's modules as one SVG path, `{ size, path }` (`null`
+  for a text too long), drawn as
+  `` <svg viewBox={`-2 -2 ${size + 4} ${size + 4}`}><path d={path} fill="#000" /></svg> `` on a
+  light ground. Its edges are sharp when the `<svg>` is a whole number of modules of the panel's
+  pixels, `n * (size + 4) / app.frame.scale` px a side. `frameos.qrImage(null, { link: 'control' })`
+  is the frame's own control page as a code (`'image'` for its picture), a picture for `<img src>`
+  with the access key in it, which the app never sees; `frameos.qrImage(text, { module, color,
+  background })` draws any text that way, `module` panel pixels a module.
 - **Other scenes inside**: `<Scene id="…" />` draws another scene of the frame into a box, on its
   own schedule ([scenes inside scenes](/guide/scenes#scenes-inside-scenes)), and a
-  [layout](/guide/scenes#layouts) is a UI with a `<yield />` where the scene it wraps goes.
+  [layout](/guide/scenes#layouts) is a UI with a `<yield />` where the scene it wraps goes. A tile
+  that may be late - a clock in an e-paper dashboard that refreshes every five minutes - is
+  `<Scene id="…" wakes={false} />`: it's drawn when it's due on a render something else asked for,
+  and never wakes the frame itself.
 - **Emoji**: with `NotoColorEmoji.ttf` among the frame's fonts, emoji in JSX and SVG text draw
   in color, on a Pi and on an ESP32 alike.
 - **The mouse cursor**: on a Pi with a mouse, `cursor-pointer`, `cursor-text`, `cursor-move`,
@@ -330,6 +371,81 @@ agenda*, *Now playing*, *Home* - are good ones to read.
 
 Not there yet: rounded clipping, shadows, transforms and letter spacing.
 
+### Photos and the canvas [#canvas]
+
+An app whose picture is a photo returns the photo, not a UI around it. With `fit` - `cover`,
+`contain` (the scene's background beside it), `stretch` or `center` - `fetchImage` and
+`loadAssetImage` place the picture in the canvas themselves, still decoded straight into it on an
+ESP32. Without one, what draws the picture places it (a *Render image* node's placement), and in a
+[scene that is one app](/guide/scenes#one-app), where nothing else does, it's stretched.
+`frameos.draw(photo.image, …)` draws over the photo before you return it, where the photo is, so a
+caption costs no second picture:
+
+```tsx
+export function get(app) {
+  const photo = frameos.fetchImage(app.config.url, { fit: 'cover' })
+  if (!photo.image) throw new Error(photo.error)
+  frameos.draw(photo.image,
+    <div className="w-full h-full flex flex-col justify-end">
+      <div className="bg-black/60 text-white p-3 truncate">{app.state.caption}</div>
+    </div>)
+  return photo.image
+}
+```
+
+JSX in a `<div>` is laid out over the whole picture and drawn once, so its handlers do nothing;
+anything else is SVG. With `box: [x, y, width, height]` beside the `fit`, the photo goes in that
+rectangle of the canvas instead, in the app's pixels - a photo beside a page, a comic above its
+title - and `image` is the whole canvas with the photo in its box: draw the rest over it and return
+it. When the picture doesn't come, `image` is `null`, so return the page as JSX then.
+
+A scene that only draws - a photo with a caption, a clock, a grid of pictures, nothing to press -
+can paint its picture itself, which an ESP32 draws in about half the time a UI takes.
+`frameos.canvas()`, with no key, is the canvas of this render with the scene's background in it
+(`null` in `init()` and `onEvent`, where nothing is drawn):
+
+```ts
+export function get(app) {
+  const canvas = frameos.canvas() // no key: the canvas of this render
+  const [photo, caption] = frameos.splitBox({ rows: 2, heightRatios: '4 1', gap: 8, margin: 8 })
+  frameos.fetchImage(app.config.url, { fit: 'cover', box: photo })
+  frameos.clear(canvas, { color: '#101010', box: caption })
+  frameos.text(canvas, { text: app.state.title, box: caption, fontSize: 24 })
+  return canvas
+}
+```
+
+Every call takes what it draws into first - the canvas, or a canvas or picture of the app's own -
+then one options object, and draws in its `box` (`[x, y, width, height]` in the app's pixels) or
+over the whole target without one:
+
+- `frameos.text(target, { text, box, fontSize, fontColor, font, position, vAlign, padding, borderColor, borderWidth, overflow })`
+  sets text as the *Text* app does: centered, made smaller until it fits (`overflow: 'visible'`
+  keeps its size), with a line around the letters (`borderWidth: 0` for none).
+  `frameos.text({ … })` with no target is the text as a picture of its own, cropped to its letters.
+- `frameos.splitBox({ box, rows, columns, gap, margin, widthRatios, heightRatios })` answers a
+  grid's cells, row by row, as the *Split* app cuts them. It draws nothing: each cell is the `box`
+  of what goes there.
+- `frameos.clear(target, { color, box })` fills, `frameos.fade(target, { opacity, box })` makes
+  what's there clearer, and `frameos.draw(target, content, { box })` draws SVG, or a `<div>` UI,
+  in the box as it would in a picture of that size.
+- `frameos.placeImage(target, picture, { fit, offsetX, offsetY, blend, box, part })` places a
+  picture as the *Render image* app does, a `null` target being the canvas of this render: `fit`
+  is `cover`, `contain`, `stretch`, `center`, a corner or a side (`top-left`, `bottom-center`…)
+  or `tiled`, and `blend` a blend mode (`multiply`, `screen`, `mask`…). Without a `fit`, the
+  rectangle `part` of the picture, in its pixels, is stretched over the box. Nothing is decoded
+  again, so a slow zoom or a pan keeps an LCD's frame rate: keep the photo for it with
+  `loadAssetImage(path, { keep: true, whole: true, width, height })` - whole, in its own shape, as
+  small as still covers the size.
+- `frameos.picture({ width, height, color, opacity })` is a picture of the app's own for this
+  render (clear without a color), to draw into with the same calls and then place or return.
+  `frameos.copyImage(picture, { rotate, opacity })` is a copy of one, turned or made clearer.
+
+A picture placed in the canvas is fitted into the panel's colors where it lands, and text and fills
+are left as drawn. Return the canvas - or return JSX, which is drawn over what you painted,
+handlers and all, so a photo and a caption can sit under buttons. Anything a finger presses,
+scrolls or types into is JSX; a label, a caption, a clock or a grid of pictures can be painted.
+
 ### Video [#video]
 
 A frame on a Raspberry Pi plays [video](/guide/scenes#video). `frameos.video(key, options)`,
@@ -348,8 +464,10 @@ export function get(app) {
 plays, and the `<img>` needs a size from its classes. What it returns has the `state` (`loading`,
 `playing`, `paused`, `ended` or `error`), `time`, `duration`, the size and what decodes it.
 `frameos.seekVideo()`, `frameos.releaseVideo()`, `frameos.videoInfo(src)` (the size, length and
-codec without playing) and `frameos.videoFrame(src, { at })` (one frame as a picture, for a
-thumbnail) go with it. On an ESP32 and in the browser preview every call says it can't play, and
+codec without playing) and `frameos.videoFrame(src, { at, timeout })` go with it. `videoFrame` is
+one frame as a picture - a thumbnail, or a camera's still, as the *Webcam (RTSP)* sample takes
+one - waited for `timeout` seconds (15 for a URL unless you say, two minutes at most), and with
+`whole: true` at the video's own size, to place with `placeImage`. On an ESP32 and in the browser preview every call says it can't play, and
 draws nothing.
 
 ## Permissions [#permissions]
@@ -366,8 +484,10 @@ What an app may do on the frame is listed in its `config.json` under `permission
   (`frameos.code()`), also only while the frame offers its settings page. The *Code editor* uses it;
 - `store` - install, update and remove scenes from the store (`frameos.storeAction()`), only while
   the frame offers its settings page. The *Scene store* sample uses it;
-- `files` and `shell` - for built-in apps: *Local image* reads any folder, *Chromium screenshot*
-  and *RTSP camera snapshot* run programs.
+- `files` - read pictures anywhere on a Raspberry Pi by their whole path (`storage: "files"` on
+  `listAssets`, `loadAssetImage` and `assetSize`), as the built-in *Local image* reads any folder;
+- `shell` - for built-in apps only: *RTSP camera snapshot* runs ffmpeg, and the deprecated
+  *Chromium screenshot* a browser.
 
 You rarely write the list yourself: saving a scene fills each JavaScript app's list from its code.
 A scene asks for what its apps ask for, and every surface shows that as tags - *reads files*,
@@ -399,7 +519,7 @@ opens read only; to make one do something else, write a JavaScript app.
 
 | | Raspberry Pi | ESP32-S3 | Pico W / ESP32-C3 |
 | --- | --- | --- | --- |
-| Built-in apps | All of them | All but Chromium screenshots and RTSP | Rendered on the backend |
+| Built-in apps | All of them | All but RTSP camera snapshots (and the deprecated Chromium screenshot) | Rendered on the backend |
 | Custom JavaScript apps | ✅ | ✅ | Rendered on the backend |
 | Video (`frameos.video`) | ✅ | - | - |
 

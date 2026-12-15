@@ -36,6 +36,9 @@ between them without reflashing:
 | **[The self-hosted backend](/guide/backend)** | Tinkerers, many frames, thin clients | A Docker container (or Home Assistant add-on) on your laptop, server or NAS. Designs scenes, flashes ESP32 boards, deploys over SSH, and can be switched off afterwards unless it renders for thin clients or virtual frames. |
 | **[FrameOS Cloud](/guide/cloud)** | Nothing to host, frames anywhere | A hosted account at cloud.frameos.net: build an SD image or flash an ESP32 from the browser, then assign scenes from the [scene store](/guide/scene-store). Free for a normal home; see [pricing](/pricing). |
 
+Frames on a backend or in the cloud can also be managed from your phone with the
+[FrameOS app for iPhone and iPad](/guide/ios).
+
 The cloud is an option, not a requirement - and a deliberately limited one. It never gets a shell
 on your frame, never compiles code, and only pushes sandboxed interpreted scenes. The
 [self-hosted backend](/guide/backend) is the most capable of the three, and the project's promise

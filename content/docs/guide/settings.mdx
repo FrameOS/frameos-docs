@@ -175,6 +175,8 @@ boards that switch the divider, its enable pin - the hardware presets fill these
 ESP32 also wakes on any of its GPIO buttons, and the frame list says **asleep · wakes in 5 min**
 while it's down. **Stay awake after a press or tap** keeps it up for a while after someone uses it -
 five minutes by default - so the next press is answered at once; it's on the frame's own page too.
+On a panel that draws a small moon while the frame sleeps, **Sleep mark** turns the moon off and
+leaves the picture as the scene drew it (also on the frame's own page).
 The battery popup shows how often the frame re-renders (the showing scene's refresh interval)
 and, while it sleeps, how often it checks in. A Raspberry Pi is always awake and always
 wall-powered, so it has none of this - only the **Processor speed** below.
@@ -197,7 +199,8 @@ An ESP32 that renders its own scenes has two more:
   Performance renders about a third faster, but the chip also waits out the panel's refresh at
   that speed, which costs a battery e-paper frame roughly 5 to 10% of its life. *Automatic* gets
   the best of both: on e-paper it renders at 240&nbsp;MHz and waits out the refresh at 160, and LCD
-  and touch screens run at 240 throughout. The frame reboots to take a change; on the console it's
+  and touch screens run at 240 throughout. With nothing to run, an S3 drops to 80&nbsp;MHz under
+  *Battery* and *Automatic*, except on an RGB LCD. The frame reboots to take a change; on the console it's
   `set cpu_mode`.
 
 On a Raspberry Pi, **Processor speed** picks the kernel's CPU governor, live with no restart:

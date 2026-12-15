@@ -531,6 +531,11 @@ export default function HomePage() {
             sub="All three render on the device, and a frame can move between them without reflashing."
           />
           <InstallPathChooser hideHeader />
+          <p className="mt-6 text-center text-sm text-fd-muted-foreground">
+            On an iPhone or iPad? Manage your cloud or backend frames with the{' '}
+            <TextLink href="/guide/ios">FrameOS app</TextLink>, on the{' '}
+            <TextLink href="https://apps.apple.com/app/frameos/id6833601416">App Store</TextLink>.
+          </p>
         </div>
       </section>
 
