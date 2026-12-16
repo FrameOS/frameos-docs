@@ -233,7 +233,8 @@ settings, or give it a public boolean field with **Use as full screen**, so peop
 off from the scene's settings on the frame. The *reTerminal Sticky* layout then gives the scene the
 whole glass, and *Top bar*, *Bottom bar*, *Side rail* and *E-reader* do the same; the desktops and
 the picture-frame layouts keep their look. A change shows on the next render, with no restart.
-*Books* and *PDF viewer* have the field, on by default. In your own layout,
+*Books* asks only while a book is open, so the layout stays around its library; *PDF viewer* asks
+the whole time. Both have a setting for it, on by default. In your own layout,
 `app.frame.fullScreen` is true while the scene asks, and a bare `<yield />` gives it the screen.
 
 ### Desktops: scenes side by side [#windows]
@@ -372,7 +373,7 @@ edges come bound to the frame:
 
 | Swipe | What it does |
 | --- | --- |
-| Up from the bottom | The **scene switcher**: every scene on the frame as a tile, in the frame's order. Tap one to show it, or the gear in its header for the settings of the scene you came from, whose own gear is the [frame's page](/guide/settings#on-screen). |
+| Up from the bottom | The **scene switcher**: every scene on the frame as a tile, in the frame's order. Tap one to show it, or the gear in its header for the [frame's settings](/guide/settings#on-screen), whose **Current scene** is the settings of the scene you came from. |
 | Down from the top | The [frame's own settings](/guide/settings#on-screen): first **Current scene** - the public fields of the scene showing, as a form, with a keyboard on the screen; **Save** applies them and Back goes to the list - then Wi-Fi, Display, Updates and the frame's other pages. The same swipe goes back as it was. |
 | In from the left | `back`, delivered to the scene: the photo or the page before. |
 | In from the right | `forward`, the other way. |
@@ -399,8 +400,9 @@ picked there is the one the frame boots into next.
 The switcher works without touch too. On e-paper it's black on white and the keys walk a highlight:
 `next` and `prev` step, `primary` and `refresh` show the scene (the reTerminal's green key is
 `primary`), `back` and `menu` go back. Past the
-last tile the highlight reaches the gear, which opens the scene's settings and from there the
-frame's, so even a layout that broke every scene can be taken off from the switcher. Every frame
+last tile the highlight reaches the gear, which opens the frame's settings, so even a layout that
+broke every scene can be taken off from the switcher. (Before FrameOS 2026.12.5 the gear opened the
+scene's settings, and their gear the frame's. E-paper with keys alone has no gear.) Every frame
 with keys reaches it: the Home key, or two keys held together on a board that has none
 ([every board](/guide/buttons#every-board)). Or send `sceneSwitcher`
 [over HTTP](/guide/api#events).

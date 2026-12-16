@@ -24,21 +24,27 @@ restyle it, or turn it off entirely.
 
 On a touch frame - a HyperPixel, a Pi touch display, and every ESP32 touch board: the SenseCAP
 Indicator, the Sunton and Guition LCDs, Elecrow's CrowPanel LCDs, the round AMOLED, the reTerminal
-E1003 and Sticky - a swipe down from the top opens the scene's settings (on a frame of keys, the
-Home key held does), and a gear left of **Save** opens the frame's own
-page: the WiFi network and password (an eye beside it shows what you typed), the rotation, the
-[scale](#render-scale), the date and time on an offline ESP32, the battery and the signal, an
+E1003 and Sticky - a swipe down from the top opens the frame's own settings, a list as on a phone.
+**Render again**, **Restart FrameOS** and **Reboot** come first, then **Current scene**, which opens
+the settings of the scene showing. Under it is a page each for the rest: the WiFi network and
+password (an eye beside it shows what you typed), the rotation, the [scale](#render-scale), the
+[layout](#layout), the date and time on an offline ESP32, the battery and the signal, an
 update check, **Update scenes** when the store has newer versions of the frame's scenes (it asks
 twice, then updates every one in a single push), **Tap and click sounds** on a frame that makes
-them, **Brightness** on a screen that can dim, **Stay awake after a press or tap** on one that
-deep-sleeps, and **Render again**, **Restart FrameOS** and **Reboot**, right under the frame's card.
+them, **Brightness** on a screen that can dim, and **Stay awake after a press or tap** on one that
+deep-sleeps.
 **Service keys** opens a page with a field for each key the apps use - OpenAI, Unsplash, Home
 Assistant's address and token, Immich's address and key, GitHub. A key typed there is the frame's
 own: it stays on the frame through pushes, deploys, reboots and an unlink, the control plane is
-never told it, and it wins over the one the plane sends. The last card, **About**, says what the
+never told it, and it wins over the one the plane sends. The last page, **About**, says what the
 frame runs on: chip, board, display, memory, storage, uptime, its network and who manages it. A rotation, scale or sound
-setting changed there reaches the backend or the cloud too, so the two stay in step. The scene
-switcher's header has the same gear, so the page is in reach even when a layout broke every scene.
+setting changed there reaches the backend or the cloud too, so the two stay in step.
+
+On a board with a Home key, hold it for the scene's settings; the gear left of **Save** opens the
+frame's. The gear in the header of the [scene switcher](/guide/scenes#input) opens them too, so
+they're in reach even when a layout broke every scene. (Before FrameOS 2026.12.5 that gear opened
+the scene's settings first, and their gear the frame's. E-paper with keys alone has no gear there.)
+
 On a round panel the page is laid out inside the circle.
 
 ### Connecting from the frame [#connect-from-the-frame]
@@ -59,18 +65,19 @@ code is good for five minutes and five tries. A frame the cloud or a backend man
 **Unlink** there instead: it says what the frame keeps and what stops, and asks twice. The frame
 keeps its scenes.
 
-**Frame settings on the screen**, on by default, decides whether those gears are there at all. Switch
-it off for a frame in a public place and the screen offers the scene's settings only. Someone with
-the device in hand can always get it back: a file named `frameos-settings-unlock` on a Pi's boot
-partition, or `set settings_unlock 1` on an ESP32's USB console.
+**Frame settings on the screen**, on by default, decides whether the screen offers the frame's
+settings at all. Switch it off for a frame in a public place and only the scene's settings are left.
+Someone with the device in hand can always get it back: a file named `frameos-settings-unlock` on a
+Pi's boot partition, or `set settings_unlock 1` on an ESP32's USB console.
 
 ## Layout [#layout]
 
 **Layout** wraps every scene on the frame in a [layout](/guide/scenes#layouts) - a taskbar, a clock
 bar, a Polaroid border - and its gear sets the layout's own fields. Each scene's own choice is
 under **Advanced**, and both list the desktops apart from the full screen layouts. The frame's
-on-screen settings have the same select, its layouts grouped by category and sorted by name, and
-what's picked there is the frame's to keep until **As each scene says** is picked again. If a push
+on-screen settings have the same select, its layouts grouped by category and sorted by name, with
+the settings of the layout you pick right under it (before FrameOS 2026.12.5, behind a gear beside
+it). What's picked there is the frame's to keep until **As each scene says** is picked again. If a push
 takes that layout away, each scene wears its own until it comes back. **Edit a layout** lists the
 frame's layouts, each a link to its scene page. The frame's own screens -
 these settings, the scene switcher, the keyboard - take their look from the layout, and on a Pi or
