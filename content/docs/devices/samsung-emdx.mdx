@@ -11,13 +11,14 @@ On their own they show the pictures you send them and nothing else.
 With FrameOS, the display shows live scenes instead: a calendar, the weather, a photo album,
 paintings, a dashboard, or anything else from the [scene store](/guide/scene-store), updated as
 often as the scene asks. The display can't run FrameOS itself, so another device renders each
-picture and hands it over. There are four ways to set that up.
+picture and hands it over. There are five ways to set that up.
 
 <Callout title="Self-hosted backend or FrameOS Cloud">
   Every setup works with a [self-hosted backend](/guide/backend). [FrameOS Cloud](/guide/cloud)
-  supports the two USB setups: an ESP32-S3 that renders its own pictures works on any plan, and one
-  the cloud renders for needs a paid plan. The two network setups need a backend, because the cloud
-  can't reach a display on your local network. None of them runs standalone yet:
+  supports the three with an ESP32-S3 in the display's USB port: a board that renders its own
+  pictures works on any plan, and one the cloud renders for needs a paid plan. The Pi and the
+  backend on the network need a backend, because the cloud can't reach a display on your local
+  network (the board can: it sits on that network). None of them runs standalone yet:
   [flash.frameos.net](/guide/flasher) doesn't offer the USB setups.
 </Callout>
 
@@ -43,6 +44,7 @@ above and below. To hang a display in landscape, keep the portrait size and set 
 | --- | --- | --- | --- |
 | [ESP32-S3 on USB, rendering itself](#usb) | The board | An ESP32-S3 with 16&nbsp;MB of PSRAM (8&nbsp;MB renders at half resolution), a USB-C data cable | A backend, or FrameOS Cloud on any plan |
 | [ESP32-S3 on USB, rendered for](#usb) | Your backend or FrameOS Cloud | An ESP32-S3 with PSRAM, a USB-C data cable | A backend, or FrameOS Cloud on a paid plan |
+| [ESP32-S3 on USB, pictures over the network](#usb-network) | The board, or your backend or FrameOS Cloud | An ESP32-S3 with PSRAM, a USB-C data cable | A backend, or FrameOS Cloud (rendering for it on a paid plan) |
 | [Raspberry Pi on the network](#network) | The Pi | A Pi on the same network | A self-hosted backend |
 | [Backend on the network](#virtual) | Your backend | None | A self-hosted backend |
 
@@ -52,8 +54,10 @@ above and below. To hang a display in landscape, keep the portrait size and set 
   [sleep setting](#usb-display) that saves its battery.
 - **For full resolution on an 8&nbsp;MB board**, let your backend or FrameOS Cloud render for it.
   A board that renders for itself needs 16&nbsp;MB of PSRAM for the full 1440×2560.
-- **To see the display's battery level in FrameOS**, use one of the network setups. Nothing gets
-  plugged into the display.
+- **To see the display's battery level in FrameOS**, tell the board the display's address and
+  PIN (from FrameOS 2026.12.7), or use the Pi or the backend on the network. With the board
+  [sending pictures over the network](#usb-network), it also sets the display's sleep so its Wi-Fi
+  doesn't drain the battery.
 - **For no extra hardware at all**, let your backend send the pictures itself.
 
 ## ESP32-S3 as a USB stick [#usb]
@@ -63,8 +67,9 @@ time the scene has a new picture, the board briefly disconnects itself in softwa
 as a stick with the new picture on it. The display does what it does with any stick: it copies the
 picture and shows it about a minute later.
 
-Nothing goes over the network between the board and the display. The board joins your Wi-Fi only
-to get its scenes and settings from your backend or FrameOS Cloud.
+The board joins your Wi-Fi to get its scenes and settings from your backend or FrameOS Cloud. Give
+it the display's address and PIN too, and it also reads the display's battery over the network
+([below](#usb-battery)), while the pictures still go on the stick.
 
 ### What you need [#usb-hardware]
 
@@ -99,8 +104,10 @@ You choose this when you add the frame:
    battery.
 2. **Set it up in Samsung's E-Paper app** (Android 10, iOS 15 or later), from the QR code the
    display shows on its first start. The app connects the display to your Wi-Fi and asks for a
-   six-digit PIN; FrameOS doesn't need either for USB.
-3. **Choose USB as the picture source** for the display in the app.
+   six-digit PIN. FrameOS needs them only to read the battery ([below](#usb-battery)).
+3. **Set its Content source to USB** in the app. The display shows one source at a time (Phone,
+   USB, Samsung VXT or Custom) and keeps whatever else it's sent without showing it. A board given
+   the display's address and PIN sets USB itself.
 4. **Let it sleep as soon as a picture is up.** In the app's sleep settings, under **Power and
    Energy Saving**, choose *When content has finished updating, sleep mode is entered
    immediately*. Otherwise the display stays awake after every new picture, and the battery won't
@@ -165,6 +172,16 @@ picture; a new picture size restarts the board.
 - **Power** comes from the display's port. Whether the display keeps powering the board while it
   sleeps hasn't been measured yet.
 
+### The battery, from the stick [#usb-battery]
+
+From FrameOS 2026.12.7, a stick can also read the display's battery: fill in **Display address**
+and **Display PIN** (FrameOS Cloud's flasher asks for them, and they're in the frame's **Samsung
+display** settings on the cloud, or under **Device** on a backend). The board then talks to the
+display over your network whenever the display is awake: it reads the battery, which shows in
+FrameOS like any frame's, turns the display's network standby off and keeps its content source on
+USB. The pictures still go on the stick. Put the board on the display's own Wi-Fi network
+([why](#usb-network-hardware)).
+
 ### Other displays that read USB sticks [#usb-other]
 
 The same board works with any display, TV or digital picture frame that shows pictures from a USB
@@ -179,6 +196,97 @@ It hasn't been tested: [let us know](https://github.com/FrameOS/frameos/issues/n
 
 On a computer, keep the unplug time above 0. With 0, the board swaps the picture without
 disconnecting, which the EMDX notices but macOS doesn't.
+
+## ESP32-S3 on USB, pictures over the network [#usb-network]
+
+<Callout title="New in FrameOS 2026.12.7">
+  The board's firmware and FrameOS Cloud or your backend need 2026.12.7 or later.
+</Callout>
+
+The board stays in the display's USB port, which powers it while the display is awake, but hands
+over each picture the way Samsung's app does: over your network, with the display's PIN. Nothing
+pretends to be a stick. With each picture, and each time the display wakes, the board also reads
+the display's battery, which shows in FrameOS like any frame's.
+
+It also takes care of two display settings that otherwise go wrong:
+
+- **Network standby off.** With network standby on, the display keeps its Wi-Fi up while it
+  sleeps, and the battery runs down in days. The board only reaches the display while it's awake
+  anyway, so it turns network standby off (the **Display network standby** setting can leave it on).
+- **Content source Phone.** The display shows one source at a time. On any other source it
+  downloads the picture, reports success and goes on showing what it had. The board puts it on
+  Phone once the picture is in, and the new picture shows.
+
+### What you need [#usb-network-hardware]
+
+- **The same board and cable as [for the stick](#usb-hardware).**
+- **The display's IP address and PIN.** Give the display a fixed address in your router.
+- **The board on the display's own network.** In our tests, a board on another network of the same
+  house could reach other machines next to the display but never the display. Join the board to
+  the Wi-Fi the display uses.
+
+### Prepare the display [#usb-network-display]
+
+1. **Charge it**, and **set it up in Samsung's E-Paper app**, choosing a six-digit PIN
+   ([as for a Pi](#network-display)).
+2. **Choose the Vivid color profile** ([colors](#colors)).
+3. **Let it sleep as soon as a picture is up**, in the app's **Power and Energy Saving** settings
+   ([as for a stick](#usb-display)).
+4. **Give it a fixed IP address** in your router.
+
+You don't need to pick a content source: the board sets Phone itself.
+
+### Set it up with FrameOS Cloud [#usb-network-cloud]
+
+1. Plug the board into your computer. In [FrameOS Cloud](https://cloud.frameos.net), click
+   **Add frame** and [flash an ESP32 from the browser](/guide/cloud#flash-an-esp32-from-the-browser).
+2. In the board list, under **An ESP32-S3 as a USB stick, plugged into a display**, pick
+   **Samsung EM32DX 32" color e-paper, over the network, drawn by the board** (for a 16&nbsp;MB
+   board) or **Samsung EM32DX 32" color e-paper, over the network, drawn by FrameOS Cloud (paid
+   plans)**.
+3. Enter the **display's address and PIN**, name the frame, enter the display's Wi-Fi and flash.
+4. Plug the board into the display's picture port, set **Rotation** if the display hangs in
+   landscape, and [install scenes](/guide/scene-store).
+
+A frame already set up as a stick moves over in the frame's **Samsung display** settings:
+**Pictures go** *Over the network*, plus the display's address and PIN.
+
+### Set it up with a self-hosted backend [#usb-network-backend]
+
+Follow [the stick's steps](#usb-backend), picking one of these under **Device**, and fill in
+**Display address** and **Display PIN** below it:
+
+- **Samsung EMDX 32" 1440x2560 Spectra 6 Color (EM32DX, ESP32-S3 on its USB, over the network,
+  drawn by the board)**
+- **Samsung EMDX 32" 1440x2560 Spectra 6 Color (EM32DX, ESP32-S3 on its USB, over the network,
+  drawn by the server)**
+
+### What to expect [#usb-network-running]
+
+- **A new picture goes over when the display is awake.** Press its button, or let one of its
+  wake-up times come: the display powers its USB port, the board starts, reads the battery and
+  hands over the waiting picture within about ten seconds. The display downloads it in a second
+  and shows it about a minute later. A picture rendered while the display sleeps waits for the
+  next wake.
+- **The frame's logs say what happened:** `emdx:status` with the battery, the display's software
+  and its content source; `emdx:pushed` when the display has the picture, with its own word on it
+  (`Successful`); `emdx:source` when the board moved the display to Phone; `emdx:waiting` when the
+  display didn't answer.
+- **If the display was still drawing** when the board switched its source (just after its button
+  was pressed, say), it finishes that picture first and shows the new one a refresh later.
+- **The board's console works over USB** in this setup, since its port isn't a stick.
+
+### Settings [#usb-network-settings]
+
+On FrameOS Cloud these are in the frame's **Samsung display** settings; on a backend, under
+**Device**.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Pictures go | Over the network | *As a USB stick on its port*, or *Over the network*. Changing it restarts the board |
+| Display address | None | The display's IP address |
+| Display PIN | None | The six digits chosen in Samsung's app. FrameOS never shows or logs it |
+| Display network standby | Off | *Off* lets the display's Wi-Fi sleep with it. *On* keeps it reachable while it sleeps, at a cost in battery. The third choice leaves it as the display has it |
 
 ## Raspberry Pi on the network [#network]
 
@@ -209,6 +317,10 @@ battery level.
    Vivid ([colors](#colors)).
 4. **Give the display a fixed IP address** in your router. It shows up as *EMDX* followed by a few
    characters.
+
+The display shows pictures sent over the network only while its **Content source** in the app is
+**Phone**. From FrameOS 2026.12.7, a Pi or a backend puts a display on another source back on Phone
+after each picture; before that, choose Phone in the app.
 
 ### Set it up [#network-setup]
 
@@ -320,6 +432,14 @@ profiles pictures look flatter.
   line, usually a wrong PIN or a display that couldn't download the picture (a firewall: set
   **Download port** and open it). A failed push is retried after 1 minute, then 2, 4 and so on, up
   to 30.
+- **Network, the logs say the display downloaded the picture, and an older one shows:** the
+  display's **Content source** isn't Phone. FrameOS 2026.12.7 and later sets it; on an older
+  version, choose Phone in Samsung's app.
+- **ESP32-S3 over the network, and `emdx:waiting` while the display is awake:** the board can't
+  reach the display. Put the board on the display's own Wi-Fi, and check the display's address.
+- **The battery runs down within days:** the display's network standby is on, keeping its Wi-Fi up
+  while it sleeps. A board given the display's address and PIN turns it off; otherwise turn it off
+  in Samsung's app.
 - **Network, and pictures wait for hours:** the display is asleep. Press its power button to check,
   then adjust its sleep settings in Samsung's app, or keep it on its charger.
 - **Colors look flat:** the display isn't on the Vivid profile ([colors](#colors)).
@@ -333,6 +453,13 @@ On an **EM32DX** (firmware S-RSEDWWC-1050.1, no network wake-up):
 - the battery level read with each picture;
 - an 8&nbsp;MB ESP32-S3 on its USB port, rendering itself, rendered for by a backend, and rendered
   for by FrameOS Cloud.
+
+On the same **EM32DX**, updated to firmware S-RSEDWWC-1130.7, with an 8&nbsp;MB ESP32-S3 on its
+USB port and FrameOS Cloud:
+
+- pictures handed over the network in about a second, about ten seconds after the display woke;
+- the battery read when the display woke and with each picture;
+- network standby turned off, and the content source moved from USB to Phone.
 
 Not tested yet: the EM13DX and the EM32DX-A, waking a display over the network, the backend's
 virtual frame on a real display (it's tested against a simulated one), and whether the display keeps

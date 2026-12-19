@@ -41,6 +41,10 @@ The [Samsung EMDX guide](/devices/samsung-emdx) covers each setup step by step:
   otherwise your backend or FrameOS Cloud renders them for it. In Samsung's app, choose USB as the
   picture source and let the display sleep as soon as a picture is up, or the battery won't last.
   [Set it up](/devices/samsung-emdx#usb).
+- **An ESP32-S3 in its USB port that hands the pictures over the network** (from FrameOS
+  2026.12.7): the display's port powers the board, and the board sends each picture the way
+  Samsung's app does, reads the display's battery and turns off the network standby that drains it.
+  [Set it up](/devices/samsung-emdx#usb-network).
 - **A Raspberry Pi on your network** renders the scenes, and the display downloads each picture
   from it using the display's PIN. FrameOS shows the display's battery level. [Set it up](/devices/samsung-emdx#network).
 - **A self-hosted backend** can send the pictures itself, with no Pi at all.
@@ -64,7 +68,9 @@ The [Samsung EMDX guide](/devices/samsung-emdx) covers each setup step by step:
 
 Tested on an EM32DX (firmware S-RSEDWWC-1050.1): pictures over the network, waiting for a sleeping
 display, reading its battery, and an 8&nbsp;MB ESP32-S3 on its USB port, both rendering itself and
-rendered for by a backend or FrameOS Cloud. [What hasn't been tested yet](/devices/samsung-emdx#status).
+rendered for by a backend or FrameOS Cloud. On firmware S-RSEDWWC-1130.7: an 8&nbsp;MB ESP32-S3 on
+its USB port handing pictures over the network, reading the battery and setting the display's
+network standby and content source. [What hasn't been tested yet](/devices/samsung-emdx#status).
 
 <small>Samsung and EMDX are trademarks of Samsung Electronics. FrameOS is an independent
 open-source project, not made, endorsed or supported by Samsung.</small>
