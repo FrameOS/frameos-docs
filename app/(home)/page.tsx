@@ -464,23 +464,39 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default function HomePage() {
   return (
     <main className="flex flex-col">
-      {/* Hero */}
-      <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-6 pb-20 pt-16 text-center md:pt-24">
-        <h1 className="text-balance text-4xl font-bold tracking-tight md:text-6xl">
-          One small OS for every kind of screen
-        </h1>
-        <p className="max-w-3xl text-balance text-lg text-fd-muted-foreground md:text-xl">
-          FrameOS is a single binary that runs on an <TextLink href="/guide/esp32">ESP32</TextLink>, a{' '}
-          <TextLink href="/guide/raspberry">Raspberry Pi</TextLink> or any Linux machine, an{' '}
-          <TextLink href="/guide/android">Android</TextLink> device, or{' '}
-          <TextLink href={links.playground}>in your browser</TextLink> as WebAssembly. It drives{' '}
-          <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink>, from a 1.46&quot; round knob to
-          a 32&quot; color e-paper poster, and runs its scenes as JavaScript apps natively on the device: no
-          browser, no server.
-        </p>
-        <div className="mt-2 flex w-full flex-col items-center gap-4">
-          <p className="text-fd-muted-foreground">
-            You build them with web tech: a <code>.tsx</code> file with Tailwind classes.
+      {/* What it is, in two lines, and straight under it what you can do with it */}
+      <section className="mx-auto w-full max-w-6xl px-6 pb-20 pt-12 md:pt-16">
+        <div className="text-center">
+          <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
+            One small OS for every kind of screen
+          </h1>
+          <p className="mx-auto mt-4 max-w-4xl text-balance text-lg text-fd-muted-foreground">
+            FrameOS is one binary for the <TextLink href="/guide/esp32">ESP32</TextLink>,{' '}
+            <TextLink href="/guide/raspberry">Raspberry Pi</TextLink> and Linux,{' '}
+            <TextLink href="/guide/android">Android</TextLink> and{' '}
+            <TextLink href={links.playground}>the browser</TextLink>. It runs JavaScript apps natively on{' '}
+            <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink> of every size.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {useCases.map((useCase, i) => (
+            <div key={useCase.title} className="flex flex-col overflow-hidden rounded-xl border bg-fd-card">
+              <CardSlideshow slides={useCase.slides} delay={(i % 3) * 1500 + Math.floor(i / 3) * 500} className="border-b" />
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-semibold">{useCase.title}</h3>
+                <p className="mt-2 text-sm text-fd-muted-foreground">{useCase.body}</p>
+                {useCase.link ? (
+                  <TextLink href={useCase.link.href} className="mt-auto self-start pt-4 text-sm font-medium">
+                    {useCase.link.label} →
+                  </TextLink>
+                ) : null}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-16 flex max-w-4xl flex-col items-center gap-6 text-center">
+          <p className="text-balance text-lg text-fd-muted-foreground">
+            You build every one of them with web tech: a <code>.tsx</code> file with Tailwind classes.
           </p>
           <ul className="grid w-full gap-3 text-left text-sm sm:grid-cols-3">
             {[
@@ -497,60 +513,33 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </div>
-        <p className="max-w-2xl text-balance text-fd-muted-foreground">
-          Each frame runs on its own, or you manage it from a control plane: a{' '}
-          <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
-          <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>. It moves between them without reflashing.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/guide"
-            className="inline-flex items-center rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
-          >
-            Get started
-          </Link>
-          <Link
-            href={links.playground}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
-          >
-            <Play className="size-4" aria-hidden="true" />
-            Try it in your browser
-          </Link>
-        </div>
-        <p className="text-sm text-fd-muted-foreground">
-          Free &amp; open source{' '}
-          <TextLink href="/blog/why-frameos">since 2023</TextLink>{' '}
-          (AGPL-3.0) · Works offline · Cloud optional · Yours forever
-        </p>
-      </section>
-
-      {/* What can you do with it? */}
-      <section className="border-t">
-        <div className="mx-auto w-full max-w-6xl px-6 py-20">
-          <SectionTitle
-            kicker="What can you do with it?"
-            title="From picture frames to pocket computers"
-            sub="The same FrameOS runs every one of these. Install a scene in one click, then change it down to the source."
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {useCases.map((useCase, i) => (
-              <div key={useCase.title} className="flex flex-col overflow-hidden rounded-xl border bg-fd-card">
-                <CardSlideshow slides={useCase.slides} delay={(i % 3) * 1500 + Math.floor(i / 3) * 500} className="border-b" />
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-semibold">{useCase.title}</h3>
-                  <p className="mt-2 text-sm text-fd-muted-foreground">{useCase.body}</p>
-                  {useCase.link ? (
-                    <TextLink href={useCase.link.href} className="mt-auto self-start pt-4 text-sm font-medium">
-                      {useCase.link.label} →
-                    </TextLink>
-                  ) : null}
-                </div>
-              </div>
-            ))}
+          <p className="max-w-2xl text-balance text-fd-muted-foreground">
+            Each frame runs on its own, or you manage it from a control plane: a{' '}
+            <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
+            <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>. It moves between them without reflashing.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/guide"
+              className="inline-flex items-center rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Get started
+            </Link>
+            <Link
+              href={links.playground}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
+            >
+              <Play className="size-4" aria-hidden="true" />
+              Try it in your browser
+            </Link>
           </div>
+          <p className="text-sm text-fd-muted-foreground">
+            Free &amp; open source{' '}
+            <TextLink href="/blog/why-frameos">since 2023</TextLink>{' '}
+            (AGPL-3.0) · Works offline · Cloud optional · Yours forever
+          </p>
         </div>
       </section>
 
