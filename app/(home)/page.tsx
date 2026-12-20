@@ -1,126 +1,114 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { AppWindow, Code, ExternalLink, Mic, Network, Palette, Play, Plug, Sparkles, Store, Usb } from 'lucide-react';
+import { Code, ExternalLink, Mic, Palette, Play, Plug, Sparkles } from 'lucide-react';
 import { InstallPathChooser } from '@/components/install-path-chooser';
-import { Slideshow, type Slide } from '@/components/slideshow';
+import { CardSlideshow, type CardSlide } from '@/components/card-slideshow';
 import { TextLink } from '@/components/text-link';
 import { LightboxImage } from '@/components/lightbox';
 import { LiveSceneEmbed, type EmbedScene } from '@/components/live-scene-embed';
 import { CompareGallery, type ComparePhoto } from '@/components/compare-gallery';
 import { links } from '@/lib/shared';
 
-// Swap or reorder freely - the slideshows render whatever is listed here.
-const frameSlides: Slide[] = [
-  {
-    src: '/images/photos/frame-13in3-spectra6.jpg',
-    motion: 'zoom-in',
-    origin: '50% 45%',
-    motionSeconds: 20,
-    alt: '13.3 inch Spectra 6 color e-ink panel in a 3D-printed rosewood frame',
-    caption: (
-      <>
-        A <TextLink href="/devices/waveshare-epd-13in3e">13.3&quot; Spectra 6</TextLink> color e-ink
-        panel in a <TextLink href="/cases">3D-printed frame</TextLink>
-      </>
-    ),
-  },
-  {
-    src: '/images/photos/sticky-todo.jpg',
-    video: '/videos/sticky-todo.mp4',
-    alt: 'Typing a new item into a to-do list on the Seeed reTerminal Sticky with its on-screen keyboard, then adding it',
-    caption: (
-      <>
-        A to-do list on the <TextLink href="/devices/seeed-reterminal-sticky">Seeed reTerminal Sticky</TextLink>
-        &apos;s 3.97&quot; e-ink touch screen, with an on-screen keyboard, all running on its ESP32-S3
-      </>
-    ),
-  },
-  {
-    src: '/images/photos/frame-13in3-printing-clip.jpg',
-    video: '/videos/frame-13in3-printing.mp4',
-    alt: 'The 13.3 inch frame being 3D printed in rosewood PLA, the print head racing across it, on a Prusa XL',
-    caption: (
-      <>
-        Printing the frame in{' '}
-        <TextLink href="https://eu.store.bambulab.com/products/pla-wood">Bambu rosewood PLA</TextLink>{' '}
-        - designed in the <TextLink href="/cases">Case Maker</TextLink>
-      </>
-    ),
-  },
-  {
-    src: '/images/photos/sensecap-form-showcase.jpg',
-    video: '/videos/sensecap-form-showcase.mp4',
-    alt: 'Scrolling the Form showcase scene on a Seeed SenseCAP Indicator, picking Lisbon from a city dropdown, then dragging a brightness slider',
-    caption: (
-      <>
-        <TextLink href={`${links.sceneStore}/s/form-showcase`}>Form showcase</TextLink> on a{' '}
-        <TextLink href="/devices/seeed-sensecap-indicator">Seeed SenseCAP Indicator</TextLink>. The entire page is
-        rendered as an SVG via JSX on an ESP32-S3.
-      </>
-    ),
-  },
-  {
-    src: '/images/photos/hdmi-framebuffer.jpg',
-    motion: 'pan-right',
-    alt: 'A portable HDMI monitor showing the FrameOS welcome screen from a Raspberry Pi',
-    caption: 'HDMI works too: a Pi Zero 2W with a portable 1080p monitor, managed from FrameOS Cloud',
-  },
-  {
-    src: '/images/photos/IMG_5975.jpg',
-    motion: 'zoom-out',
-    alt: 'Two e-ink frames with 3D-printed kickstands',
-    caption: '7.3" and 13.3" panels in 3D-printed cases with print-in-place kickstands',
-  },
-];
-
-// "What can you do with it?", under the hero: the cards with a picture first,
-// then two groups of cards without one. A picture links to `href`.
+// "What can you do with it?", under the hero. Each card's pictures rotate: a photo or a scene's
+// screenshot (`fit: 'contain'` shows a screen whole), or a placeholder that says what should be
+// pictured there. Swap a placeholder for `{ src, alt, label }` once the picture exists.
 const useCases: {
   title: string;
   body: React.ReactNode;
-  href: string;
-  image: string;
-  alt: string;
-  position?: string;
+  slides: CardSlide[];
+  link?: { label: string; href: string };
 }[] = [
   {
     title: 'Picture frames',
     body: (
       <>
-        Your photos on color e-ink that looks like a print, with each picture fitted to the panel&apos;s
-        inks. Play an album from <TextLink href="/guide/photos">Photos</TextLink>, Immich or Google Photos.
-        On an ESP32 the frame sleeps on its battery between pictures.
+        Photos and art on color e-ink that looks like a print, from a 4&quot; desk frame to Samsung&apos;s
+        31.5&quot; <TextLink href="/devices/samsung-em32dx">EM32DX</TextLink>. Albums come from{' '}
+        <TextLink href="/guide/photos">Photos</TextLink>, Immich or Google Photos, each picture fitted to the
+        panel&apos;s inks. On a battery, an ESP32 sleeps between pictures.
       </>
     ),
-    href: '/guide/photos',
-    image: '/images/photos/IMG_6001.jpg',
-    alt: 'A wooden e-ink picture frame on a desk, showing a photo of a mountain lake framed by a tree trunk',
+    slides: [
+      {
+        src: '/images/photos/frame-13in3-spectra6.jpg',
+        alt: '13.3 inch Spectra 6 color e-ink panel in a 3D-printed rosewood frame',
+        label: '13.3" Spectra 6 in a printed frame',
+      },
+      {
+        src: '/images/photos/IMG_5975.jpg',
+        alt: 'Two e-ink frames with 3D-printed kickstands',
+        label: '7.3" and 13.3" with printed kickstands',
+      },
+      {
+        placeholder: 'The 31.5" Samsung EM32DX on a wall, showing a painting or a photo, driven by an ESP32-S3 in its USB port',
+        label: '31.5" Samsung EM32DX',
+      },
+      {
+        src: '/images/photos/IMG_6001.jpg',
+        alt: 'A wooden e-ink picture frame on a desk, showing a photo of a mountain lake framed by a tree trunk',
+        label: 'In a wooden frame',
+      },
+      {
+        placeholder: 'A small frame (4" to 7.3", like a reTerminal E1002 or an Inky Impression) next to a big one, to show the sizes',
+        label: 'Small and large',
+      },
+      {
+        src: '/images/photos/frame-13in3-printing-clip.jpg',
+        video: '/videos/frame-13in3-printing.mp4',
+        alt: 'The 13.3 inch frame being 3D printed in rosewood PLA on a Prusa XL',
+        label: 'Printing a frame from the Case Maker',
+      },
+    ],
+    link: { label: 'Photos guide', href: '/guide/photos' },
   },
   {
     title: 'Calendars and dashboards',
     body: (
       <>
-        The family calendar, the weather, the next bus, energy prices or your Home Assistant. Hang it in the
-        kitchen and forget it&apos;s a computer. Over 150 scenes wait in the{' '}
-        <TextLink href={links.sceneStore}>scene store</TextLink>.
+        Rich screens that stay easy to read: a month of the family calendar, a whole page of weather, your
+        Garmin day, a remote for Home Assistant or Homey. Over 150 scenes wait in the store, each yours to
+        change.
       </>
     ),
-    href: links.sceneStore,
-    image: '/images/photos/kitchen-calendar.jpg',
-    alt: 'An e-ink calendar on a kitchen wall, showing the coming days and their events',
+    slides: [
+      { src: '/images/scenes/samples/calendar-month.jpg', alt: 'The Calendar scene: a month of events in color', label: 'Calendar', fit: 'contain' },
+      { src: '/images/scenes/samples/mega-weather.jpg', alt: 'The Mega weather scene: now, 48 hours, ten days, the sun, moon, wind and air', label: 'Mega weather', fit: 'contain' },
+      { src: '/images/scenes/samples/garmin.jpg', alt: 'The Garmin scene: Body Battery, steps, sleep and stress from Garmin Connect', label: 'Garmin', fit: 'contain' },
+      { src: '/images/scenes/samples/home-assistant-remote.jpg', alt: 'The Home Assistant remote: lights, heating, music and sensors as cards', label: 'Home Assistant', fit: 'contain' },
+      { src: '/images/scenes/samples/homey-remote.jpg', alt: 'The Homey remote: lights, thermostat and blinds as cards', label: 'Homey', fit: 'contain' },
+      { placeholder: 'One of these dashboards (Calendar or Mega weather) on a real frame on a wall', label: 'On the wall' },
+    ],
+    link: { label: 'Browse the scene store', href: links.sceneStore },
   },
   {
-    title: 'A to-do list for the house',
+    title: 'Apps you can touch',
     body: (
       <>
-        A touch screen on the fridge that anyone can tick off, or add to with the keyboard on the screen.
-        Give an item a time, like &quot;milk at 5&quot;, and the frame chimes when it&apos;s due.
+        Forms, lists, sliders and terminals that answer a tap in under a tenth of a second on an LCD. Type on the
+        screen&apos;s keyboard, turn a knob, press the keys, or connect a keyboard and mouse (Bluetooth, or USB
+        on a Pi). Write your own app in JSX, or ask the AI for one.
       </>
     ),
-    href: `${links.sceneStore}/s/to-do`,
-    image: '/images/photos/sticky-todo.jpg',
-    alt: 'Typing a new item into a to-do list on the reTerminal Sticky with its on-screen keyboard',
+    slides: [
+      {
+        src: '/images/photos/sensecap-form-showcase.jpg',
+        video: '/videos/sensecap-form-showcase.mp4',
+        alt: 'Scrolling the Form showcase scene on a Seeed SenseCAP Indicator, picking a city, then dragging a slider',
+        label: 'Form showcase on a SenseCAP Indicator',
+      },
+      {
+        src: '/images/photos/sticky-todo.jpg',
+        video: '/videos/sticky-todo.mp4',
+        alt: 'Typing a new item into a to-do list on the reTerminal Sticky with its on-screen keyboard',
+        label: 'To-do on a reTerminal Sticky',
+      },
+      { src: '/images/scenes/samples/terminal-app.jpg', alt: "The Terminal scene: the frame's console commands on its screen", label: 'Terminal', fit: 'contain' },
+      { src: '/images/scenes/samples/kitchen-sink.jpg', alt: 'The Kitchen sink scene: switches, a slider and a counter', label: 'Kitchen sink', fit: 'contain' },
+      { src: '/images/scenes/samples/code-editor.jpg', alt: "The Code editor scene: a scene's files in a VS Code style workbench", label: 'Code editor', fit: 'contain' },
+      { placeholder: 'A keyboard and mouse driving a frame: the Code editor or the Terminal on a Pi or a Sticky', label: 'Keyboard and mouse' },
+    ],
+    link: { label: 'JSX interfaces guide', href: '/guide/apps#jsx-uis' },
   },
   {
     title: 'Handhelds',
@@ -128,109 +116,115 @@ const useCases: {
       <>
         Pocket boards with keys, touch, a battery and sensors, like the{' '}
         <TextLink href="/devices/seeed-reterminal-sticky">reTerminal Sticky</TextLink>, the{' '}
-        <TextLink href="/devices/xteink-x4-pro">XTEINK X4 Pro</TextLink> and Espressif&apos;s{' '}
-        <TextLink href="/devices/espressif-esp-mosaico">ESP-Mosaico</TextLink>. Play a game, tilt a marble
-        maze, or hold a key and ask the AI for a new scene.
+        <TextLink href="/devices/xteink-x4-pro">XTEINK X4 Pro</TextLink> and the{' '}
+        <TextLink href="/devices/espressif-esp-mosaico">ESP-Mosaico</TextLink>, running real apps: ePub and PDF
+        readers with free books from Project Gutenberg, the tado° thermostat, a marble maze you tilt, or the AI
+        when you hold a key and talk.
       </>
     ),
-    href: '/guide/esp32',
-    image: '/images/devices/seeed-reterminal-sticky.jpg',
-    alt: 'A hand holding the Seeed reTerminal Sticky, listening for a voice request',
-    position: '60% 50%',
+    slides: [
+      {
+        src: '/images/devices/seeed-reterminal-sticky.jpg',
+        alt: 'A hand holding the Seeed reTerminal Sticky, listening for a voice request',
+        label: 'reTerminal Sticky',
+        position: '60% 50%',
+      },
+      { src: '/images/scenes/samples/books.jpg', alt: 'A page of Pride and Prejudice in the Books scene, with a passage highlighted', label: 'Books, an ePub reader', fit: 'contain' },
+      { src: '/images/scenes/samples/tado-thermostat.jpg', alt: 'The tado° thermostat scene: a dial with the room temperature and its target', label: 'tado° thermostat', fit: 'contain' },
+      { src: '/images/scenes/samples/pdf-viewer.jpg', alt: 'The PDF viewer scene showing a magazine page', label: 'PDF viewer', fit: 'contain' },
+      { placeholder: 'The XTEINK X4 Pro in a hand, reading a book in Books', label: 'XTEINK X4 Pro' },
+      { placeholder: "The ESP-Mosaico's 2.16\" AMOLED in a hand, showing the tado° thermostat or a game", label: 'ESP-Mosaico' },
+    ],
+    link: { label: 'ESP32 guide', href: '/guide/esp32' },
   },
   {
-    title: 'A book reader',
+    title: 'Video',
     body: (
       <>
-        Make an e-ink reader your own with <TextLink href={`${links.sceneStore}/s/books`}>Books</TextLink>:
-        EPUBs with covers, highlights and notes, reading stats, and free books from Project Gutenberg or any
-        OPDS catalog, downloaded straight to the SD card.
+        On a Raspberry Pi or another Linux machine (not an ESP32), a frame plays video: a folder of clips on a
+        loop, your Plex or Jellyfin library like a living room app, a wall of cameras, old films. On{' '}
+        <TextLink href="/devices/framebuffer-hdmi">HDMI</TextLink> it draws up to 60 frames a second.
       </>
     ),
-    href: `${links.sceneStore}/s/books`,
-    image: '/images/scenes/samples/books.jpg',
-    alt: 'A page of Pride and Prejudice in the Books scene, with a passage highlighted',
+    slides: [
+      { src: '/images/scenes/samples/video-player.jpg', alt: 'The Video player scene playing a fractal video, with its controls', label: 'Video player', fit: 'contain' },
+      { src: '/images/scenes/samples/plex.jpg', alt: "The Plex scene: continue watching and recently added from a Plex server", label: 'Plex', fit: 'contain' },
+      { src: '/images/scenes/samples/jellyfin.jpg', alt: 'The Jellyfin scene: continue watching and next up from a Jellyfin server', label: 'Jellyfin', fit: 'contain' },
+      { src: '/images/scenes/samples/camera-wall.jpg', alt: 'The Camera wall scene: four video feeds side by side', label: 'Camera wall', fit: 'contain' },
+      {
+        src: '/images/photos/hdmi-framebuffer.jpg',
+        alt: 'A portable HDMI monitor showing the FrameOS welcome screen from a Raspberry Pi',
+        label: 'A Pi Zero 2 W on a 1080p monitor',
+      },
+      { placeholder: 'A TV or monitor on a wall playing a film from Plex or Jellyfin through a Pi', label: 'On a TV' },
+    ],
+    link: { label: 'Video guide', href: '/guide/scenes#video' },
   },
   {
-    title: 'HDMI screens and video',
+    title: 'Music',
     body: (
       <>
-        A Raspberry Pi on a <TextLink href="/devices/framebuffer-hdmi">TV or monitor</TextLink> draws up to 60
-        frames a second. Play a folder of <TextLink href="/guide/scenes#video">videos</TextLink>, Plex or
-        Jellyfin, camera feeds, or a dashboard for the office wall.
+        Control what plays: Spotify on any of your speakers, or the media players in Home Assistant. On a Pi
+        with a speaker the frame plays too: internet radio from tens of thousands of stations, and your own
+        MP3, FLAC and playlists in a late-90s style player.
       </>
     ),
-    href: '/guide/scenes#video',
-    image: '/images/scenes/samples/video-player.jpg',
-    alt: 'The Video player scene playing a fractal video, with its play controls and a progress bar',
-  },
-];
-
-const moreUseCases: {
-  title: string;
-  cases: { icon: typeof Store; title: string; body: React.ReactNode; href: string; linkLabel: string }[];
-}[] = [
-  {
-    title: 'At work',
-    cases: [
-      {
-        icon: Store,
-        title: 'Shops and signage',
-        body: (
-          <>
-            Menus, prices, opening hours and offers, switched by a schedule that runs on the frame. Battery
-            e-paper needs no cable, an HDMI screen plays video, and Samsung&apos;s 32&quot; EMDX signage works
-            without a VXT subscription.
-          </>
-        ),
-        href: '/devices/samsung-emdx',
-        linkLabel: 'Samsung EMDX guide',
-      },
-      {
-        icon: Network,
-        title: 'Fleets',
-        body: (
-          <>
-            Run many frames from FrameOS Cloud or your own backend. Push scenes, set schedules, update every
-            frame&apos;s firmware with one click, and follow each one&apos;s progress, logs and battery. Script it
-            with the API, or hand it to an AI agent over MCP.
-          </>
-        ),
-        href: '/guide/cloud',
-        linkLabel: 'FrameOS Cloud guide',
-      },
+    slides: [
+      { src: '/images/scenes/samples/spotify-remote.jpg', alt: "The Spotify remote: the track playing, its cover and the controls", label: 'Spotify remote', fit: 'contain' },
+      { src: '/images/scenes/samples/internet-radio.jpg', alt: 'The Internet radio scene playing a jazz station, with its levels', label: 'Internet radio', fit: 'contain' },
+      { src: '/images/scenes/samples/mixtape.jpg', alt: 'The Mixtape scene: a skinned music player with an equalizer and a playlist', label: 'Mixtape', fit: 'contain' },
+      { placeholder: 'A frame next to a speaker in the kitchen, showing the Spotify remote or the Internet radio', label: 'By the speaker' },
     ],
   },
   {
-    title: 'Off the beaten path',
-    cases: [
-      {
-        icon: Usb,
-        title: 'A 32" e-paper poster',
-        body: (
-          <>
-            An ESP32-S3 in the USB port of Samsung&apos;s 31.5&quot;{' '}
-            <TextLink href="/devices/samsung-em32dx">EM32DX</TextLink> color e-paper pretends to be a USB stick. It
-            renders each 1440×2560 picture itself and hands it over as a file on the stick.
-          </>
-        ),
-        href: '/guide/esp32#usb-stick',
-        linkLabel: 'The ESP32 as a USB stick',
-      },
-      {
-        icon: AppWindow,
-        title: 'A full desktop',
-        body: (
-          <>
-            <TextLink href={`${links.sceneStore}/s/windows-98`}>Windows 98</TextLink>, macOS, BeOS, NeXTSTEP or
-            Omarchy, with each scene in a window you can move. On a Pi, on an ESP32&apos;s touch screen, or{' '}
-            <TextLink href={links.playground}>in your browser</TextLink>.
-          </>
-        ),
-        href: '/guide/scenes#windows',
-        linkLabel: 'Desktops guide',
-      },
+    title: 'A full desktop',
+    body: (
+      <>
+        Windows 98, macOS, BeOS, NeXTSTEP, OS/2 Warp or Omarchy around your scenes, each scene in a window of
+        its own. On a Pi, on an ESP32&apos;s touch screen, or{' '}
+        <TextLink href={links.playground}>in your browser</TextLink>, with a mouse and keyboard where you have
+        them.
+      </>
+    ),
+    slides: [
+      { src: '/images/scenes/samples/windows-98.jpg', alt: 'The Windows 98 desktop with three scenes in windows and a taskbar', label: 'Windows 98', fit: 'contain' },
+      { src: '/images/scenes/samples/macos.jpg', alt: 'The macOS desktop with a clock scene and a Dock', label: 'macOS', fit: 'contain' },
+      { src: '/images/scenes/samples/omarchy.jpg', alt: 'The Omarchy desktop with scenes tiled side by side', label: 'Omarchy', fit: 'contain' },
+      { placeholder: 'A desktop on a real screen, a touch LCD or an HDMI monitor, with a keyboard and mouse', label: 'On a real screen' },
     ],
+    link: { label: 'Desktops guide', href: '/guide/scenes#windows' },
+  },
+  {
+    title: 'Shops and signage',
+    body: (
+      <>
+        Menus, prices, opening hours and offers, switched by a schedule that runs on the frame itself. Battery
+        e-paper hangs where there&apos;s no cable, HDMI screens play video, and Samsung&apos;s 32&quot; EMDX
+        displays work without a VXT subscription.
+      </>
+    ),
+    slides: [
+      { placeholder: 'A menu or a price board in a café, on e-paper', label: 'Café menu' },
+      { placeholder: 'The Samsung EM32DX in a shop window, showing an offer', label: 'Shop window' },
+      { placeholder: 'Opening hours or a notice on a small battery frame by a door', label: 'By the door' },
+    ],
+    link: { label: 'Samsung EMDX guide', href: '/devices/samsung-emdx' },
+  },
+  {
+    title: 'Fleets',
+    body: (
+      <>
+        Manage many frames from FrameOS Cloud or your own backend: push scenes, set schedules, update every
+        frame&apos;s firmware with one click, and follow each one&apos;s progress, logs and battery. Script it
+        with the API, or let an AI agent do it over MCP.
+      </>
+    ),
+    slides: [
+      { placeholder: "FrameOS Cloud's Frames page: many frames with their previews, progress and battery", label: 'The frames page' },
+      { placeholder: 'A firmware update going out to every frame with Update all', label: 'Update all' },
+      { placeholder: 'An AI agent, like Claude Code, managing frames over the MCP server', label: 'MCP' },
+    ],
+    link: { label: 'FrameOS Cloud guide', href: '/guide/cloud' },
   },
 ];
 
@@ -471,67 +465,66 @@ export default function HomePage() {
   return (
     <main className="flex flex-col">
       {/* Hero */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:pt-24">
-        <div className="flex flex-col items-start gap-6">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-            One small OS for every kind of screen
-          </h1>
-          <p className="text-lg text-fd-muted-foreground">
-            FrameOS is a single binary that runs on an <TextLink href="/guide/esp32">ESP32</TextLink>, a{' '}
-            <TextLink href="/guide/raspberry">Raspberry Pi</TextLink> or any Linux machine, an{' '}
-            <TextLink href="/guide/android">Android</TextLink> device, or{' '}
-            <TextLink href={links.playground}>in your browser</TextLink> as WebAssembly. It drives{' '}
-            <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink>, from a 1.46&quot; round knob
-            to a 32&quot; color e-paper poster, and renders everything <strong>on the device</strong>.
-          </p>
-          <div className="flex flex-col gap-2.5">
-            <p className="text-fd-muted-foreground">
-              You build its scenes with web tech: a <code>.tsx</code> file with Tailwind classes.
-            </p>
-            <ul className="flex flex-col gap-1.5 text-sm text-fd-muted-foreground">
-              {[
-                { icon: Code, title: 'Easy', body: 'if you can make a web page, you can make a scene.' },
-                { icon: Palette, title: 'Beautiful', body: 'real layout, fonts and gradients, the colors fitted to each panel.' },
-                { icon: Sparkles, title: 'AI-assisted', body: 'describe it, and the AI writes it, renders it and checks it.' },
-              ].map((point) => (
-                <li key={point.title} className="flex items-start gap-2">
-                  <point.icon className="mt-0.5 size-4 shrink-0 text-fd-primary" aria-hidden="true" />
-                  <span>
-                    <strong className="font-semibold text-fd-foreground">{point.title}</strong>: {point.body}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-6 pb-20 pt-16 text-center md:pt-24">
+        <h1 className="text-balance text-4xl font-bold tracking-tight md:text-6xl">
+          One small OS for every kind of screen
+        </h1>
+        <p className="max-w-3xl text-balance text-lg text-fd-muted-foreground md:text-xl">
+          FrameOS is a single binary that runs on an <TextLink href="/guide/esp32">ESP32</TextLink>, a{' '}
+          <TextLink href="/guide/raspberry">Raspberry Pi</TextLink> or any Linux machine, an{' '}
+          <TextLink href="/guide/android">Android</TextLink> device, or{' '}
+          <TextLink href={links.playground}>in your browser</TextLink> as WebAssembly. It drives{' '}
+          <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink>, from a 1.46&quot; round knob to
+          a 32&quot; color e-paper poster, and runs its scenes as JavaScript apps natively on the device: no
+          browser, no server.
+        </p>
+        <div className="mt-2 flex w-full flex-col items-center gap-4">
           <p className="text-fd-muted-foreground">
-            Run it <TextLink href="/guide/standalone">standalone</TextLink>, from a{' '}
-            <TextLink href="/guide/backend">self-hosted backend</TextLink>, or from{' '}
-            <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>. The frame works the same either way.
+            You build them with web tech: a <code>.tsx</code> file with Tailwind classes.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/guide"
-              className="inline-flex items-center rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
-            >
-              Get started
-            </Link>
-            <Link
-              href={links.playground}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
-            >
-              <Play className="size-4" aria-hidden="true" />
-              Try it in your browser
-            </Link>
-          </div>
-          <p className="text-sm text-fd-muted-foreground">
-            Free &amp; open source{' '}
-            <TextLink href="/blog/why-frameos">since 2023</TextLink>{' '}
-            (AGPL-3.0) · Works offline · Cloud optional · Yours forever
-          </p>
+          <ul className="grid w-full gap-3 text-left text-sm sm:grid-cols-3">
+            {[
+              { icon: Code, title: 'Easy', body: 'If you can make a web page, you can make a scene, and preview it live as you type.' },
+              { icon: Palette, title: 'Beautiful', body: 'Real layout, fonts, gradients and SVG, with the colors fitted to each panel.' },
+              { icon: Sparkles, title: 'AI-assisted', body: 'Describe a scene, and the AI writes it, renders it and checks how it looks.' },
+            ].map((point) => (
+              <li key={point.title} className="rounded-xl border bg-fd-card p-4">
+                <p className="flex items-center gap-2 font-semibold">
+                  <point.icon className="size-4 shrink-0 text-fd-primary" aria-hidden="true" />
+                  {point.title}
+                </p>
+                <p className="mt-1 text-fd-muted-foreground">{point.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <Slideshow slides={frameSlides} aspect="aspect-[4/3]" />
+        <p className="max-w-2xl text-balance text-fd-muted-foreground">
+          Each frame runs on its own, or you manage it from a control plane: a{' '}
+          <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
+          <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>. It moves between them without reflashing.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/guide"
+            className="inline-flex items-center rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Get started
+          </Link>
+          <Link
+            href={links.playground}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
+          >
+            <Play className="size-4" aria-hidden="true" />
+            Try it in your browser
+          </Link>
+        </div>
+        <p className="text-sm text-fd-muted-foreground">
+          Free &amp; open source{' '}
+          <TextLink href="/blog/why-frameos">since 2023</TextLink>{' '}
+          (AGPL-3.0) · Works offline · Cloud optional · Yours forever
+        </p>
       </section>
 
       {/* What can you do with it? */}
@@ -543,48 +536,17 @@ export default function HomePage() {
             sub="The same FrameOS runs every one of these. Install a scene in one click, then change it down to the source."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {useCases.map((useCase) => (
+            {useCases.map((useCase, i) => (
               <div key={useCase.title} className="flex flex-col overflow-hidden rounded-xl border bg-fd-card">
-                <Link
-                  href={useCase.href}
-                  {...(/^https?:\/\//.test(useCase.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  aria-label={useCase.title}
-                  className="group block overflow-hidden border-b"
-                >
-                  <Image
-                    src={useCase.image}
-                    alt={useCase.alt}
-                    width={800}
-                    height={600}
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    style={useCase.position ? { objectPosition: useCase.position } : undefined}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </Link>
-                <div className="p-5">
+                <CardSlideshow slides={useCase.slides} delay={(i % 3) * 1500 + Math.floor(i / 3) * 500} className="border-b" />
+                <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-semibold">{useCase.title}</h3>
                   <p className="mt-2 text-sm text-fd-muted-foreground">{useCase.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-5">
-            {moreUseCases.map((group) => (
-              <div key={group.title} className="flex flex-col">
-                <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-fd-primary">{group.title}</h3>
-                <div className="grid flex-1 gap-5 sm:grid-cols-2">
-                  {group.cases.map((useCase) => (
-                    <div key={useCase.title} className="flex flex-col rounded-xl border bg-fd-card p-5">
-                      <h4 className="flex items-center gap-2 font-semibold">
-                        <useCase.icon className="size-4 shrink-0 text-fd-primary" aria-hidden="true" />
-                        {useCase.title}
-                      </h4>
-                      <p className="mt-2 text-sm text-fd-muted-foreground">{useCase.body}</p>
-                      <TextLink href={useCase.href} className="mt-auto self-start pt-4 text-sm font-medium">
-                        {useCase.linkLabel} →
-                      </TextLink>
-                    </div>
-                  ))}
+                  {useCase.link ? (
+                    <TextLink href={useCase.link.href} className="mt-auto self-start pt-4 text-sm font-medium">
+                      {useCase.link.label} →
+                    </TextLink>
+                  ) : null}
                 </div>
               </div>
             ))}
