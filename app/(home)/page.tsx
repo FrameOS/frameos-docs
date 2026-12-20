@@ -13,22 +13,21 @@ import { links } from '@/lib/shared';
 // "What can you do with it?", under the hero. Each card's pictures rotate: a photo or a scene's
 // screenshot (`fit: 'contain'` shows a screen whole), or a placeholder that says what should be
 // pictured there. Swap a placeholder for `{ src, alt, label }` once the picture exists.
+// What you can do with FrameOS: one card each, home uses first. A card is a sentence, the pictures that
+// show it (a landscape photo of a frame in a room first where there is one, then the scenes; a
+// placeholder says what to photograph), where it runs, and one link.
 const useCases: {
   title: string;
-  body: React.ReactNode;
+  body: string;
+  runsOn: string[];
+  link: { label: string; href: string };
   slides: CardSlide[];
-  link?: { label: string; href: string };
 }[] = [
   {
     title: 'Picture frames',
-    body: (
-      <>
-        Photos and art on color e-ink that looks like a print, from a 4&quot; desk frame to Samsung&apos;s
-        31.5&quot; <TextLink href="/devices/samsung-em32dx">EM32DX</TextLink>. Albums come from{' '}
-        <TextLink href="/guide/photos">Photos</TextLink>, Immich or Google Photos, each picture fitted to the
-        panel&apos;s inks. On a battery, an ESP32 sleeps between pictures.
-      </>
-    ),
+    body: 'Photos and art on color e-ink that looks like a print, from a 4" desk frame to a 31.5" poster.',
+    runsOn: ['ESP32', 'Pi', 'Android'],
+    link: { label: 'Photos guide', href: '/guide/photos' },
     slides: [
       {
         src: '/images/photos/frame-13in3-spectra6.jpg',
@@ -36,60 +35,62 @@ const useCases: {
         label: '13.3" Spectra 6 in a printed frame',
       },
       {
-        src: '/images/photos/IMG_5975.jpg',
-        alt: 'Two e-ink frames with 3D-printed kickstands',
-        label: '7.3" and 13.3" with printed kickstands',
+        src: '/images/home/frame-kitchen-wall.jpg',
+        alt: 'A white 3D-printed e-ink frame on a kitchen wall, showing a photo of a dish',
+        label: 'On the kitchen wall',
+      },
+      {
+        src: '/images/home/small-panels.jpg',
+        alt: 'Two small color e-ink panels showing a flamingo and flying geese, next to a toy coffee cup',
+        label: 'Small panels',
       },
       {
         placeholder: 'The 31.5" Samsung EM32DX on a wall, showing a painting or a photo, driven by an ESP32-S3 in its USB port',
         label: '31.5" Samsung EM32DX',
       },
-      {
-        src: '/images/photos/IMG_6001.jpg',
-        alt: 'A wooden e-ink picture frame on a desk, showing a photo of a mountain lake framed by a tree trunk',
-        label: 'In a wooden frame',
-      },
-      {
-        placeholder: 'A small frame (4" to 7.3", like a reTerminal E1002 or an Inky Impression) next to a big one, to show the sizes',
-        label: 'Small and large',
-      },
-      {
-        src: '/images/photos/frame-13in3-printing-clip.jpg',
-        video: '/videos/frame-13in3-printing.mp4',
-        alt: 'The 13.3 inch frame being 3D printed in rosewood PLA on a Prusa XL',
-        label: 'Printing a frame from the Case Maker',
-      },
     ],
-    link: { label: 'Photos guide', href: '/guide/photos' },
   },
   {
-    title: 'Calendars and dashboards',
-    body: (
-      <>
-        Rich screens that stay easy to read: a month of the family calendar, a whole page of weather, your
-        Garmin day, a remote for Home Assistant or Homey. Over 150 scenes wait in the store, each yours to
-        change.
-      </>
-    ),
+    title: 'Calendars & dashboards',
+    body: 'The family calendar, the weather, your Garmin day or your smart home, easy to read across the room.',
+    runsOn: ['ESP32', 'Pi', 'Android'],
+    link: { label: 'Scene store', href: links.sceneStore },
     slides: [
       { src: '/images/scenes/samples/calendar-month.jpg', alt: 'The Calendar scene: a month of events in color', label: 'Calendar', fit: 'contain' },
       { src: '/images/scenes/samples/mega-weather.jpg', alt: 'The Mega weather scene: now, 48 hours, ten days, the sun, moon, wind and air', label: 'Mega weather', fit: 'contain' },
       { src: '/images/scenes/samples/garmin.jpg', alt: 'The Garmin scene: Body Battery, steps, sleep and stress from Garmin Connect', label: 'Garmin', fit: 'contain' },
       { src: '/images/scenes/samples/home-assistant-remote.jpg', alt: 'The Home Assistant remote: lights, heating, music and sensors as cards', label: 'Home Assistant', fit: 'contain' },
-      { src: '/images/scenes/samples/homey-remote.jpg', alt: 'The Homey remote: lights, thermostat and blinds as cards', label: 'Homey', fit: 'contain' },
-      { placeholder: 'One of these dashboards (Calendar or Mega weather) on a real frame on a wall', label: 'On the wall' },
+      {
+        src: '/images/home/frame-by-the-door.jpg',
+        alt: "An e-ink frame in a white case above a light switch, showing which windows are open and the week's weather",
+        label: 'Windows and weather by the door',
+        fit: 'contain',
+      },
     ],
-    link: { label: 'Browse the scene store', href: links.sceneStore },
   },
   {
-    title: 'Apps you can touch',
-    body: (
-      <>
-        Forms, lists, sliders and terminals that answer a tap in under a tenth of a second on an LCD. Type on the
-        screen&apos;s keyboard, turn a knob, press the keys, or connect a keyboard and mouse (Bluetooth, or USB
-        on a Pi). Write your own app in JSX, or ask the AI for one.
-      </>
-    ),
+    title: 'Handhelds & readers',
+    body: 'Pocket boards with keys and a battery, running real apps: ePub and PDF readers, a thermostat, a voice assistant.',
+    runsOn: ['ESP32'],
+    link: { label: 'ESP32 guide', href: '/guide/esp32' },
+    slides: [
+      {
+        src: '/images/devices/seeed-reterminal-sticky.jpg',
+        alt: 'A hand holding the Seeed reTerminal Sticky, listening for a voice request',
+        label: 'reTerminal Sticky',
+        position: '60% 50%',
+      },
+      { src: '/images/scenes/samples/books.jpg', alt: 'A page of Pride and Prejudice in the Books scene, with a passage highlighted', label: 'Books, an ePub reader', fit: 'contain' },
+      { src: '/images/scenes/samples/pdf-viewer.jpg', alt: 'The PDF viewer scene showing a magazine page', label: 'PDF viewer', fit: 'contain' },
+      { src: '/images/scenes/samples/tado-thermostat.jpg', alt: 'The tado° thermostat scene: a dial with the room temperature and its target', label: 'tado° thermostat', fit: 'contain' },
+      { placeholder: 'The XTEINK X4 Pro and the ESP-Mosaico in a hand, reading a book or turning the thermostat', label: 'X4 Pro and ESP-Mosaico' },
+    ],
+  },
+  {
+    title: 'Touch apps',
+    body: 'Forms, lists and sliders that answer a tap in a tenth of a second, with an on-screen keyboard or a real one.',
+    runsOn: ['ESP32', 'Pi', 'Android'],
+    link: { label: 'JSX guide', href: '/guide/apps#jsx-uis' },
     slides: [
       {
         src: '/images/photos/sensecap-form-showcase.jpg',
@@ -100,131 +101,72 @@ const useCases: {
       {
         src: '/images/photos/sticky-todo.jpg',
         video: '/videos/sticky-todo.mp4',
-        alt: 'Typing a new item into a to-do list on the reTerminal Sticky with its on-screen keyboard',
-        label: 'To-do on a reTerminal Sticky',
+        alt: 'Typing a new item into a shared to-do list on the reTerminal Sticky with its on-screen keyboard',
+        label: 'A shared to-do list',
       },
       { src: '/images/scenes/samples/terminal-app.jpg', alt: "The Terminal scene: the frame's console commands on its screen", label: 'Terminal', fit: 'contain' },
-      { src: '/images/scenes/samples/kitchen-sink.jpg', alt: 'The Kitchen sink scene: switches, a slider and a counter', label: 'Kitchen sink', fit: 'contain' },
       { src: '/images/scenes/samples/code-editor.jpg', alt: "The Code editor scene: a scene's files in a VS Code style workbench", label: 'Code editor', fit: 'contain' },
       { placeholder: 'A keyboard and mouse driving a frame: the Code editor or the Terminal on a Pi or a Sticky', label: 'Keyboard and mouse' },
     ],
-    link: { label: 'JSX interfaces guide', href: '/guide/apps#jsx-uis' },
-  },
-  {
-    title: 'Handhelds',
-    body: (
-      <>
-        Pocket boards with keys, touch, a battery and sensors, like the{' '}
-        <TextLink href="/devices/seeed-reterminal-sticky">reTerminal Sticky</TextLink>, the{' '}
-        <TextLink href="/devices/xteink-x4-pro">XTEINK X4 Pro</TextLink> and the{' '}
-        <TextLink href="/devices/espressif-esp-mosaico">ESP-Mosaico</TextLink>, running real apps: ePub and PDF
-        readers with free books from Project Gutenberg, the tado° thermostat, a marble maze you tilt, or the AI
-        when you hold a key and talk.
-      </>
-    ),
-    slides: [
-      {
-        src: '/images/devices/seeed-reterminal-sticky.jpg',
-        alt: 'A hand holding the Seeed reTerminal Sticky, listening for a voice request',
-        label: 'reTerminal Sticky',
-        position: '60% 50%',
-      },
-      { src: '/images/scenes/samples/books.jpg', alt: 'A page of Pride and Prejudice in the Books scene, with a passage highlighted', label: 'Books, an ePub reader', fit: 'contain' },
-      { src: '/images/scenes/samples/tado-thermostat.jpg', alt: 'The tado° thermostat scene: a dial with the room temperature and its target', label: 'tado° thermostat', fit: 'contain' },
-      { src: '/images/scenes/samples/pdf-viewer.jpg', alt: 'The PDF viewer scene showing a magazine page', label: 'PDF viewer', fit: 'contain' },
-      { placeholder: 'The XTEINK X4 Pro in a hand, reading a book in Books', label: 'XTEINK X4 Pro' },
-      { placeholder: "The ESP-Mosaico's 2.16\" AMOLED in a hand, showing the tado° thermostat or a game", label: 'ESP-Mosaico' },
-    ],
-    link: { label: 'ESP32 guide', href: '/guide/esp32' },
-  },
-  {
-    title: 'Video',
-    body: (
-      <>
-        On a Raspberry Pi or another Linux machine (not an ESP32), a frame plays video: a folder of clips on a
-        loop, your Plex or Jellyfin library like a living room app, a wall of cameras, old films. On{' '}
-        <TextLink href="/devices/framebuffer-hdmi">HDMI</TextLink> it draws up to 60 frames a second.
-      </>
-    ),
-    slides: [
-      { src: '/images/scenes/samples/video-player.jpg', alt: 'The Video player scene playing a fractal video, with its controls', label: 'Video player', fit: 'contain' },
-      { src: '/images/scenes/samples/plex.jpg', alt: "The Plex scene: continue watching and recently added from a Plex server", label: 'Plex', fit: 'contain' },
-      { src: '/images/scenes/samples/jellyfin.jpg', alt: 'The Jellyfin scene: continue watching and next up from a Jellyfin server', label: 'Jellyfin', fit: 'contain' },
-      { src: '/images/scenes/samples/camera-wall.jpg', alt: 'The Camera wall scene: four video feeds side by side', label: 'Camera wall', fit: 'contain' },
-      {
-        src: '/images/photos/hdmi-framebuffer.jpg',
-        alt: 'A portable HDMI monitor showing the FrameOS welcome screen from a Raspberry Pi',
-        label: 'A Pi Zero 2 W on a 1080p monitor',
-      },
-      { placeholder: 'A TV or monitor on a wall playing a film from Plex or Jellyfin through a Pi', label: 'On a TV' },
-    ],
-    link: { label: 'Video guide', href: '/guide/scenes#video' },
   },
   {
     title: 'Music',
-    body: (
-      <>
-        Control what plays: Spotify on any of your speakers, or the media players in Home Assistant. On a Pi
-        with a speaker the frame plays too: internet radio from tens of thousands of stations, and your own
-        MP3, FLAC and playlists in a late-90s style player.
-      </>
-    ),
+    body: 'A remote for Spotify and Home Assistant speakers, or internet radio and your own music on a Pi.',
+    runsOn: ['ESP32', 'Pi'],
+    link: { label: 'Audio scenes', href: `${links.sceneStore}/?category=audio` },
     slides: [
-      { src: '/images/scenes/samples/spotify-remote.jpg', alt: "The Spotify remote: the track playing, its cover and the controls", label: 'Spotify remote', fit: 'contain' },
+      { src: '/images/scenes/samples/spotify-remote.jpg', alt: 'The Spotify remote: the track playing, its cover and the controls', label: 'Spotify remote', fit: 'contain' },
       { src: '/images/scenes/samples/internet-radio.jpg', alt: 'The Internet radio scene playing a jazz station, with its levels', label: 'Internet radio', fit: 'contain' },
       { src: '/images/scenes/samples/mixtape.jpg', alt: 'The Mixtape scene: a skinned music player with an equalizer and a playlist', label: 'Mixtape', fit: 'contain' },
       { placeholder: 'A frame next to a speaker in the kitchen, showing the Spotify remote or the Internet radio', label: 'By the speaker' },
     ],
   },
   {
-    title: 'A full desktop',
-    body: (
-      <>
-        Windows 98, macOS, BeOS, NeXTSTEP, OS/2 Warp or Omarchy around your scenes, each scene in a window of
-        its own. On a Pi, on an ESP32&apos;s touch screen, or{' '}
-        <TextLink href={links.playground}>in your browser</TextLink>, with a mouse and keyboard where you have
-        them.
-      </>
-    ),
+    title: 'Video',
+    body: 'A folder of clips, your Plex or Jellyfin library, or a wall of cameras, at up to 60 fps on HDMI.',
+    runsOn: ['Pi', 'Linux'],
+    link: { label: 'Video guide', href: '/guide/scenes#video' },
+    slides: [
+      { src: '/images/scenes/samples/video-player.jpg', alt: 'The Video player scene playing a fractal video, with its controls', label: 'Video player', fit: 'contain' },
+      { src: '/images/scenes/samples/plex.jpg', alt: 'The Plex scene: continue watching and recently added from a Plex server', label: 'Plex', fit: 'contain' },
+      { src: '/images/scenes/samples/jellyfin.jpg', alt: 'The Jellyfin scene: continue watching and next up from a Jellyfin server', label: 'Jellyfin', fit: 'contain' },
+      { src: '/images/scenes/samples/camera-wall.jpg', alt: 'The Camera wall scene: four video feeds side by side', label: 'Camera wall', fit: 'contain' },
+      { placeholder: 'A TV or monitor on a wall playing a film from Plex or Jellyfin through a Pi', label: 'On a TV' },
+    ],
+  },
+  {
+    title: 'Desktops',
+    body: 'Windows 98, macOS, BeOS and more desktops that put your scenes in windows, with a mouse and keyboard.',
+    runsOn: ['ESP32', 'Pi', 'Browser'],
+    link: { label: 'Desktops guide', href: '/guide/scenes#windows' },
     slides: [
       { src: '/images/scenes/samples/windows-98.jpg', alt: 'The Windows 98 desktop with three scenes in windows and a taskbar', label: 'Windows 98', fit: 'contain' },
       { src: '/images/scenes/samples/macos.jpg', alt: 'The macOS desktop with a clock scene and a Dock', label: 'macOS', fit: 'contain' },
       { src: '/images/scenes/samples/omarchy.jpg', alt: 'The Omarchy desktop with scenes tiled side by side', label: 'Omarchy', fit: 'contain' },
       { placeholder: 'A desktop on a real screen, a touch LCD or an HDMI monitor, with a keyboard and mouse', label: 'On a real screen' },
     ],
-    link: { label: 'Desktops guide', href: '/guide/scenes#windows' },
   },
   {
-    title: 'Shops and signage',
-    body: (
-      <>
-        Menus, prices, opening hours and offers, switched by a schedule that runs on the frame itself. Battery
-        e-paper hangs where there&apos;s no cable, HDMI screens play video, and Samsung&apos;s 32&quot; EMDX
-        displays work without a VXT subscription.
-      </>
-    ),
+    title: 'Signage',
+    body: 'Menus, prices and opening hours on a schedule, from battery e-paper by a door to a 32" Samsung display.',
+    runsOn: ['ESP32', 'Pi'],
+    link: { label: 'Samsung EMDX', href: '/devices/samsung-emdx' },
     slides: [
       { placeholder: 'A menu or a price board in a café, on e-paper', label: 'Café menu' },
       { placeholder: 'The Samsung EM32DX in a shop window, showing an offer', label: 'Shop window' },
       { placeholder: 'Opening hours or a notice on a small battery frame by a door', label: 'By the door' },
     ],
-    link: { label: 'Samsung EMDX guide', href: '/devices/samsung-emdx' },
   },
   {
     title: 'Fleets',
-    body: (
-      <>
-        Manage many frames from FrameOS Cloud or your own backend: push scenes, set schedules, update every
-        frame&apos;s firmware with one click, and follow each one&apos;s progress, logs and battery. Script it
-        with the API, or let an AI agent do it over MCP.
-      </>
-    ),
+    body: "Push scenes and schedules, update every frame's firmware at once, or script it all with the API and MCP.",
+    runsOn: ['Cloud', 'Backend'],
+    link: { label: 'Cloud guide', href: '/guide/cloud' },
     slides: [
-      { placeholder: "FrameOS Cloud's Frames page: many frames with their previews, progress and battery", label: 'The frames page' },
+      { src: '/images/blog/cloud-frames.jpg', alt: 'The frames page of FrameOS Cloud: each frame with its scenes and what it shows', label: 'FrameOS Cloud', fit: 'contain' },
       { placeholder: 'A firmware update going out to every frame with Update all', label: 'Update all' },
       { placeholder: 'An AI agent, like Claude Code, managing frames over the MCP server', label: 'MCP' },
     ],
-    link: { label: 'FrameOS Cloud guide', href: '/guide/cloud' },
   },
 ];
 
@@ -514,12 +456,19 @@ export default function HomePage() {
               <CardSlideshow slides={useCase.slides} delay={(i % 3) * 1500 + Math.floor(i / 3) * 500} className="border-b" />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-semibold">{useCase.title}</h3>
-                <p className="mt-2 text-sm text-fd-muted-foreground">{useCase.body}</p>
-                {useCase.link ? (
-                  <TextLink href={useCase.link.href} className="mt-auto self-start pt-4 text-sm font-medium">
+                <p className="mt-1.5 text-sm text-fd-muted-foreground">{useCase.body}</p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-4">
+                  <TextLink href={useCase.link.href} className="text-sm font-medium">
                     {useCase.link.label} →
                   </TextLink>
-                ) : null}
+                  <ul className="flex flex-wrap gap-1.5" aria-label="Runs on">
+                    {useCase.runsOn.map((where) => (
+                      <li key={where} className="rounded-full border px-2 py-0.5 text-xs text-fd-muted-foreground">
+                        {where}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           ))}
