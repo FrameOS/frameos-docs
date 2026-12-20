@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Code, ExternalLink, Mic, Palette, Play, Plug, Sparkles } from 'lucide-react';
+import { ExternalLink, Mic, Play, Plug, Sparkles } from 'lucide-react';
 import { InstallPathChooser } from '@/components/install-path-chooser';
 import { CardSlideshow, type CardSlide } from '@/components/card-slideshow';
 import { TextLink } from '@/components/text-link';
@@ -479,8 +479,9 @@ export default function HomePage() {
             <br className="hidden md:inline" /> You write its apps in{' '}
             <TextLink href="/guide/apps#jsx-uis">JSX and Tailwind</TextLink>, and they run natively on{' '}
             <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink>.
-            <br className="hidden md:inline" /> You can think of it as{' '}
-            <span className="font-medium text-fd-foreground">React Native for microcontrollers</span>.
+            <br className="hidden md:inline" /> Frames run standalone, or you manage a fleet of them from a{' '}
+            <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
+            <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>.
           </p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -499,30 +500,7 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-16 flex max-w-4xl flex-col items-center gap-6 text-center">
-          <p className="text-balance text-lg text-fd-muted-foreground">
-            You build every one of them with web tech: a <code>.tsx</code> file with Tailwind classes.
-          </p>
-          <ul className="grid w-full gap-3 text-left text-sm sm:grid-cols-3">
-            {[
-              { icon: Code, title: 'Easy', body: 'If you can make a web page, you can make a scene, and preview it live as you type.' },
-              { icon: Palette, title: 'Beautiful', body: 'Real layout, fonts, gradients and SVG, with the colors fitted to each panel.' },
-              { icon: Sparkles, title: 'AI-assisted', body: 'Describe a scene, and the AI writes it, renders it and checks how it looks.' },
-            ].map((point) => (
-              <li key={point.title} className="rounded-xl border bg-fd-card p-4">
-                <p className="flex items-center gap-2 font-semibold">
-                  <point.icon className="size-4 shrink-0 text-fd-primary" aria-hidden="true" />
-                  {point.title}
-                </p>
-                <p className="mt-1 text-fd-muted-foreground">{point.body}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="max-w-2xl text-balance text-fd-muted-foreground">
-            Each frame runs on its own, or you manage it from a control plane: a{' '}
-            <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
-            <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>. It moves between them without reflashing.
-          </p>
+        <div className="mx-auto mt-12 flex max-w-4xl flex-col items-center gap-6 text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/guide"
@@ -552,7 +530,7 @@ export default function HomePage() {
       <section className="border-t bg-fd-card/50">
         <div className="mx-auto w-full max-w-6xl px-6 py-20">
           <SectionTitle
-            kicker="JSX + Tailwind on a microcontroller"
+            kicker="It's like React Native for microcontrollers"
             title="Written like a web app. Running on an ESP32."
             sub={
               <>
