@@ -464,7 +464,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default function HomePage() {
   return (
     <main className="flex flex-col">
-      {/* What it is, in two lines, and straight under it what you can do with it */}
+      {/* What it is, in three lines and two buttons, and straight under it what you can do with it */}
       <section className="mx-auto w-full max-w-6xl px-6 pb-20 pt-12 md:pt-16">
         <div className="text-center">
           <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
@@ -484,23 +484,7 @@ export default function HomePage() {
             <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>.
           </p>
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {useCases.map((useCase, i) => (
-            <div key={useCase.title} className="flex flex-col overflow-hidden rounded-xl border bg-fd-card">
-              <CardSlideshow slides={useCase.slides} delay={(i % 3) * 1500 + Math.floor(i / 3) * 500} className="border-b" />
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-semibold">{useCase.title}</h3>
-                <p className="mt-2 text-sm text-fd-muted-foreground">{useCase.body}</p>
-                {useCase.link ? (
-                  <TextLink href={useCase.link.href} className="mt-auto self-start pt-4 text-sm font-medium">
-                    {useCase.link.label} →
-                  </TextLink>
-                ) : null}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mx-auto mt-12 flex max-w-4xl flex-col items-center gap-6 text-center">
+        <div className="mt-8 flex flex-col items-center gap-4 text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/guide"
@@ -524,13 +508,29 @@ export default function HomePage() {
             (AGPL-3.0) · Works offline · Cloud optional · Yours forever
           </p>
         </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {useCases.map((useCase, i) => (
+            <div key={useCase.title} className="flex flex-col overflow-hidden rounded-xl border bg-fd-card">
+              <CardSlideshow slides={useCase.slides} delay={(i % 3) * 1500 + Math.floor(i / 3) * 500} className="border-b" />
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-semibold">{useCase.title}</h3>
+                <p className="mt-2 text-sm text-fd-muted-foreground">{useCase.body}</p>
+                {useCase.link ? (
+                  <TextLink href={useCase.link.href} className="mt-auto self-start pt-4 text-sm font-medium">
+                    {useCase.link.label} →
+                  </TextLink>
+                ) : null}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* JSX + Tailwind on an ESP32 */}
       <section className="border-t bg-fd-card/50">
         <div className="mx-auto w-full max-w-6xl px-6 py-20">
           <SectionTitle
-            kicker="It's like React Native for microcontrollers"
+            kicker="It's basically React Native for microcontrollers"
             title="Written like a web app. Running on an ESP32."
             sub={
               <>
