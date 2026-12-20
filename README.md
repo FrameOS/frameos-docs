@@ -24,8 +24,8 @@ list of tested panels) must agree: `npm run check:devices`, which runs before ev
 when a 🟢 / 🟡 / ⚪ next to a device link says otherwise. Change the frontmatter first, then the
 text.
 
-The landing page is `app/(home)/page.tsx` - the photo slideshow, app-tour slides, and feature
-cards are plain data arrays at the top of that file.
+The landing page is `app/(home)/page.tsx` - the photo slideshow, the use-case cards (`useCases`,
+`moreUseCases`), app-tour slides, and feature cards are plain data arrays at the top of that file.
 
 ## Development
 
