@@ -468,7 +468,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-6xl px-6 pb-20 pt-12 md:pt-16">
         <div className="text-center">
           <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
-            One small OS for every kind of screen
+            The operating system for smart frames
           </h1>
           <p className="mx-auto mt-4 max-w-4xl text-balance text-lg text-fd-muted-foreground">
             FrameOS is one binary for the <TextLink href="/guide/esp32">ESP32</TextLink>,{' '}
