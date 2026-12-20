@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Camera } from 'lucide-react';
+import { Camera, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 /** One picture in a use-case card: a photo or a scene's screenshot, or a placeholder that says
@@ -43,6 +43,7 @@ export function CardSlideshow({
   }, []);
 
   const current = slides[index];
+  const go = (step: number) => setIndex((i) => (i + step + slides.length) % slides.length);
   const playsVideo = 'video' in current && Boolean(current.video) && !still;
 
   // A video slide moves on when its clip ends; anything else after the interval.
@@ -143,6 +144,29 @@ export function CardSlideshow({
           </span>
         ) : null}
       </div>
+      {/* Previous and next show while the pointer is over the picture, on keyboard focus, and always
+          where there is no hover (a phone). */}
+      {slides.length > 1
+        ? ([
+            { step: -1, label: 'Previous picture', Icon: ChevronLeft, side: 'left-2' },
+            { step: 1, label: 'Next picture', Icon: ChevronRight, side: 'right-2' },
+          ] as const).map(({ step, label, Icon, side }) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              onClick={() => go(step)}
+              className={cn(
+                'absolute top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full',
+                'bg-black/45 text-white opacity-0 backdrop-blur-sm transition-opacity hover:bg-black/70',
+                'focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100',
+                side,
+              )}
+            >
+              <Icon className="size-5" aria-hidden="true" />
+            </button>
+          ))
+        : null}
     </div>
   );
 }
