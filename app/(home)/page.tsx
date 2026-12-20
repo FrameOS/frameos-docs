@@ -470,12 +470,17 @@ export default function HomePage() {
           <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
             The operating system for smart frames
           </h1>
-          <p className="mx-auto mt-4 max-w-4xl text-balance text-lg text-fd-muted-foreground">
-            FrameOS is one binary for the <TextLink href="/guide/esp32">ESP32</TextLink>,{' '}
+          {/* One sentence a line where there is room for it. */}
+          <p className="mx-auto mt-4 max-w-5xl text-balance text-lg text-fd-muted-foreground">
+            FrameOS runs on the <TextLink href="/guide/esp32">ESP32</TextLink>,{' '}
             <TextLink href="/guide/raspberry">Raspberry Pi</TextLink> and Linux,{' '}
-            <TextLink href="/guide/android">Android</TextLink> and{' '}
-            <TextLink href={links.playground}>the browser</TextLink>. It runs JavaScript apps natively on{' '}
-            <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink> of every size.
+            <TextLink href="/guide/android">Android</TextLink>, and{' '}
+            <TextLink href={links.playground}>in the browser</TextLink> via WASM.
+            <br className="hidden md:inline" /> You write its apps in{' '}
+            <TextLink href="/guide/apps#jsx-uis">JSX and Tailwind</TextLink>, and they run natively on{' '}
+            <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink>.
+            <br className="hidden md:inline" /> You can think of it as{' '}
+            <span className="font-medium text-fd-foreground">React Native for microcontrollers</span>.
           </p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

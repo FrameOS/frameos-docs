@@ -1,6 +1,6 @@
 export const appName = 'FrameOS';
 export const appDescription =
-  'The operating system for smart frames: a single binary for the ESP32, Raspberry Pi and Linux, Android and the browser, driving e-ink, LCD, AMOLED and HDMI displays. Scenes are JSX and Tailwind, rendered on the device.';
+  'The operating system for smart frames. It runs on the ESP32, Raspberry Pi and Linux, Android, and in the browser via WASM, with apps in JSX and Tailwind that run natively on e-ink, LCD, AMOLED and HDMI screens: React Native for microcontrollers.';
 export const docsRoute = '/';
 export const docsContentRoute = '/llms.mdx/docs';
 
