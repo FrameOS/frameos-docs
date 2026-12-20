@@ -472,14 +472,14 @@ export default function HomePage() {
           </h1>
           {/* One sentence a line where there is room for it. */}
           <p className="mx-auto mt-4 max-w-5xl text-balance text-lg text-fd-muted-foreground">
-            FrameOS runs on the <TextLink href="/guide/esp32">ESP32</TextLink>,{' '}
-            <TextLink href="/guide/raspberry">Raspberry Pi</TextLink> and Linux,{' '}
+            FrameOS runs on the <TextLink href="/guide/esp32">ESP32</TextLink>, on Linux and the{' '}
+            <TextLink href="/guide/raspberry">Raspberry Pi</TextLink>, on{' '}
             <TextLink href="/guide/android">Android</TextLink>, and{' '}
             <TextLink href={links.playground}>in the browser</TextLink> via WASM.
             <br className="hidden md:inline" /> You write its apps in{' '}
             <TextLink href="/guide/apps#jsx-uis">JSX and Tailwind</TextLink>, and they run natively on{' '}
             <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink>.
-            <br className="hidden md:inline" /> Frames run standalone, or you manage a fleet of them from a{' '}
+            <br className="hidden md:inline" /> Frames run standalone, and you can manage a fleet of them from a{' '}
             <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
             <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>.
           </p>

@@ -1,6 +1,6 @@
 export const appName = 'FrameOS';
 export const appDescription =
-  'The operating system for smart frames. It runs on the ESP32, Raspberry Pi and Linux, Android, and in the browser via WASM, with apps in JSX and Tailwind that run natively on e-ink, LCD, AMOLED and HDMI screens. Frames run standalone, or as a fleet managed from a self-hosted backend or FrameOS Cloud.';
+  'The operating system for smart frames. It runs on the ESP32, on Linux and the Raspberry Pi, on Android, and in the browser via WASM, with apps in JSX and Tailwind that run natively on e-ink, LCD, AMOLED and HDMI screens. Frames run standalone, and you can manage a fleet of them from a self-hosted backend or FrameOS Cloud.';
 export const docsRoute = '/';
 export const docsContentRoute = '/llms.mdx/docs';
 
