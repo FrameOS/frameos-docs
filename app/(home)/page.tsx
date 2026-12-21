@@ -548,8 +548,8 @@ export default function HomePage() {
             <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
             <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>.
             {/* The footnote to "You*" starts a line at every width. */}
-            <br /> * Or your AI agent does, <TextLink href="/guide/scene-store#ai">in the control plane</TextLink> or over{' '}
-            <TextLink href="/guide/cloud#developer">MCP</TextLink>. Agents love writing this kind of code.
+            <br /> * Or your AI agent does, either over <TextLink href="/guide/cloud#developer">MCP</TextLink> or{' '}
+            <TextLink href="/guide/scene-store#ai">in the control plane</TextLink> directly. LLMs love this stuff.
           </p>
         </div>
         <div className="mt-8 flex flex-col items-center gap-4 text-center">
