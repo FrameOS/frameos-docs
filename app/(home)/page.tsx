@@ -10,26 +10,23 @@ import { LiveSceneEmbed, type EmbedScene } from '@/components/live-scene-embed';
 import { CompareGallery, type ComparePhoto } from '@/components/compare-gallery';
 import { links } from '@/lib/shared';
 
-// "What can you do with it?", under the hero. Each card's pictures rotate: a photo or a scene's
-// screenshot (`fit: 'contain'` shows a screen whole), or a placeholder that says what should be
-// pictured there. Swap a placeholder for `{ src, alt, label }` once the picture exists.
-// What you can do with FrameOS: one card each, home uses first. A card is a sentence, the pictures that
-// show it (a frame in a room first, then the scenes), where it runs, and one link. A picture marked
-// `mockup` is made by AI (scripts/homepage-mockups) to show what the photo should be: replace it with
-// a real one and drop the mark. A `placeholder` says what to photograph where there is no picture yet.
+// "What can you do with it?", under the hero: one card each, home uses first. A card is a sentence,
+// the pictures that show it (a frame in a room first, then the scenes; `fit: 'contain'` shows a
+// screenshot whole, as a screen), one link, and a `note` where it runs only somewhere ("Linux only").
+// A picture marked `mockup` is made by AI (scripts/homepage-mockups) to show what the photo should
+// be: replace it with a real one and drop the mark. A `placeholder` says what to photograph.
 const MOCKUPS = '/images/home/mockups';
 const SAMPLES = '/images/scenes/samples';
 const useCases: {
   title: string;
   body: string;
-  runsOn: string[];
+  note?: string;
   link: { label: string; href: string };
   slides: CardSlide[];
 }[] = [
   {
     title: 'Picture frames',
     body: 'Photos and art on color e-ink that looks like a print, from a 4" desk frame to a 31.5" poster.',
-    runsOn: ['ESP32', 'Pi', 'Android'],
     link: { label: 'Photos guide', href: '/guide/photos' },
     slides: [
       {
@@ -38,10 +35,9 @@ const useCases: {
         label: '13.3" Spectra 6 in a printed frame',
       },
       {
-        src: `${MOCKUPS}/em32dx-living-room.jpg`,
-        alt: 'A 31.5 inch color e-paper poster on a living room wall above a sideboard, showing a coastal landscape painting',
+        src: '/images/home/em32dx-living-room.jpg',
+        alt: 'A 31.5 inch Samsung color e-paper display on a living room wall by a floor lamp, showing a photo of a man on a cliff by the sea',
         label: '31.5" Samsung EM32DX',
-        mockup: true,
       },
       {
         src: `${MOCKUPS}/frames-small-and-large.jpg`,
@@ -64,19 +60,18 @@ const useCases: {
   {
     title: 'Calendars & dashboards',
     body: 'The family calendar, the weather, your Garmin day or your smart home, easy to read across the room.',
-    runsOn: ['ESP32', 'Pi', 'Android'],
     link: { label: 'Scene store', href: links.sceneStore },
     slides: [
+      {
+        src: '/images/photos/kitchen-mega-weather.jpg',
+        video: '/videos/kitchen-mega-weather.mp4',
+        alt: 'Mega weather coming in on a color e-ink frame on a kitchen wall, then a closer look at the forecast',
+        label: 'Mega weather in the kitchen',
+      },
       {
         src: `${MOCKUPS}/calendar-kitchen.jpg`,
         alt: 'A 13.3 inch color e-paper frame on a kitchen wall showing the Calendar scene: a month of family events',
         label: 'Calendar in the kitchen',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/weather-hallway.jpg`,
-        alt: 'A portrait e-paper frame by the coat hooks in a hallway, showing the Mega weather scene',
-        label: 'Mega weather by the door',
         mockup: true,
       },
       {
@@ -102,7 +97,7 @@ const useCases: {
   {
     title: 'Handhelds & readers',
     body: 'Pocket boards with keys and a battery, running real apps: ePub and PDF readers, a thermostat, a voice assistant.',
-    runsOn: ['ESP32'],
+    note: 'On ESP32 boards',
     link: { label: 'ESP32 guide', href: '/guide/esp32' },
     slides: [
       {
@@ -129,7 +124,6 @@ const useCases: {
   {
     title: 'Touch apps',
     body: 'Forms, lists and sliders that answer a tap in a tenth of a second, with an on-screen keyboard or a real one.',
-    runsOn: ['ESP32', 'Pi', 'Android'],
     link: { label: 'JSX guide', href: '/guide/apps#jsx-uis' },
     slides: [
       {
@@ -145,6 +139,12 @@ const useCases: {
         label: 'A shared to-do list',
       },
       {
+        src: '/images/photos/sensecap-smart-home.jpg',
+        video: '/videos/sensecap-smart-home.mp4',
+        alt: 'Tapping the tiles of the Smart home demo on a Seeed SenseCAP Indicator, each switching at once',
+        label: 'Smart home demo on a SenseCAP Indicator',
+      },
+      {
         src: `${MOCKUPS}/keyboard-code-editor.jpg`,
         alt: 'Typing on a keyboard in front of a touch screen and a Raspberry Pi, showing the Code editor scene',
         label: 'Code editor with a keyboard and mouse',
@@ -156,7 +156,6 @@ const useCases: {
   {
     title: 'Music',
     body: 'A remote for Spotify and Home Assistant speakers, or internet radio and your own music on a Pi.',
-    runsOn: ['ESP32', 'Pi'],
     link: { label: 'Audio scenes', href: `${links.sceneStore}/?category=audio` },
     slides: [
       {
@@ -177,9 +176,15 @@ const useCases: {
   {
     title: 'Video',
     body: 'A folder of clips, your Plex or Jellyfin library, or a wall of cameras, at up to 60 fps on HDMI.',
-    runsOn: ['Pi', 'Linux'],
+    note: 'Pi and Linux only',
     link: { label: 'Video guide', href: '/guide/scenes#video' },
     slides: [
+      {
+        src: '/images/photos/pi-archive-films.jpg',
+        video: '/videos/pi-archive-films.mp4',
+        alt: 'A silent film playing in the Archive films scene on a small square screen driven by a Raspberry Pi',
+        label: 'Archive films on a Pi',
+      },
       {
         src: `${MOCKUPS}/jellyfin-tv.jpg`,
         alt: 'A TV on a living room wall showing the Jellyfin scene, a Raspberry Pi on the console below',
@@ -199,7 +204,7 @@ const useCases: {
   {
     title: 'Desktops',
     body: 'Windows 98, macOS, BeOS and more desktops that put your scenes in windows, with a mouse and keyboard.',
-    runsOn: ['ESP32', 'Pi', 'Browser'],
+    note: 'Also in your browser',
     link: { label: 'Desktops guide', href: '/guide/scenes#windows' },
     slides: [
       {
@@ -220,7 +225,6 @@ const useCases: {
   {
     title: 'Signage',
     body: 'Menus, prices and opening hours on a schedule, from battery e-paper by a door to a 32" Samsung display.',
-    runsOn: ['ESP32', 'Pi'],
     link: { label: 'Samsung EMDX', href: '/devices/samsung-emdx' },
     slides: [
       {
@@ -246,7 +250,7 @@ const useCases: {
   {
     title: 'Fleets',
     body: "Push scenes and schedules, update every frame's firmware at once, or script it all with the API and MCP.",
-    runsOn: ['Cloud', 'Backend'],
+    note: 'Cloud or self-hosted',
     link: { label: 'Cloud guide', href: '/guide/cloud' },
     slides: [
       { src: '/images/blog/cloud-frames.jpg', alt: 'The frames page of FrameOS Cloud: each frame with its scenes and what it shows', label: 'FrameOS Cloud', fit: 'contain' },
@@ -557,13 +561,7 @@ export default function HomePage() {
                   <TextLink href={useCase.link.href} className="text-sm font-medium">
                     {useCase.link.label} →
                   </TextLink>
-                  <ul className="flex flex-wrap gap-1.5" aria-label="Runs on">
-                    {useCase.runsOn.map((where) => (
-                      <li key={where} className="rounded-full border px-2 py-0.5 text-xs text-fd-muted-foreground">
-                        {where}
-                      </li>
-                    ))}
-                  </ul>
+                  {useCase.note ? <span className="text-xs text-fd-muted-foreground">{useCase.note}</span> : null}
                 </div>
               </div>
             </div>
