@@ -549,7 +549,8 @@ export default function HomePage() {
             <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>.
             {/* The footnote to "You*" starts a line at every width. */}
             <br /> * Or your AI agent does, either over <TextLink href="/guide/cloud#developer">MCP</TextLink> or{' '}
-            <TextLink href="/guide/scene-store#ai">in the control plane</TextLink> directly. LLMs love this stuff.
+            <TextLink href="/guide/scene-store#ai">in the control plane</TextLink> directly. LLMs love this stuff.{' '}
+            <TextLink href={links.sceneStore}>Browse all scenes</TextLink>
           </p>
         </div>
         <div className="mt-8 flex flex-col items-center gap-4 text-center">
