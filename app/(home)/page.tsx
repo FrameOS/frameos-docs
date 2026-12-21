@@ -14,8 +14,11 @@ import { links } from '@/lib/shared';
 // screenshot (`fit: 'contain'` shows a screen whole), or a placeholder that says what should be
 // pictured there. Swap a placeholder for `{ src, alt, label }` once the picture exists.
 // What you can do with FrameOS: one card each, home uses first. A card is a sentence, the pictures that
-// show it (a landscape photo of a frame in a room first where there is one, then the scenes; a
-// placeholder says what to photograph), where it runs, and one link.
+// show it (a frame in a room first, then the scenes), where it runs, and one link. A picture marked
+// `mockup` is made by AI (scripts/homepage-mockups) to show what the photo should be: replace it with
+// a real one and drop the mark. A `placeholder` says what to photograph where there is no picture yet.
+const MOCKUPS = '/images/home/mockups';
+const SAMPLES = '/images/scenes/samples';
 const useCases: {
   title: string;
   body: string;
@@ -35,6 +38,18 @@ const useCases: {
         label: '13.3" Spectra 6 in a printed frame',
       },
       {
+        src: `${MOCKUPS}/em32dx-living-room.jpg`,
+        alt: 'A 31.5 inch color e-paper poster on a living room wall above a sideboard, showing a coastal landscape painting',
+        label: '31.5" Samsung EM32DX',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/frames-small-and-large.jpg`,
+        alt: 'Three color e-paper frames of 4, 7.3 and 13.3 inches on a shelf, showing a sunset, a mountain lake and a dog',
+        label: 'From 4" to 13.3"',
+        mockup: true,
+      },
+      {
         src: '/images/home/frame-kitchen-wall.jpg',
         alt: 'A white 3D-printed e-ink frame on a kitchen wall, showing a photo of a dish',
         label: 'On the kitchen wall',
@@ -44,10 +59,6 @@ const useCases: {
         alt: 'Two small color e-ink panels showing a flamingo and flying geese, next to a toy coffee cup',
         label: 'Small panels',
       },
-      {
-        placeholder: 'The 31.5" Samsung EM32DX on a wall, showing a painting or a photo, driven by an ESP32-S3 in its USB port',
-        label: '31.5" Samsung EM32DX',
-      },
     ],
   },
   {
@@ -56,10 +67,30 @@ const useCases: {
     runsOn: ['ESP32', 'Pi', 'Android'],
     link: { label: 'Scene store', href: links.sceneStore },
     slides: [
-      { src: '/images/scenes/samples/calendar-month.jpg', alt: 'The Calendar scene: a month of events in color', label: 'Calendar', fit: 'contain' },
-      { src: '/images/scenes/samples/mega-weather.jpg', alt: 'The Mega weather scene: now, 48 hours, ten days, the sun, moon, wind and air', label: 'Mega weather', fit: 'contain' },
-      { src: '/images/scenes/samples/garmin.jpg', alt: 'The Garmin scene: Body Battery, steps, sleep and stress from Garmin Connect', label: 'Garmin', fit: 'contain' },
-      { src: '/images/scenes/samples/home-assistant-remote.jpg', alt: 'The Home Assistant remote: lights, heating, music and sensors as cards', label: 'Home Assistant', fit: 'contain' },
+      {
+        src: `${MOCKUPS}/calendar-kitchen.jpg`,
+        alt: 'A 13.3 inch color e-paper frame on a kitchen wall showing the Calendar scene: a month of family events',
+        label: 'Calendar in the kitchen',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/weather-hallway.jpg`,
+        alt: 'A portrait e-paper frame by the coat hooks in a hallway, showing the Mega weather scene',
+        label: 'Mega weather by the door',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/garmin-desk.jpg`,
+        alt: 'A 7.3 inch e-paper frame on a desk next to running shoes and a watch, showing the Garmin scene',
+        label: 'Garmin on the desk',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/home-assistant-wall.jpg`,
+        alt: 'A square touch screen by a light switch showing the Home Assistant remote, a finger about to tap it',
+        label: 'Home Assistant by the light switch',
+        mockup: true,
+      },
       {
         src: '/images/home/frame-by-the-door.jpg',
         alt: "An e-ink frame in a white case above a light switch, showing which windows are open and the week's weather",
@@ -80,10 +111,19 @@ const useCases: {
         label: 'reTerminal Sticky',
         position: '60% 50%',
       },
-      { src: '/images/scenes/samples/books.jpg', alt: 'A page of Pride and Prejudice in the Books scene, with a passage highlighted', label: 'Books, an ePub reader', fit: 'contain' },
-      { src: '/images/scenes/samples/pdf-viewer.jpg', alt: 'The PDF viewer scene showing a magazine page', label: 'PDF viewer', fit: 'contain' },
-      { src: '/images/scenes/samples/tado-thermostat.jpg', alt: 'The tado° thermostat scene: a dial with the room temperature and its target', label: 'tado° thermostat', fit: 'contain' },
-      { placeholder: 'The XTEINK X4 Pro and the ESP-Mosaico in a hand, reading a book or turning the thermostat', label: 'X4 Pro and ESP-Mosaico' },
+      {
+        src: `${MOCKUPS}/x4pro-reading.jpg`,
+        alt: 'A hand holding a pocket e-reader on a sofa, reading a page of Pride and Prejudice in the Books scene',
+        label: 'XTEINK X4 Pro with Books',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/mosaico-tado.jpg`,
+        alt: 'A hand holding a small board with an AMOLED screen showing the tado° thermostat dial',
+        label: 'ESP-Mosaico with tado°',
+        mockup: true,
+      },
+      { src: `${SAMPLES}/pdf-viewer.jpg`, alt: 'The PDF viewer scene showing a magazine page', label: 'PDF viewer', fit: 'contain' },
     ],
   },
   {
@@ -104,9 +144,13 @@ const useCases: {
         alt: 'Typing a new item into a shared to-do list on the reTerminal Sticky with its on-screen keyboard',
         label: 'A shared to-do list',
       },
-      { src: '/images/scenes/samples/terminal-app.jpg', alt: "The Terminal scene: the frame's console commands on its screen", label: 'Terminal', fit: 'contain' },
-      { src: '/images/scenes/samples/code-editor.jpg', alt: "The Code editor scene: a scene's files in a VS Code style workbench", label: 'Code editor', fit: 'contain' },
-      { placeholder: 'A keyboard and mouse driving a frame: the Code editor or the Terminal on a Pi or a Sticky', label: 'Keyboard and mouse' },
+      {
+        src: `${MOCKUPS}/keyboard-code-editor.jpg`,
+        alt: 'Typing on a keyboard in front of a touch screen and a Raspberry Pi, showing the Code editor scene',
+        label: 'Code editor with a keyboard and mouse',
+        mockup: true,
+      },
+      { src: `${SAMPLES}/terminal-app.jpg`, alt: "The Terminal scene: the frame's console commands on its screen", label: 'Terminal', fit: 'contain' },
     ],
   },
   {
@@ -115,10 +159,19 @@ const useCases: {
     runsOn: ['ESP32', 'Pi'],
     link: { label: 'Audio scenes', href: `${links.sceneStore}/?category=audio` },
     slides: [
-      { src: '/images/scenes/samples/spotify-remote.jpg', alt: 'The Spotify remote: the track playing, its cover and the controls', label: 'Spotify remote', fit: 'contain' },
-      { src: '/images/scenes/samples/internet-radio.jpg', alt: 'The Internet radio scene playing a jazz station, with its levels', label: 'Internet radio', fit: 'contain' },
-      { src: '/images/scenes/samples/mixtape.jpg', alt: 'The Mixtape scene: a skinned music player with an equalizer and a playlist', label: 'Mixtape', fit: 'contain' },
-      { placeholder: 'A frame next to a speaker in the kitchen, showing the Spotify remote or the Internet radio', label: 'By the speaker' },
+      {
+        src: `${MOCKUPS}/spotify-kitchen.jpg`,
+        alt: 'A square touch screen on a kitchen counter next to a speaker, showing the Spotify remote',
+        label: 'Spotify remote by the speaker',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/radio-shelf.jpg`,
+        alt: 'A small screen between two bookshelf speakers and a Raspberry Pi, playing a jazz station in the Internet radio scene',
+        label: 'Internet radio on a Pi',
+        mockup: true,
+      },
+      { src: `${SAMPLES}/mixtape.jpg`, alt: 'The Mixtape scene: a skinned music player with an equalizer and a playlist', label: 'Mixtape', fit: 'contain' },
     ],
   },
   {
@@ -127,11 +180,20 @@ const useCases: {
     runsOn: ['Pi', 'Linux'],
     link: { label: 'Video guide', href: '/guide/scenes#video' },
     slides: [
-      { src: '/images/scenes/samples/video-player.jpg', alt: 'The Video player scene playing a fractal video, with its controls', label: 'Video player', fit: 'contain' },
-      { src: '/images/scenes/samples/plex.jpg', alt: 'The Plex scene: continue watching and recently added from a Plex server', label: 'Plex', fit: 'contain' },
-      { src: '/images/scenes/samples/jellyfin.jpg', alt: 'The Jellyfin scene: continue watching and next up from a Jellyfin server', label: 'Jellyfin', fit: 'contain' },
-      { src: '/images/scenes/samples/camera-wall.jpg', alt: 'The Camera wall scene: four video feeds side by side', label: 'Camera wall', fit: 'contain' },
-      { placeholder: 'A TV or monitor on a wall playing a film from Plex or Jellyfin through a Pi', label: 'On a TV' },
+      {
+        src: `${MOCKUPS}/jellyfin-tv.jpg`,
+        alt: 'A TV on a living room wall showing the Jellyfin scene, a Raspberry Pi on the console below',
+        label: 'Jellyfin on the TV',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/camera-wall-workshop.jpg`,
+        alt: 'A monitor on a pegboard wall in a workshop showing the Camera wall scene',
+        label: 'Camera wall in the workshop',
+        mockup: true,
+      },
+      { src: `${SAMPLES}/video-player.jpg`, alt: 'The Video player scene playing a fractal video, with its controls', label: 'Video player', fit: 'contain' },
+      { src: `${SAMPLES}/plex.jpg`, alt: 'The Plex scene: continue watching and recently added from a Plex server', label: 'Plex', fit: 'contain' },
     ],
   },
   {
@@ -140,10 +202,19 @@ const useCases: {
     runsOn: ['ESP32', 'Pi', 'Browser'],
     link: { label: 'Desktops guide', href: '/guide/scenes#windows' },
     slides: [
-      { src: '/images/scenes/samples/windows-98.jpg', alt: 'The Windows 98 desktop with three scenes in windows and a taskbar', label: 'Windows 98', fit: 'contain' },
-      { src: '/images/scenes/samples/macos.jpg', alt: 'The macOS desktop with a clock scene and a Dock', label: 'macOS', fit: 'contain' },
-      { src: '/images/scenes/samples/omarchy.jpg', alt: 'The Omarchy desktop with scenes tiled side by side', label: 'Omarchy', fit: 'contain' },
-      { placeholder: 'A desktop on a real screen, a touch LCD or an HDMI monitor, with a keyboard and mouse', label: 'On a real screen' },
+      {
+        src: `${MOCKUPS}/windows98-pi.jpg`,
+        alt: 'A small HDMI monitor with a Raspberry Pi, a retro keyboard and a mouse, showing the Windows 98 desktop',
+        label: 'Windows 98 on a Pi',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/macos-touch.jpg`,
+        alt: 'A finger dragging a window on a square touch screen showing the macOS desktop',
+        label: 'macOS on a touch screen',
+        mockup: true,
+      },
+      { src: `${SAMPLES}/omarchy.jpg`, alt: 'The Omarchy desktop with scenes tiled side by side', label: 'Omarchy', fit: 'contain' },
     ],
   },
   {
@@ -152,9 +223,24 @@ const useCases: {
     runsOn: ['ESP32', 'Pi'],
     link: { label: 'Samsung EMDX', href: '/devices/samsung-emdx' },
     slides: [
-      { placeholder: 'A menu or a price board in a café, on e-paper', label: 'Café menu' },
-      { placeholder: 'The Samsung EM32DX in a shop window, showing an offer', label: 'Shop window' },
-      { placeholder: 'Opening hours or a notice on a small battery frame by a door', label: 'By the door' },
+      {
+        src: `${MOCKUPS}/cafe-menu.jpg`,
+        alt: 'A color e-paper display on a café counter beside an espresso machine, showing a coffee menu with prices',
+        label: 'Café menu',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/shop-window.jpg`,
+        alt: 'A 32 inch e-paper poster behind a boutique window, showing a winter sale',
+        label: 'Samsung EM32DX in a shop window',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/opening-hours-door.jpg`,
+        alt: "A small black and white e-paper sign on a bakery's glass door, showing the opening hours",
+        label: 'Opening hours on the door',
+        mockup: true,
+      },
     ],
   },
   {
@@ -164,8 +250,18 @@ const useCases: {
     link: { label: 'Cloud guide', href: '/guide/cloud' },
     slides: [
       { src: '/images/blog/cloud-frames.jpg', alt: 'The frames page of FrameOS Cloud: each frame with its scenes and what it shows', label: 'FrameOS Cloud', fit: 'contain' },
-      { placeholder: 'A firmware update going out to every frame with Update all', label: 'Update all' },
-      { placeholder: 'An AI agent, like Claude Code, managing frames over the MCP server', label: 'MCP' },
+      {
+        src: `${MOCKUPS}/fleet-update.jpg`,
+        alt: 'A workbench with a dozen e-paper frames and touch screens, each showing an update in progress',
+        label: 'Update all',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/agent-desk.jpg`,
+        alt: 'A laptop with an AI agent in a terminal next to three e-paper frames showing a calendar, the weather and a photo',
+        label: 'An AI agent over MCP',
+        mockup: true,
+      },
     ],
   },
 ];

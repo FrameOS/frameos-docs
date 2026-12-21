@@ -17,6 +17,8 @@ export type CardSlide =
       /** 'contain' for a scene's screenshot, shown whole as a screen; photos fill the box. */
       fit?: 'cover' | 'contain';
       position?: string;
+      /** Made by AI to show what the photo should be, until a real one replaces it: marked as such. */
+      mockup?: boolean;
     }
   | { placeholder: string; label?: string };
 
@@ -140,9 +142,19 @@ export function CardSlideshow({
           />
         );
       })}
-      {current.label ? (
-        <span className="pointer-events-none absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
-          {current.label}
+      {current.label || ('mockup' in current && current.mockup) ? (
+        <span className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+          <span className="min-w-0 truncate rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+            {current.label}
+          </span>
+          {'mockup' in current && current.mockup ? (
+            <span
+              title="Made by AI to show the idea, until a real photo replaces it"
+              className="shrink-0 rounded-full bg-white/80 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-700 backdrop-blur-sm"
+            >
+              AI mockup
+            </span>
+          ) : null}
         </span>
       ) : null}
       {slides.length > 1 ? (
