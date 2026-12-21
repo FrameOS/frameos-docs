@@ -223,8 +223,8 @@ const useCases: {
     ],
   },
   {
-    title: 'Signage',
-    body: 'Menus, prices and opening hours on a schedule, from battery e-paper by a door to a 32" Samsung display.',
+    title: 'Commercial',
+    body: 'Menus, room signs and opening hours on battery e-paper, a 32" Samsung poster, or video on a loop from a Pi on any TV.',
     link: { label: 'Samsung EMDX', href: '/devices/samsung-emdx' },
     slides: [
       {
@@ -234,9 +234,21 @@ const useCases: {
         mockup: true,
       },
       {
+        src: `${MOCKUPS}/tv-video-loop.jpg`,
+        alt: 'A TV on a bakery wall playing a video of loaves coming out of an oven, a Raspberry Pi on the wall below it',
+        label: 'Video on a loop from a Pi',
+        mockup: true,
+      },
+      {
         src: `${MOCKUPS}/shop-window.jpg`,
         alt: 'A 32 inch e-paper poster behind a boutique window, showing a winter sale',
         label: 'Samsung EM32DX in a shop window',
+        mockup: true,
+      },
+      {
+        src: `${MOCKUPS}/office-room-signs.jpg`,
+        alt: 'An office corridor of glass meeting rooms, each with a small e-paper sign by its door showing the room and when it is free',
+        label: 'A sign by every meeting room',
         mockup: true,
       },
       {
@@ -248,16 +260,27 @@ const useCases: {
     ],
   },
   {
-    title: 'Fleets',
-    body: "Push scenes and schedules, update every frame's firmware at once, or script it all with the API and MCP.",
+    title: 'Management',
+    body: 'One frame or a fleet, from the web or the iPhone app: push scenes, update every frame at once, script it all with MCP.',
     note: 'Cloud or self-hosted',
     link: { label: 'Cloud guide', href: '/guide/cloud' },
     slides: [
-      { src: '/images/blog/cloud-frames.jpg', alt: 'The frames page of FrameOS Cloud: each frame with its scenes and what it shows', label: 'FrameOS Cloud', fit: 'contain' },
       {
         src: `${MOCKUPS}/fleet-update.jpg`,
         alt: 'A workbench with a dozen e-paper frames and touch screens, each showing an update in progress',
         label: 'Update all',
+        mockup: true,
+      },
+      { src: '/images/blog/cloud-frames.jpg', alt: 'The frames page of FrameOS Cloud: each frame with its scenes and what it shows', label: 'FrameOS Cloud', fit: 'contain' },
+      {
+        src: '/images/home/iphone-app.jpg',
+        alt: 'The FrameOS iPhone app: the list of frames, a frame with its scenes and buttons, and clocks from the scene store',
+        label: 'The iPhone app',
+      },
+      {
+        src: `${MOCKUPS}/self-hosted-server.jpg`,
+        alt: 'A laptop showing the frames page, below a shelf with a small home server and a network switch',
+        label: 'Self-hosted, on your own server',
         mockup: true,
       },
       {
@@ -506,7 +529,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default function HomePage() {
   return (
     <main className="flex flex-col">
-      {/* What it is, in three lines and two buttons, and straight under it what you can do with it */}
+      {/* What it is, in four lines and two buttons, and straight under it what you can do with it */}
       <section className="mx-auto w-full max-w-6xl px-6 pb-20 pt-12 md:pt-16">
         <div className="text-center">
           <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
@@ -518,12 +541,15 @@ export default function HomePage() {
             <TextLink href="/guide/raspberry">Raspberry Pi</TextLink>, on{' '}
             <TextLink href="/guide/android">Android</TextLink>, and{' '}
             <TextLink href={links.playground}>in the browser</TextLink> via WASM.
-            <br className="hidden md:inline" /> You write its apps in{' '}
+            <br className="hidden md:inline" /> You* write its apps in{' '}
             <TextLink href="/guide/apps#jsx-uis">JSX and Tailwind</TextLink>, and they run natively on{' '}
             <TextLink href="/devices">e-ink, LCD, AMOLED and HDMI screens</TextLink>.
             <br className="hidden md:inline" /> Frames run standalone, and you can manage a fleet of them from a{' '}
             <TextLink href="/guide/backend">self-hosted backend</TextLink> or{' '}
             <TextLink href="/guide/cloud">FrameOS Cloud</TextLink>.
+            {/* The footnote to "You*" starts a line at every width. */}
+            <br /> * Or your AI agent does, over <TextLink href="/guide/cloud#developer">MCP</TextLink>: agents love JSX and
+            Tailwind, with React&apos;s useState, useEffect and useContext.
           </p>
         </div>
         <div className="mt-8 flex flex-col items-center gap-4 text-center">

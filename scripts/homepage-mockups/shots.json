@@ -125,5 +125,23 @@
     "id": "agent-desk",
     "card": "Fleets",
     "prompt": "A laptop on a wooden desk shows a terminal-style chat window with an AI assistant that has just installed scenes on frames. Beside the laptop stand three small e-paper frames, showing a month calendar, a weather forecast and a photo of a mountain. Morning light, a coffee mug. No logos."
+  },
+  {
+    "id": "office-room-signs",
+    "card": "Commercial",
+    "prompt": "A bright modern office corridor with glass-walled meeting rooms on one side. Beside each meeting room door hangs a small 7-inch e-paper sign in a slim white case, all alike, each showing the room's name and its bookings in crisp black and red on paper white: the nearest says 'Oslo' in large type and 'Free until 14:00' below, the next 'Lisbon' and 'In use until 11:30'. Further down the corridor more of the same signs. People out of focus in a meeting room. Clean, corporate, Scandinavian design, daylight."
+  },
+  {
+    "id": "self-hosted-server",
+    "card": "Management",
+    "refs": [
+      "public/images/blog/cloud-frames.jpg"
+    ],
+    "prompt": "A tidy home office shelf with a small fanless mini PC server, a network switch with a few blinking lights and neatly bundled ethernet cables. In front, on the desk, an open laptop shows exactly the web page from the reference image, a dashboard of frames with their pictures. Beside the laptop a small color e-paper frame shows a photo of a mountain. Evening desk lamp light."
+  },
+  {
+    "id": "tv-video-loop",
+    "card": "Commercial",
+    "prompt": "A plain 43-inch TV mounted on the wall of a small bakery above the counter, playing a video: a close-up of golden loaves being pulled from a wood-fired oven, slight motion blur of the baker's peel. A tiny Raspberry Pi in a small case is stuck to the wall below the TV, a short HDMI cable going up into it. Bread on wooden shelves, a cash register and a customer out of focus. Warm morning light."
   }
 ]
