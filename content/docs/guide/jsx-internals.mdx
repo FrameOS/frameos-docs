@@ -73,9 +73,13 @@ rarely a reason for `useCallback`.
 
 ## 3. Lay out
 
-A layout engine written for FrameOS reads the class names and works out where everything goes. There
-is no style sheet: `p-4` is read as 16 pixels on the spot. It covers the part of CSS a screen like
-this needs, with the browser's rules, so a layout you know from the web lands in the same place.
+There are no `<style>` tags, no CSS files and no `style` prop. All styling is done with Tailwind class
+names on the elements themselves.
+
+A layout engine written for FrameOS reads those names and works out where everything goes. Tailwind
+itself isn't on the frame, and no CSS is made from the names: `p-4` is read as 16 pixels on the spot.
+The engine covers the part of Tailwind a screen like this needs and follows the browser's rules, so a
+layout you know from the web lands in the same place.
 
 A part of the screen that didn't change keeps its measurements. Text is the expensive part, and a line
 that says the same thing in the same width isn't set again.
