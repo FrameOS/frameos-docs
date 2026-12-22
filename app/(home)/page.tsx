@@ -107,6 +107,12 @@ const useCases: {
         position: '60% 50%',
       },
       {
+        src: '/images/photos/sticky-dvd-logo.jpg',
+        video: '/videos/sticky-dvd-logo.mp4',
+        alt: 'The DVD logo bouncing around the e-paper screen of a reTerminal Sticky lying on a table',
+        label: 'DVD logo bounce on a Sticky',
+      },
+      {
         src: `${MOCKUPS}/x4pro-reading.jpg`,
         alt: 'A hand holding a pocket e-reader on a sofa, reading a page of Pride and Prejudice in the Books scene',
         label: 'XTEINK X4 Pro with Books',
@@ -155,9 +161,15 @@ const useCases: {
   },
   {
     title: 'Music',
-    body: 'A remote for Spotify and Home Assistant speakers, or internet radio and your own music on a Pi.',
+    body: 'A remote for Spotify and Home Assistant speakers, internet radio on your wrist, or your own music on a Pi.',
     link: { label: 'Audio scenes', href: `${links.sceneStore}/?category=audio` },
     slides: [
+      {
+        src: '/images/photos/watch-internet-radio.jpg',
+        video: '/videos/watch-internet-radio.mp4',
+        alt: 'An ESP32 AMOLED watch on a wrist playing the Dance Wave! station in the Internet radio scene, its bars moving to the music',
+        label: 'Internet radio on an ESP32 watch',
+      },
       {
         src: `${MOCKUPS}/spotify-kitchen.jpg`,
         alt: 'A square touch screen on a kitchen counter next to a speaker, showing the Spotify remote',
