@@ -1,0 +1,167 @@
+---
+title: How JSX works
+description: What happens between a tap and the pixels that change, on a frame with no browser.
+---
+
+There's no browser on a frame, no React and no HTML. A chip with 8&nbsp;MB of memory has no room for
+them. What it has is a small JavaScript engine and a renderer written for this one job.
+[Building with JSX](/guide/jsx) is how to use it. You don't need this page for that, but it explains
+why some things are fast and others aren't.
+
+## From a tap to the pixels
+
+<div className="not-prose my-6 grid gap-3 sm:grid-cols-5">
+  <div className="rounded-xl border bg-fd-card p-4">
+    <div className="text-xs font-medium text-fd-muted-foreground">1</div>
+    <div className="font-semibold">Run</div>
+    <div className="mt-1 text-sm text-fd-muted-foreground">The components whose state changed</div>
+  </div>
+  <div className="rounded-xl border bg-fd-card p-4">
+    <div className="text-xs font-medium text-fd-muted-foreground">2</div>
+    <div className="font-semibold">Compare</div>
+    <div className="mt-1 text-sm text-fd-muted-foreground">What they returned with what they returned before</div>
+  </div>
+  <div className="rounded-xl border bg-fd-card p-4">
+    <div className="text-xs font-medium text-fd-muted-foreground">3</div>
+    <div className="font-semibold">Lay out</div>
+    <div className="mt-1 text-sm text-fd-muted-foreground">The parts that are new, from their classes</div>
+  </div>
+  <div className="rounded-xl border bg-fd-card p-4">
+    <div className="text-xs font-medium text-fd-muted-foreground">4</div>
+    <div className="font-semibold">List</div>
+    <div className="mt-1 text-sm text-fd-muted-foreground">Every box, line of text and picture to draw</div>
+  </div>
+  <div className="rounded-xl border bg-fd-card p-4">
+    <div className="text-xs font-medium text-fd-muted-foreground">5</div>
+    <div className="font-semibold">Draw</div>
+    <div className="mt-1 text-sm text-fd-muted-foreground">Only where the list is different</div>
+  </div>
+</div>
+
+One idea runs through all five: **what didn't change stays the same object in memory.** A step doesn't
+have to work out whether something changed. It sees the same object as last time and moves on.
+
+Here is that for one tap on the [light switches](/guide/jsx#components-and-state). On the right,
+marked in red, is the part of the screen that changed:
+
+![Four dark tiles, and the same four after a tap with the first one yellow and a red outline around it](/images/guide/jsx/damage.webp)
+
+## 1. Run
+
+The frame runs your file as you wrote it. Its JavaScript engine,
+[quickts](https://github.com/FrameOS/quickts), is a fork of QuickJS that reads TypeScript and JSX
+itself. Nothing is compiled on your computer or on a server first, so errors name your own lines.
+
+The frame remembers which components are on the screen, and each one's state, effects and the signals
+it read. When a tap calls `setOn`, that component is marked. Only marked components run, each with the
+props it already had. `get()` runs when something it depends on changed: the scene's state, its
+settings, its refresh interval, or its own hooks.
+
+## 2. Compare
+
+React keeps a record of every element. That's a lot of small records for a microcontroller, so a frame
+remembers **components only**. A `<div>` leaves behind nothing but the box it became.
+
+To tell whether a `<div>` is the one from last time, the frame looks at its place and a short
+fingerprint of what it says: its tag, its classes, its text. The same fingerprint in the same place is
+the same box, and nothing in it is read again.
+
+Handlers aren't part of the fingerprint. `onClick={() => setOn(!on)}` is a new function every time a
+component runs, and in many React apps that alone makes children run again. Here the box only knows
+"the first handler of this component", and the function is looked up when the tap comes. So there's
+rarely a reason for `useCallback`.
+
+## 3. Lay out
+
+A layout engine written for FrameOS reads the class names and works out where everything goes. There
+is no style sheet: `p-4` is read as 16 pixels on the spot. It covers the part of CSS a screen like
+this needs, with the browser's rules, so a layout you know from the web lands in the same place.
+
+A part of the screen that didn't change keeps its measurements. Text is the expensive part, and a line
+that says the same thing in the same width isn't set again.
+
+If a component has a `ref`, its effects run now, with the boxes known. What they change is laid out
+again before anything is drawn. That's why measuring something costs no second picture.
+
+## 4. List
+
+The layout becomes a flat list of things to draw, in order: boxes, borders, letters, pictures. Some
+are in groups that clip or move what's inside them.
+
+An entry that didn't change is the same entry. The frame compares the new list with the one already on
+the screen, and what's left over is up to six rectangles that need drawing. When a clock goes from
+14:32 to 14:33, that's one digit.
+
+FrameOS used to write an SVG here and read it back, for every picture. Leaving that out made everything
+after it simpler, and it's why the list can be compared so cheaply.
+
+## 5. Draw
+
+**On an LCD** the frame draws straight into the memory the panel shows, in the panel's own colors, so
+there's no finished picture to copy over. It has three such buffers and shows one while it draws in
+another. Each remembers the list it holds, so a buffer that's two pictures behind catches up by itself.
+
+**Letters** are drawn once at each size and kept as small masks. The next `e` is a copy.
+
+**What only moved is moved.** Scrolling a list copies the rows already there and draws the new ones at
+the edge. Dragging a window over a desktop copies the window.
+
+**On e-paper** steps 1 to 4 are the same, and the panel gets one finished picture. A panel that can
+refresh a part of itself is sent the part that changed. Since every change is slow to show, the frame
+skips press effects and animations there, and shows a transition's end at once.
+
+## When a finger is faster
+
+On an ESP32 a picture can take a while, and people don't wait. If a tap arrives when a picture is ready
+to be drawn but isn't on the screen yet, the frame drops it, answers the tap, and draws the result of
+that instead. It never drops two in a row, so tapping quickly still shows something. This is safe
+because nothing on the screen has changed until the drawing is done.
+
+On an LCD the pressed element is also shaded the moment a finger lands, before any of your code runs.
+
+Movement works the same way. `transition` and `animate-*` don't call your components: the frame keeps
+the last layout and moves the boxes on it, about 30 times a second where the panel keeps up.
+
+## A scene inside a scene
+
+`<Scene>` and `<yield />` are holes. The layout leaves the space empty, and the other scene draws
+straight into it, on its own schedule. When it changes, the UI around it isn't touched, and the other
+way around. That's how a desktop shows several scenes at once, a clock ticking in one window and a
+photo standing still in the next.
+
+## What it adds up to
+
+Measured on a [SenseCAP Indicator](/devices/seeed-sensecap-indicator), an ESP32-S3 with a 480x480 touch
+screen, with a grid of a hundred tiles and a tap on one of them (8 December 2026):
+
+| | Time for the tap |
+| --- | --- |
+| Everything runs again | 115&nbsp;ms |
+| Only the tile runs (`useState` in each tile) | 50&nbsp;ms |
+
+On the [CrowPanel Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0), dragging a window on the
+*Windows 98* desktop went from 3.6 to 7.3 pictures a second in 2026.12.7, once a window that only moved
+was copied. A Raspberry Pi runs the same code and is much faster.
+
+So, to keep a scene quick on a small board:
+
+1. **Keep state close to what it changes.** State in a tile runs the tile. State in `get()` runs
+   everything.
+2. **Wrap big parts that rarely change in `memo()`**, so a run of `get()` skips them.
+3. **Use a signal per item** in a list, not one that every item reads.
+4. **Keep pictures** with `keep: true`. A download costs far more than any drawing.
+5. **Leave motion to classes**, not to code that runs for each step.
+
+## The frame uses it too
+
+The [scene switcher](/guide/scenes#input) and the [settings on the screen](/guide/settings#on-screen)
+are JSX apps, written like yours, and so is the setup screen of an ESP32. They run in a JavaScript
+engine of their own, with memory set aside at startup. A scene that uses up its own memory can't take
+the settings page with it.
+
+The *Scene store*, *Files*, *Code editor*, *Browser* and the desktops are ordinary scenes made this way.
+You can open any of them in the editor and read how they're built.
+
+The code is in the main repository: the
+[full reference](https://github.com/FrameOS/frameos/blob/main/docs/jsx-ui.md) for every element, class
+and event, and the [renderer itself](https://github.com/FrameOS/frameos/tree/main/frameos/src/frameos/ui).

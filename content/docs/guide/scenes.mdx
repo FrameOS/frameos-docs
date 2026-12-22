@@ -115,7 +115,7 @@ A scene's settings say how it shows up in lists and what it's good for:
   the text around it, so it works on e-paper and in every theme. **Upload SVG** turns an `.svg`
   of filled shapes into that path (strokes and text don't convert), or paste a path in: a solid
   icon from Material Design Icons fits as it is. Every sample scene has one.
-- **Category** - one of the store's: *Photos*, *AI sample images*, *Video*, *Clocks & time*,
+- **Category** - one of the store's: *Photos*, *AI sample images*, *Video*, *Audio*, *Clocks & time*,
   *Calendars & agendas*, *Weather*, *Transit*, *Home & dashboards*, *Games*, *Fun & animations*, *Notes & tools*, *AI &
   generative*, *Demos & examples* or *System*. The scene keeps the name as text (`"category": "Photos"`).
   The desktops and the scene switcher group their lists of scenes by it, *System* first, and the
@@ -146,7 +146,7 @@ own interval is the fastest it renders, so set it to the quick cell's pace; each
 say when that cell renders. A render asked for from outside - a button, the API, the schedule -
 redraws every cell.
 
-In a [JSX app](/guide/apps#jsx-uis), `<Scene id="weather" />` does the same inside a UI: another
+In a [JSX app](/guide/jsx), `<Scene id="weather" />` does the same inside a UI: another
 scene of the frame drawn into a box, on its own schedule, with the tag's props as its state, and
 taps on it reach it in its own coordinates. Up to eight fit in one UI, and the scene draws straight
 into its part of the canvas - a dashboard of scene tiles redraws only the tile that's due.
@@ -164,7 +164,7 @@ newspaper masthead, a Polaroid border.
 
 ![The Front page layout: a newspaper masthead with the date and the scene's name above the scene](/images/scenes/samples/front-page-layout.jpg)
 
-It's one [JSX app](/guide/apps#jsx-uis) with a `<yield />` where the scene goes:
+It's one [JSX app](/guide/jsx) with a `<yield />` where the scene goes:
 
 ```tsx title="app.tsx"
 export function get(app: FrameOSApp) {
@@ -224,7 +224,7 @@ changes. Taps go to whatever is under them. A layout's app can read `app.frame.s
   **Look of the settings pages** field - Windows Standard, Light and Dark, BeOS, Classic,
   NeXTSTEP, Warp 4, Commander, High contrast, or FrameOS's own (Omarchy's pages wear its theme) -
   and e-paper gets High contrast. A
-  JavaScript app can wear the same look ([`look`](/guide/apps#jsx-uis)), as the *Files* sample does.
+  JavaScript app can wear the same look ([`look`](/guide/jsx)), as the *Files* sample does.
 
 ### A scene that wants the whole screen [#full-screen]
 
@@ -283,9 +283,9 @@ once or has no limit and has a screen of at least 640×480, and one scene elsewh
   other. Tab or a press moves between them, and the function keys along the bottom swap the
   panels, show the next scene, turn the other panel into an Info panel or give one panel the whole
   screen.
-- **Lists of scenes** - the Start menu, the Scenes menus, the Be menu, the Desktop menu, Tiling's + - go by
-  [category](#icon), *System* first, a heading over each and the scenes without one last under *Other*, and scroll
-  under a finger when they're longer than the screen. Each scene shows its own [icon](#icon) where
+- **Lists of scenes** - the Start menu, the Scenes menus, the Be menu, the Desktop menu, Tiling's + - have
+  a row for each [category](#icon), *System* first and *Other* last, and a category opens to show its
+  scenes. A list longer than the screen scrolls under a finger. Each scene shows its own [icon](#icon) where
   it has one. The macOS Dock has the scenes with a window open, NeXTSTEP's the ones that have run.
 - **The frame's own screens are windows too.** Each scene's settings open as a window beside it,
   and **Save** there applies the values to the running scene and keeps the window open. The
@@ -333,7 +333,8 @@ seconds refreshing is still a tap, and two of them are still two presses. In the
 the label and pin filters pick from the frame's own buttons.
 
 On a Pi with a touchscreen, a mouse or a keyboard - plugged in at boot or later - and on an ESP32
-with a touch screen or a [Bluetooth keyboard or mouse](/guide/esp32#bluetooth), scenes also hear
+with a touch screen, and on either with a [Bluetooth keyboard or mouse](/guide/esp32#bluetooth), scenes
+also hear
 `pointerDown`, `pointerMove` and `pointerUp` (one pointer per finger), `wheel`, `keyDown` and
 `keyUp` with the key in the frame's keyboard layout, `textInput`, and the gestures `tap`,
 `doubleTap`, `longPress`, `swipe` and `pinch` (two fingers that moved, as one event when they
@@ -346,7 +347,7 @@ touch screen reach the scene as a pinch instead of zooming the page, and a previ
 down is held like a frame's key. A `pointerDown` or `tap` says which of Shift, Ctrl, Alt and Meta
 were held. A mouse on a Pi gets a cursor of its own, drawn over the picture and never into it,
 whose shape follows what's under it: a hand on a link or a button, an I-beam over a field, the
-`cursor-*` classes of a [JSX UI](/guide/apps#jsx-uis).
+`cursor-*` classes of a [JSX UI](/guide/jsx).
 The touch screens of [ESP32 boards](/guide/esp32#lcd) send the same
 pointer events and gestures. A touch `longPress` is held half a second, as on a phone; a
 button's is a second. A swipe that starts at the very edge of a touch screen and moves quickly a
@@ -367,8 +368,8 @@ so Next is towards the right or the bottom of the picture however the frame hang
 or an edge swiped on a dark screen only turns it on, as a touch does.
 
 **Swipes in from the edge.** On every HyperPixel and every ESP32 touch board - the SenseCAP
-Indicator, the Sunton and Guition LCDs, Elecrow's CrowPanel LCDs, the round AMOLED, the reTerminal
-E1003 and Sticky - the
+Indicator, the Sunton and Guition LCDs, Elecrow's CrowPanel LCDs, Waveshare's AMOLEDs, the
+ESP-Mosaico, the reTerminal E1003 and Sticky - and on an [Android frame](/guide/android), the
 edges come bound to the frame:
 
 | Swipe | What it does |
@@ -397,6 +398,11 @@ name, category or id hold what you type, the first one lit for Enter. On a deskt
 desktop's window of every scene, in the desktop's look. A touch frame that was given no scene to
 start on opens on the switcher as its home: there it has no Close and never times out, and a scene
 picked there is the one the frame boots into next.
+**Hold a tile** for its menu: **Open**, **Add to favorites**, **Update** when the store has a newer
+version, **Show in store**, **Edit code**, and **Remove from frame**, which takes a second tap.
+Favorites come first in the list, in a group of their own. They're the frame's: no control plane is
+told about them. On a frame with keys alone, holding a key keeps its usual job, so there's no menu.
+
 The switcher works without touch too. On e-paper it's black on white and the keys walk a highlight:
 `next` and `prev` step, `primary` and `refresh` show the scene (the reTerminal's green key is
 `primary`), `back` and `menu` go back. Past the
@@ -421,7 +427,7 @@ and your frame has the keys it has. Two maps sit between them:
 A `setCurrentScene` event can name a `direction` (`next` or `prev`) instead of a scene, to walk the
 frame's scene list.
 
-In a [JSX UI](/guide/apps#jsx-uis), `next` and `prev` walk the elements there are to press; in a
+In a [JSX UI](/guide/jsx), `next` and `prev` walk the elements there are to press; in a
 box that scrolls they turn its page once the next element isn't in sight, so a long list or a long
 text pages through on a frame with keys alone.
 
@@ -452,6 +458,15 @@ panel is round. **Round screens** in the scene's settings says whether it reads 
 and code that asks either counts as saying yes. The [scene store](/guide/scene-store) shows such
 scenes with a **Round screen** tag and filters by it, and a round frame's store lists them first.
 
+### Round corners [#round-corners]
+
+Some glass is square with round corners: the [ESP-Mosaico](/devices/espressif-esp-mosaico), Waveshare's
+[AMOLED 2.06" watch](/devices/waveshare-esp32-s3-touch-amoled-2in06) and Elecrow's
+[2.01" watch](/devices/elecrow-crowpanel-2in01-watch). Backgrounds run to the edge there, and the
+frame's own screens, the layouts and the samples keep their text and buttons out of the corners. A
+scene in a window or a split is only told about the corners it actually reaches. In your own scene,
+[`context.cornerRadius`](/guide/jsx#one-scene-every-screen) says how round they are.
+
 ## Video [#video]
 
 A frame on a Raspberry Pi plays video: a folder of files left playing for ever, a camera, a
@@ -469,8 +484,25 @@ On a Pi 0 to 4 an H.264 video goes through the VideoCore's own decoder, and on a
 video nothing covers is shown on a display plane of its own, which the display scales as it scans
 out - no pixel of it passes through the CPU, so a Pi Zero W plays 720p and 1080p clips in real
 time, a phone's upright video included. On HDMI, a turned panel or under a window it plays in the
-canvas, slower. Each playing video logs a `video:playback` line every 30 seconds with its frame
+canvas, slower. A video plays with its sound on a Pi that has a
+[sound output](/guide/settings#sound). Each playing video logs a `video:playback` line every 30 seconds with its frame
 rate and its late and dropped frames. In a JavaScript app it's [`frameos.video()`](/guide/apps#video).
+
+## Music, radio and voice memos [#audio]
+
+From FrameOS 2026.12.7 a frame with a speaker plays more than notes: a Raspberry Pi with something
+plugged into HDMI, the headphone jack, USB or a sound HAT, an ESP32 board with a real speaker (MP3 and
+WAV), an Android frame, and the browser preview. Three samples in the store's *Audio* shelf use it:
+
+- **Mixtape** is a music player in the style of the late 90s, with an equalizer, a playlist and a
+  spectrum. It plays the music in the frame's files and takes classic Winamp 2 skins.
+- **Internet radio** has tens of thousands of stations from the open
+  [Radio Browser](https://www.radio-browser.info) directory, with favorites and a sleep timer.
+- **Voice memos** records from the frame's microphone, and plays, names and stars what you recorded.
+
+Music and radio go on playing while another scene shows. How loud, and where the sound goes, is in the
+frame's [sound settings](/guide/settings#sound). In a JavaScript app it's
+[`frameos.audio()`](/guide/apps#audio).
 
 ## The store, your files, a terminal and a code editor, on the frame [#frame-apps]
 
@@ -509,6 +541,12 @@ their own.
   Writing, code in the Code editor -
   and a video plays on a Pi. Making a folder is a write, so
   it wears the *reads & writes files* tag.
+- **Upload to frame** sends files from your phone, with no account and no app. The frame shows a QR code
+  and a six-letter code. Scan it, or type the code at
+  [upload.frameos.net](https://upload.frameos.net), and pick your files: photos, music, books. They
+  land in the *Uploads* folder of the frame's files, or another you choose, up to 25&nbsp;MB each (50 if
+  you raise it). The service in between keeps a file only in memory, until the frame has it or for 30
+  minutes at most.
 - **Terminal** is the ESP32 serial console's commands - `help`, `status`, `set`, `wifi`,
   `wifi-scan`, `render`, `event`, `scenes`, `scene`, `restart`, `reboot`, `version`, and `about`
   for the frame page's About card - on the screen, with the
@@ -551,7 +589,7 @@ their own.
   site's feed and a page's archived copy. Not in the playground.
 - **Fonts** lists the frame's fonts a page at a time, each name in its own face, and a specimen of
   the one you pick. **Get fonts** downloads more straight onto the frame from a catalog of 205
-  families, by kind or by search.
+  families, by kind or by search. Each has its own **Get** button, and downloads queue up.
 
 ## Code nodes
 
@@ -565,9 +603,9 @@ a **Convert scene** button.)
 
 ## How scenes run [#execution]
 
-Scenes are **interpreted**: nothing about them is built into the frame's binary. When a scene
-starts, the frame turns its graph into one small JavaScript program and runs that. Every scene
-runs this way, on a Pi, an [ESP32](/guide/esp32) and in the browser preview alike. What you get:
+Scenes are **interpreted**: nothing about them is built into the frame's binary. A scene that is one
+app is that app's JavaScript. A diagram runs just as you drew it, on a small interpreter that's itself
+written in JavaScript and ships with FrameOS. Every scene runs this way, on a Pi, an [ESP32](/guide/esp32) and in the browser preview alike. What you get:
 
 - **Deploys are near-instant** - nothing is compiled, so a change is on the frame in seconds.
 - **Code nodes are JavaScript, TypeScript or JSX**, and apps can be customised in JavaScript.
@@ -665,14 +703,14 @@ Two ways to see a scene without committing to it:
 FrameOS ships with many sample scenes. The fastest way to learn is to install them, open them in
 the editor, and poke around. Besides photos and dashboards there are weather scenes on Open-Meteo
 that need no key (a painted window, a newspaper column, a 24-hour dial, a year of weather, two days
-as one long sky), clocks (flip, Nixie, a world clock, the sun and the moon, a countdown), calendars
+as one long sky, everything on one page), clocks (twenty-six watch faces, flip, Nixie, a world clock, the sun and the moon, a countdown), calendars
 (a week planner, an agenda in five looks, *Up next*, a year at a glance, and six looks for the
 month), AI scenes that use your OpenAI key at most once a period (the news and the weather painted,
 a story a chapter a day, a tarot card and a word of the day), games played by tap
 and key (Sudoku, Solitaire, Mahjong, Minesweeper, 2048, Checkers, Reversi, Connect four and more,
 with computer players that answer in under a second), real-time arcade games for fast screens in
 the 8-bit palette mode (Snake, Brick breaker, Block drop, Moon lander, Star shooter, Road racer,
-Cave flyer, Paddle duel - the turn-based ones turn into puzzles on e-paper), tools (Daily chores,
+Cave flyer, Paddle duel, and the kart racer Tin Can Rally - the turn-based ones turn into puzzles on e-paper), tools (Daily chores,
 Pomodoro, Download to assets, Sketchbook and Handwriting notes, whose strokes keep every point the
 finger passed, Pixel art, a To-do list whose items chime when they're due, a Medication reminder,
 a Life counter for card games and an Emergency card for the door), a daily Nonogram, toys to tip
@@ -680,7 +718,7 @@ on a frame with an [accelerometer](/guide/esp32#accelerometer) (Sand, Spirit lev
 a Hacker News reader drawn like the site, keyless data (Stocks, transit departures for Norway,
 London, Boston or any GTFS-Realtime feed, NASA's picture of the day, On this day), your own
 accounts read straight from the frame (Todoist, Notion, Google Tasks, Strava, and two Garmin
-dashboards with a Garmin Personal API key), and touch remotes for Home Assistant, Homey and Spotify
+dashboards with a Garmin Personal API key), and touch remotes for Home Assistant, Homey, a tado° thermostat and Spotify
 (signed in with your own Spotify app's Client ID). Every sample lays
 out for the panel it's on - from a 240×296 watch to the 13.3" E1004, round glass and black-and-white
 or Spectra e-paper included - and the games and tools can be used with a frame's keys alone: Next

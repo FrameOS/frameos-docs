@@ -21,7 +21,7 @@ e-paper that updates only what changed draw every press at once.
 
 | Key | Press | Hold |
 | --- | --- | --- |
-| **Action** | the scene's: pushes the highlighted button on a screen with buttons, redraws a scene with nothing to press | [voice chat](/guide/esp32#voice-chat) on a board with a microphone, otherwise **Home** |
+| **Action** | the scene's: pushes the highlighted button on a screen with buttons, redraws a scene with nothing to press | [voice chat](/guide/esp32#voice-chat) on a board with a microphone, the scene's on a board with a Home key, otherwise **Home** |
 | **Next / Prev** | the scene's: moves to the next or previous thing to press; on a scene with nothing to press (a photo frame), the next or previous photo or page | the next / previous scene |
 | **Back** | back: closes the keyboard or a list first, then goes back in the scene (the page or photo before), and closes the scene list or the settings | **Home** |
 | **Home** | the scene list; press again to close it | the scene's settings |
@@ -46,7 +46,7 @@ Most boards don't have all five, so the missing ones are covered like this:
   and the XTEINK X4 Pro the two page keys held together are the [screen lock](#screen-lock), never
   Back - squeezing Prev and Next to go back is nothing anyone would guess - and a swipe in from
   the left edge is their Back.)
-- **No microphone**: **Action held** is Home.
+- **No microphone and no Home key**: **Action held** is Home.
 - **A touch screen**: swipe in from the left edge for back, from the right for forward, up from
   the bottom for Home, and down from the top for the frame's settings, whose first row is the
   scene's own. A swipe counts when it's quick and long - a fifth of the screen within a third of a
@@ -64,22 +64,24 @@ Most boards don't have all five, so the missing ones are covered like this:
 | [reTerminal E1003](/devices/seeed-reterminal-e1003) | REFRESH (voice chat) | the arrow beside REFRESH / the outer arrow | both arrows, or swipe in from the left | both arrows held, or swipe up | - |
 | [reTerminal E1004](/devices/seeed-reterminal-e1004) | REFRESH (Home) | RIGHT / LEFT | both arrows together | REFRESH held, or both arrows held | - |
 | [reTerminal Sticky](/devices/seeed-reterminal-sticky) | AI (voice chat) | DOWN / UP | swipe in from the left | swipe up (UP and DOWN held: the [screen lock](#screen-lock)) | - |
-| [XTEINK X4 Pro](/devices/xteink-x4-pro) | POWER (Home) | RIGHT / LEFT | swipe in from the left | the HOME pad, POWER held, or swipe up (LEFT and RIGHT held: the [screen lock](#screen-lock)) | - |
-| [CrowPanel 5.79"](/devices/elecrow-crowpanel-5in79) and [4.2"](/devices/elecrow-crowpanel-4in2) e-paper | OK (Home) | NEXT / PREV | EXIT | HOME, or EXIT held | - |
+| [XTEINK X4 Pro](/devices/xteink-x4-pro) | POWER (the scene's) | RIGHT / LEFT (held: the scene's) | swipe in from the left | the HOME pad, or swipe up (LEFT and RIGHT held: the [screen lock](#screen-lock)) | LEFT and RIGHT pressed together: the light |
+| [CrowPanel 5.79"](/devices/elecrow-crowpanel-5in79) and [4.2"](/devices/elecrow-crowpanel-4in2) e-paper | OK (the scene's) | NEXT / PREV | EXIT | HOME, or EXIT held | - |
 | [Waveshare PhotoPainter](/devices/waveshare-esp32-s3-photopainter) | KEY1 (voice chat) | BOOT is Next | KEY1 and BOOT together | both held | - |
 | [Waveshare ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2) | BOOT (voice chat) | KEY is Next | BOOT and KEY together | both held | - |
 | Seeed XIAO ePaper [EE02](/devices/seeed-xiao-epaper-ee02)-[EE05](/devices/seeed-xiao-epaper-ee05) | KEY2 (Home) | KEY3 / KEY1 | two keys together | two keys held | - |
 | [TRMNL 7.5" (OG) DIY Kit](/devices/trmnl-og-diy-kit), [XIAO driver board + 4.26"](/devices/trmnl-4in26-diy-kit) | BOOT (Home) | KEY3 or KEY1 is Next | both together | both held | - |
-| [TRMNL OG](/devices/trmnl-og), [BWRY](/devices/trmnl-bwry), [XIAO 7.5"](/devices/seeed-xiao-7in5-epaper-panel), [C3 OLED](/devices/esp32-c3-oled-0in42), [XTEINK X4](/devices/xteink-x4) | the one key (Home) | - | - | the key held | - |
+| [TRMNL OG](/devices/trmnl-og), [BWRY](/devices/trmnl-bwry), [XIAO 7.5"](/devices/seeed-xiao-7in5-epaper-panel), [C3 OLED](/devices/esp32-c3-oled-0in42), [XTEINK X4](/devices/xteink-x4), [PicPak](/devices/picpak) | the one key (Home) | - | - | the key held | - |
 | [Waveshare 13.3E6](/devices/waveshare-esp32-s3-epaper-13in3e6) | BOOT (voice chat) | - | - | - | - |
 | [SenseCAP Indicator](/devices/seeed-sensecap-indicator), [Sunton 7"](/devices/sunton-esp32-8048s070), [CrowPanel Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0) | - | - | swipe | swipe up, or the key held | the key |
 | [CrowPanel Advance 2.8"](/devices/elecrow-crowpanel-advance-2in8) | - | - | swipe | swipe up | BOOT (held: voice chat) |
 | [Waveshare AMOLED 1.75"](/devices/waveshare-esp32-s3-touch-amoled-1in75) | BOOT (voice chat) | - | swipe | swipe up, or PWR held | PWR |
+| [Waveshare AMOLED 2.06" watch](/devices/waveshare-esp32-s3-touch-amoled-2in06) | BOOT (voice chat) | - | swipe | swipe up, or PWR held | PWR |
 | [ESP-Mosaico](/devices/espressif-esp-mosaico) | AI (voice chat) | - | swipe | swipe up, or BOOT held | BOOT (POWER is the board's power key) |
 | [CrowPanel 2.01" watch](/devices/elecrow-crowpanel-2in01-watch) | the crown, pushed (voice chat) | the crown, turned | swipe | the power key, BOOT held, or swipe up | BOOT |
 | [CrowPanel 1.46" rotary](/devices/elecrow-crowpanel-1in46-rotary) | the knob, pushed (Home) | the knob, turned | swipe | BOOT or the knob held, or swipe up | BOOT |
-| [Guition 4848S040](/devices/guition-esp32-4848s040), every [HyperPixel](/devices/pimoroni-hyperpixel-4-touch) | - | - | swipe | swipe up | - |
-| [Inky Frame](/devices/pimoroni-inky-frame-7-3) | A (Home) | C / B | D | E, or D held | - |
+| [Good Display ESP32-133C02](/devices/good-display-esp32-133c02) | SW3 (Home) | SW4 / SW2 | two keys together | SW3 held, or two keys held | - |
+| [Guition 4848S040](/devices/guition-esp32-4848s040), every [HyperPixel](/devices/pimoroni-hyperpixel-4-touch), an [Android frame](/guide/android) | - | - | swipe | swipe up | - |
+| [Inky Frame](/devices/pimoroni-inky-frame-7-3) | A (the scene's) | C / B | D | E, or D held | - |
 | [Inky Impression](/devices/pimoroni-inky-impression-7-2025) | A (Home) | C / B | D | D held | - |
 
 On the reTerminal E1001, E1002 and E1003 the arrows are printed for someone standing behind the
@@ -108,21 +110,30 @@ XTEINK X4 Pro, a reader held the same way, it's **LEFT and RIGHT**.
 Keys, taps, swipes and motion do nothing until you hold the same pair again. What comes over the
 API, from the backend or from the cloud still works, and a restart unlocks the frame. On these two
 no other pair of keys does anything: two keys at once are hard to hit with one hand, and the swipes
-are their Back and Home. Any key of any board can be made a screen lock under
+are their Back and Home.
+
+A locked frame rests: its scene stops, and on battery it goes into deep sleep, whatever its power
+settings say. Only the two keys wake it. On the X4 Pro the light goes out until you unlock.
+
+The **Screen lock** row in the button actions decides how it looks: the picture you locked it on, or a
+**lock screen scene** of your choice, and whether the padlock shows always, only after a touch, or never.
+
+Any key of any board can be made a screen lock under
 [button actions](#change-what-a-key-does).
 
 ## Change what a key does [#change-what-a-key-does]
 
 **Settings → Button actions** lists what each key does on this frame, whatever scene is showing.
 Change a row, add one or clear it there, on the self-hosted backend, in FrameOS Cloud or in the
-iOS app. Each row is one press or hold of a key, or a swipe on a touch screen. The rows for the
+phone apps. Each row is one press or hold of a key, or a swipe on a touch screen. The rows for the
 arrows held and for Back name a key by what it does ("Next key · long press", "Back key") rather
 than by its label, because they follow the frame's rotation and stand for two keys pressed
 together on a board without a Back key. A press bound there never reaches the scene. Besides
 the scene and frame actions, a row can be **Scene settings**, **Frame settings** (the list of the
-frame's own pages) or **Screen lock**.
+frame's own pages), **Screen lock**, **Light on/off** on a reader with a light, or the
+[volume](/guide/settings#sound).
 
-On a frame with an accelerometer - the reTerminal Sticky, the round AMOLED and the ESP-Mosaico -
+On a frame with an accelerometer - the reTerminal Sticky, Waveshare's AMOLEDs and the ESP-Mosaico -
 a flick, a tilt
 toward one side, a shake or laying the frame face down can be bound the same way. No preset binds
 one: a motion bound there is taken from every scene, a tilting game included, so a flick that turns
@@ -141,7 +152,7 @@ A scene hears every short press as a `button` event with the key's **role** - `p
 on a particular board. Holds are the frame's, so a scene shouldn't rely on hearing one.
 
 - **A scene with buttons on screen** gets the keys as Tab, Shift+Tab, Enter and Escape for free
-  ([JSX UIs](/guide/apps#jsx-uis)).
+  ([JSX UIs](/guide/jsx)).
 - **A scene with pages or a set of photos** listens for `back` and `forward`. Next and Prev arrive
   as `forward` and `back` on a scene with nothing to press, exactly like the edge swipes, so the
   same scene works with keys and with a finger.

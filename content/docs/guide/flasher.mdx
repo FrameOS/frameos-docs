@@ -54,7 +54,7 @@ later from the [Scene store](/guide/scene-store) scene on the frame itself.
    [EE04/EE05](/devices/seeed-xiao-epaper-ee04), for example) also asks which panel is plugged in.
 2. **Name.** The frame shows up on your network under a hostname made from this name. The page
    shows you which one.
-3. **WiFi network** and **password.** On a board with a touch screen you can also set the WiFi on
+3. **WiFi network** and **password** (the eye shows what you typed). On a board with a touch screen you can also set the WiFi on
    the frame later: swipe down from the top, then tap **Wi-Fi**.
 4. **Time zone.** This is filled in from your browser. To change it, pick another from the list.
 5. **Scenes to start with.** See [the next section](#scenes).
@@ -112,10 +112,12 @@ the first scene you picked (other than the Scene store).
 
 ### Afterwards
 
-A standalone ESP32 has no admin page and no backend to update it over the air. To manage it:
+A standalone ESP32 has no admin page. To manage it:
 
 - **More scenes**: open the Scene store scene on the frame.
-- **New WiFi or a firmware update**: plug it back in and use the [board tools](#board-tools) on
+- **A firmware update**: on a touch board, swipe down from the top, open **Updates** and press **Check for
+  updates** (FrameOS 2026.12.6 or newer). It only looks when you ask.
+- **New WiFi, or an update over the cable**: plug it back in and use the [board tools](#board-tools) on
   the same page.
 - **Hand it to a backend or the cloud**: a touch board's settings page can link it later
   ([Link to backend / Link to cloud](/guide/settings#connect-from-the-frame)).

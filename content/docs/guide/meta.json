@@ -17,6 +17,8 @@
     "scene-store",
     "photos",
     "apps",
+    "jsx",
+    "jsx-internals",
     "images",
     "colors",
     "control",

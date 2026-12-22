@@ -1,0 +1,406 @@
+---
+title: Building with JSX
+description: Write a scene the way you'd write a React component, style it with Tailwind, and run it on anything from an e-paper frame to a touch screen.
+---
+
+A FrameOS app can return JSX. You write components, style them with Tailwind class names, keep
+values in `useState` and answer taps with `onClick`. The frame runs that code itself and draws the
+result. There is no browser on it and nothing to build first: save the file and it's live.
+
+```tsx title="app.tsx"
+export function get(app) {
+  const now = new Date()
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 bg-slate-900 text-white">
+      <span className="text-8xl font-bold">{now.toTimeString().slice(0, 5)}</span>
+      <span className="text-2xl text-slate-400">{now.toDateString()}</span>
+    </div>
+  )
+}
+```
+
+![A large white clock and the date under it, centered on a dark screen](/images/guide/jsx/hello.webp)
+
+It's the same code on a Raspberry Pi with a TV, an ESP32 with a touch screen and a black-and-white
+e-paper panel. This page is how to use it. [How JSX works](/guide/jsx-internals) is what happens
+underneath.
+
+## Start here
+
+1. Add an app to a scene from the image template, or open a sample that's already written this way:
+   *Home*, *Day agenda*, *Word clock* and *Now playing* are good ones to read.
+2. Name its main file `app.tsx` and return JSX from `get()`.
+3. Watch the live preview beside the editor. It runs the same code as the frame, and you can click
+   in it.
+
+`get(app, context)` is called for every render: on the scene's refresh interval, and when something
+asks for a new picture. `app.config` holds the app's own settings, `app.state` the scene's, and
+`app.frame` what's known about the frame. [Editing apps](/guide/apps) covers the rest of an app:
+fetching data, files, permissions.
+
+You can also describe what you want to the scene AI. It writes these same `app.tsx` files.
+
+## Components and state
+
+A component is a function that returns JSX. Give it state with `useState`, and each copy on the
+screen keeps its own:
+
+```tsx title="app.tsx"
+const rooms = ['Kitchen', 'Hallway', 'Bedroom', 'Porch']
+
+function Light({ name }) {
+  const [on, setOn] = useState(false)
+  return (
+    <button
+      className={`flex flex-col justify-between rounded-2xl p-5 text-left ${
+        on ? 'bg-amber-300 text-slate-900' : 'bg-white/10 text-white'
+      }`}
+      onClick={() => setOn(!on)}
+    >
+      <span className="text-3xl font-semibold">{name}</span>
+      <span className="text-xl opacity-70">{on ? 'On' : 'Off'}</span>
+    </button>
+  )
+}
+
+export function get(app) {
+  return (
+    <div className="grid grid-cols-2 gap-4 bg-slate-900 p-6">
+      {rooms.map((name) => <Light key={name} name={name} />)}
+    </div>
+  )
+}
+```
+
+<img src="/images/guide/jsx/lights.webp" alt="Four room tiles in a grid, with Kitchen and Porch switched on and lit yellow" width="480" height="480" />
+
+Tapping *Porch* runs the *Porch* tile again and nothing else: not its neighbors, not `get()`.
+
+The hooks are React's, with React's rules, and there's nothing to import: `useState`, `useReducer`,
+`useMemo`, `useCallback`, `useRef`, `useEffect`, `useContext` with `createContext`, and `memo`.
+`get()` is the root component, so hooks work in it too. Give the items of a list a `key`, and each
+one keeps its state when the list is reordered.
+
+### Where to keep a value
+
+A component's state lasts as long as the app's code stays loaded. A frame that deep-sleeps loads it
+afresh at every wake, and an ESP32 short of memory may let it go in between.
+
+| Keep it in | It lasts | Use it for |
+| --- | --- | --- |
+| `useState`, `useRef` | while the app is loaded | an open menu, a half-typed text, a page number |
+| `frameos.remember(key, value)` | between renders, a sleep included | an app's own cache |
+| `frameos.setState(key, value)`, read as `app.state` | with the scene, on disk if the field says so | anything people set, or that must still be there tomorrow |
+
+### Signals
+
+A `signal` is a value that lives outside any component. Whoever reads its `.value` runs again when
+it changes:
+
+```tsx title="app.tsx"
+const count = signal(0)
+
+const Count = memo(() => <span className="text-9xl font-bold">{count.value}</span>)
+
+const Button = ({ label, onClick }) => (
+  <button className="rounded-2xl bg-sky-500 px-10 py-4 text-5xl active:bg-sky-700" onClick={onClick}>
+    {label}
+  </button>
+)
+
+export const get = () => (
+  <div className="flex flex-col items-center justify-center gap-6 bg-slate-900 text-white">
+    <Count />
+    <div className="flex gap-4">
+      <Button label="-" onClick={() => { count.value -= 1 }} />
+      <Button label="+" onClick={() => { count.value += 1 }} />
+    </div>
+  </div>
+)
+```
+
+<img src="/images/guide/jsx/counter.webp" alt="The number 3 above a minus and a plus button" width="480" height="480" />
+
+Use one when a tap in one place changes something in another. In a list, make a signal per item: one
+`selected` signal that every row reads makes every row run. `.peek()` reads a signal without
+following it.
+
+A handler that sets only component state and signals runs only the components that use them. If it
+calls `frameos.setState()` too, or changes a plain variable and nothing else, the whole `get()` runs.
+So don't change a plain variable that `get()` reads in a handler that also sets state or a signal:
+it wouldn't show until the next full render.
+
+### Effects and measuring
+
+`useEffect` runs after the components and **before the picture is drawn**. What it sets is in the
+same picture, so an effect doesn't cost an e-paper frame a second refresh.
+
+Nothing shrinks text or lists to fit their box, so measure when it matters. `ref` on an element
+gives you the box it was laid out in, as `{ x, y, width, height }`:
+
+```tsx title="app.tsx"
+function Lines({ names }) {
+  const box = useRef(null)
+  const [rows, setRows] = useState(1)
+
+  useEffect(() => {
+    setRows(Math.floor(box.current.height / 48))
+  })
+
+  return (
+    <div ref={box} className="flex-1 flex flex-col">
+      {names.slice(0, rows).map((name) => (
+        <span key={name} className="h-12 text-2xl">{name}</span>
+      ))}
+    </div>
+  )
+}
+```
+
+<img src="/images/guide/jsx/effect.webp" alt="A list of departures cut to the eight lines that fit the screen" width="480" height="480" />
+
+Measure in a component, as here, rather than in `get()` itself: when an effect sets `get()`'s own
+state after measuring, the new picture comes one render later.
+
+To size text, `frameos.measure(<div className="text-[40px]">…</div>, { width })` answers
+`{ width, height }` without drawing anything. Make the size smaller until the height fits.
+`frameos.measureText()` does the same for one plain text, for an app that lays out long lists itself.
+
+## Layout and style
+
+The outer element fills the app's space. Inside it, use what you'd use on the web:
+
+- **Layout**: block, `flex` and `flex-col` with `grow`, `shrink`, `wrap`, `gap`, `justify-*` and
+  `items-*`; `grid grid-cols-N` with `col-span-N`; `absolute` with `inset-*`, `top-*` and the rest.
+- **Size and space**: Tailwind's scale (`p-4`, `w-1/2`, `max-w-md`), or your own in brackets
+  (`w-[37px]`).
+- **Color**: Tailwind's palette with opacity (`bg-black/50`), any CSS color in brackets, and
+  gradients (`bg-gradient-to-b from-sky-700 to-slate-900`).
+- **Borders and corners**: `border-2`, `border-b`, `rounded-xl`, `rounded-t-lg`.
+- **Text**: sizes, weights, alignment, `leading-*`, `truncate` and `line-clamp-2`, and
+  `font-[Family_Name]` for any font on the frame. `stroke-2 stroke-black` puts a line around the
+  letters, which keeps a caption readable over any photo.
+- **Pictures**: `<img>` with `object-cover` or `object-contain`, and inline `<svg>` for icons and
+  charts.
+
+Two habits from the browser don't carry over:
+
+- **Class names are the only styling.** `style={{…}}` is ignored outside an `<svg>`. Put a computed
+  value in a bracket class: `` className={`p-[${pad}px]`} ``.
+- **A flex item doesn't shrink below its content.** That's CSS too, but there's no page to scroll
+  here, so a column that's too tall runs off the panel. Give the part that may shrink `min-h-0` or
+  `truncate`.
+
+Not supported: rounded clipping of a picture, shadows, `z-*` and letter spacing. A class the frame
+doesn't know is ignored.
+
+### One scene, every screen
+
+`sm:` to `2xl:` follow the width of the space the app draws in, and `portrait:` and `landscape:` its
+shape. `app.frame` says what kind of panel it is:
+
+```tsx title="app.tsx"
+export function get(app) {
+  const ink = !app.frame.color
+  const page = ink ? 'bg-white text-black' : 'bg-sky-900 text-white'
+  const card = ink ? 'border-2 border-black' : 'bg-white/10'
+  return (
+    <div className={`flex flex-col landscape:flex-row gap-6 p-6 ${page}`}>
+      {/* today on one side, the next days as cards on the other */}
+    </div>
+  )
+}
+```
+
+![The same weather scene three ways: wide and blue, square and blue, and tall in black and white](/images/guide/jsx/sizes.webp)
+
+| | |
+| --- | --- |
+| `app.frame.fast` | `false` where each change costs a refresh, as on e-paper. Follow a finger and animate only where it's `true` |
+| `app.frame.paper` | the panel draws in inks, so use solid colors |
+| `app.frame.color` | `false` on black-and-white and grey panels |
+| `app.frame.round`, `context.round` | a round panel, and whether the app has the whole circle ([round screens](/guide/scenes#round-screens)) |
+| `context.cornerRadius` | how round the glass is at the corners of this app's space, `0` when it's square |
+| `app.frame.scale` | the frame's [render scale](/guide/settings#render-scale) |
+| `app.frame.batteryPercent`, `batteryCharging`, `wifiRssi` | what the hardware reports, `undefined` where it can't say |
+
+A dense panel has a render scale of 2: your app is told the screen is half as wide and half as tall,
+and it's drawn sharp at full size. A scene made for 800x480 fills a 1600x960 panel without changes.
+
+On glass with round corners, keep text out of them: end a bar's padding at
+`Math.ceil(context.cornerRadius * 0.6)`, and set anything else in a corner in by
+`Math.ceil(context.cornerRadius * 0.35)`. Older versions of FrameOS leave it `undefined`, so write
+`(context.cornerRadius || 0)`.
+
+## Taps, drags and keys
+
+| Handler | When it runs |
+| --- | --- |
+| `onClick`, `onDoubleClick`, `onLongPress` | a tap, two taps, a hold |
+| `onPointerDown`, `onPointerMove`, `onPointerUp` | a finger or mouse as it goes |
+| `onSwipe` | a finger lifted after a stroke; `e.direction` says which way |
+| `onPinch` | two fingers lifted after moving; `e.scale` is below 1 when they came together |
+
+An event says where it is in its element (`localX`, `localY`) and how big the element is (`width`,
+`height`). So this slider works on any screen:
+
+```tsx
+const level = signal(50)
+const setLevel = (e) => { level.value = Math.max(0, Math.min(100, Math.round((e.localX / e.width) * 100))) }
+
+<div className="h-8 rounded-full bg-white/10" onPointerDown={setLevel}
+  onPointerMove={(e) => { if (e.buttons) setLevel(e) }}>
+  <div className={`h-8 w-[${level.value}%] rounded-full bg-sky-500`} />
+</div>
+```
+
+- An element that was pressed keeps the pointer until it's let go, even outside its box. A drag that
+  gets lost ends as `onPointerUp` with `e.type` `"pointerCancel"`.
+- A mouse passing over sends moves too, with `e.buttons` at 0. That's why the slider checks it.
+- On a busy frame one move can stand for several. `e.points` has every spot the finger passed, for
+  drawing, and `e.atMs` when it happened, for working out a speed.
+- A pointer handler that returns `false` asks for no new picture.
+- `hover:`, `active:` and `group-hover:` follow the pointer on fast screens. E-paper doesn't draw
+  them, because each would be a refresh. There, take a whole drag as one `onSwipe` and two fingers as
+  one `onPinch`.
+- `cursor-pointer`, `cursor-grab` and the like set the mouse cursor on a Pi with a mouse.
+
+**Keys come for free.** Tab and Shift+Tab walk everything that can be pressed, Enter presses it and
+Escape lets go. A frame's own buttons do the same by their role (Next, Prev, Action, Back), so a UI
+made for touch also works from three keys on an e-paper frame. A ring shows where you are, or the
+element's own `focus:` classes do. To use a key yourself, return `true` from
+[`onEvent`](/guide/apps#events).
+
+## Forms
+
+`<input>`, `<textarea>` and `<select>` are controlled, as in React:
+
+```tsx title="app.tsx"
+export function get(app) {
+  const [text, setText] = useState('')
+  return (
+    <div className="flex flex-col gap-4 bg-white p-6 text-slate-900">
+      <span className="text-3xl font-bold">Leave a note</span>
+      <input
+        className="rounded-lg border-2 border-slate-300 px-4 py-3 text-2xl focus:border-sky-500"
+        placeholder="Milk, eggs, bread"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button
+        className="self-start rounded-lg bg-sky-600 px-6 py-3 text-2xl text-white"
+        onClick={() => { frameos.setState('note', text); setText('') }}
+      >
+        Save
+      </button>
+      <span className="text-xl text-slate-500">{app.state.note || 'Nothing yet'}</span>
+    </div>
+  )
+}
+```
+
+<img src="/images/guide/jsx/note.webp" alt="The note form with its field focused and the frame's own keyboard along the bottom" width="480" height="480" />
+
+Tap the field and the frame brings up a keyboard, moving your layout up above it. You don't draw it
+or make room for it. `type="number"` gets a number pad and `type="password"` hides what's typed.
+Hold a key for its accents, and drag the space bar to move the caret. A frame with a real keyboard
+uses that.
+
+Selecting, cutting, copying and pasting work by keyboard, by mouse and by touch. A field also takes
+`onKeyDown` and `onInput`, and `<span>`s inside one color its text, which is how the *Code editor*
+sample highlights code.
+
+`<a href>` with a web, `mailto:` or `tel:` address shows its QR code when tapped, to open on your
+phone. In the browser preview it opens a tab.
+
+## Scrolling
+
+`overflow-y-auto` makes a box that scrolls: by finger, by mouse wheel, by keys. On a fast screen it
+glides on when you let go, and on e-paper it lands where the finger left it, in one picture.
+`onScroll` hears it, and setting `scrollTop` moves it. `overflow-hidden` clips.
+
+```tsx
+<div className="flex-1 min-h-0 overflow-y-auto">
+  {items.map((item) => <Row key={item.id} item={item} />)}
+</div>
+```
+
+## Motion
+
+Say what should move with classes. The frame does the moving, so your code doesn't run for each
+picture:
+
+```tsx title="app.tsx"
+export function get(app) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="flex items-center bg-slate-900 p-6">
+      <button className={`h-16 w-32 rounded-full p-2 transition ${open ? 'bg-emerald-500' : 'bg-slate-600'}`}
+        onClick={() => setOpen(!open)}>
+        <div className={`size-12 rounded-full bg-white transition ${open ? 'translate-x-16' : ''}`} />
+      </button>
+    </div>
+  )
+}
+```
+
+- **Transitions**: `transition` eases transforms, opacity and the background and border colors from
+  the old look to the new one when the classes change, with `duration-*`, `delay-*` and `ease-*`. Use `transition-colors`,
+  `-opacity` or `-transform` for just one of them.
+- **Transforms**: `translate-*`, `scale-*` and `rotate-*`, around the center or the point
+  `origin-*` names.
+- **Animations**: `animate-spin`, `animate-pulse`, `animate-ping` and `animate-bounce`.
+
+E-paper shows the end of a transition at once and doesn't run animations.
+
+## Pictures
+
+`<img>` draws what a FrameOS call returned: a download, a file from the frame, a canvas or a
+[video](/guide/apps#video).
+
+- **Keep what you fetch.** `frameos.fetchImage(url, { keep: true, width, height })` holds the
+  picture between renders, so a tap doesn't download it again. Keep what it returned in a variable,
+  and fetch again when `frameos.hasImage(ref)` says it's gone, since the frame drops old pictures
+  when it needs the room. `loadAssetImage` keeps one the same way, `frameos.keepImage()` keeps a
+  picture you made, and `frameos.releaseImage(ref)` lets one go.
+- **Draw your own.** `frameos.canvas(key, width, height, color)` is a picture that stays between
+  renders, to add to with `frameos.draw(canvas, <line … />)`: a paint page, or a chart that grows a
+  point at a time. It's `null` where the frame has no room for it.
+- **Pixel art**: `image-rendering="pixelated"` on an `<img>` keeps the edges hard.
+- **QR codes**: `<img src={frameos.qrImage('https://frameos.net', { module: 4 })} />`, four panel
+  pixels to a module. `frameos.qrImage(null, { link: 'control' })` is the frame's own control page,
+  and your app never sees the access key in it. `frameos.qr(text)` gives the code as an SVG path
+  instead, `{ size, path }`.
+- **Emoji** draw in color once `NotoColorEmoji.ttf` is among the frame's fonts.
+
+An app that is just a photo or a drawing, with nothing to press, can skip the UI and
+[paint the canvas](/guide/apps#canvas) itself.
+
+If `get()` returns an `<svg>`, that drawing is the whole picture. Components inside one work, but
+they're drawn once and keep no state.
+
+## Scenes inside scenes
+
+`<Scene id="…" />` draws another scene of the frame in a box, on its own schedule
+([scenes inside scenes](/guide/scenes#scenes-inside-scenes)). With `wakes={false}` it's only drawn
+when something else renders, which suits a small clock on an e-paper dashboard.
+
+A [layout](/guide/scenes#layouts) is a UI with a `<yield />` where the scene it wraps goes. It can
+also read `app.frame.scenes`, `sceneId`, `windows`, `eventMap` (to label the frame's keys), `typing`
+(a keyboard is up) and `fullScreen` (its scene wants the [whole screen](/guide/scenes#full-screen)).
+
+On a [desktop](/guide/scenes#windows), `look="button"` dresses an element in the desktop's theme, as
+do `page`, `bar`, `primary`, `selected`, `field`, `option`, `card` and `tile`. Without a desktop the
+element keeps its own classes, so style it as usual. `app.frame.theme` is the theme itself. The
+*Theme roles* sample shows them all.
+
+## Checking your work
+
+- The **live preview** can run as a particular board, with that board's memory limit. If a scene
+  needs too much, you find out before it's on the frame.
+- `console.log()` goes to the frame's log, and an error names your file and line.
+- A file called `<name>.test.ts` is a [test](/guide/apps#javascript-apps) the editor runs for you.
+
+![The Now playing scene's app.tsx in the scene store's editor, next to its preview as a SenseCAP Indicator inside the ESP32's memory limit](/images/editor/jsx-now-playing-esp32.png)
+
+`useEffect`, `ref`, transitions and the rest of the hooks need FrameOS 2026.12.7.

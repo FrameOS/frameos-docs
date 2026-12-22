@@ -8,7 +8,7 @@ viewing, controlling, and even administering a frame works **directly against th
 any browser or script on your network. The backend can be off. The internet can be down. It is
 also how a [standalone frame](/guide/standalone) is managed at all, and the escape hatch on a
 [cloud-managed](/guide/cloud) one. (For frames on a backend or in the cloud there's also the
-[iPhone app](/guide/ios).)
+[phone apps](/guide/ios).)
 
 <Callout title="On a microcontroller">
   [ESP32 frames](/guide/esp32) serve the same kind of [API](/guide/api#esp32) on port `80`, with
@@ -156,7 +156,8 @@ scripts and Home Assistant send no `Origin` and are unaffected. Behind your own 
 Frames have their own on-device scheduler: cron-like schedules (minute/hour/weekday) that can
 switch scenes, set a scene's fields or fire events - for example, a calendar during the day and art
 in the evening. An entry's fields are the scene's own, its refresh interval included, so an entry
-can slow a slideshow down from 10 pm on. Configure it under the frame's **Schedule** tab. The schedule runs on
+can slow a slideshow down from 10 pm on. An entry can also set the frame's
+[volume](/guide/settings#sound), or mute it for the night. Configure it under the frame's **Schedule** tab. The schedule runs on
 the frame, in the frame's own [time zone](/guide/settings#time-zone), so it keeps working with the
 backend off. **Enable schedule** turns the whole schedule off and on again without losing its
 entries, and an entry with **Entry enabled** off is kept but never fires - on every kind of

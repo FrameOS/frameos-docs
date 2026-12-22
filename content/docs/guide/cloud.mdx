@@ -6,8 +6,8 @@ description: Manage frames from cloud.frameos.net without running a backend - en
 [FrameOS Cloud](https://cloud.frameos.net) is the hosted way to run FrameOS. You create an account,
 point a frame at it, and manage that frame from a browser: assign scenes from the
 [scene store](/guide/scene-store), change settings, watch logs and metrics, queue firmware updates.
-There is no backend to install and nothing to keep running at home. On an iPhone or iPad, the
-[FrameOS app](/guide/ios) does the same from your phone.
+There is no backend to install and nothing to keep running at home. The
+[FrameOS app](/guide/ios) for iPhone, iPad and Android does the same from your phone.
 
 It is **one of three ways to run FrameOS**, next to a [standalone frame](/guide/standalone) and the
 [self-hosted backend](/guide/backend). Pick it when you don't want to host anything, or when your
@@ -267,7 +267,8 @@ and its scenes at `/frames/<id>/scenes/<sceneId>`.
 - **Progress.** Every push, firmware update, restart and reboot draws a progress bar on the
   frame's card, from the click to the first render. A firmware update reads *updating firmware
   42%*, *rebooting into 2026.10.19* or *update failed* with the device's reason, and **Update
-  all** next to *Active* in the sidebar updates every frame that's behind.
+  all** next to *Active* in the sidebar updates every frame that's behind, its scenes included. It asks
+  you first about any scene whose new version wants a permission it didn't have.
 - **Sleep forecast.** A frame that deep-sleeps says so before it halts: the sidebar and the
   frame's page show **asleep · wakes in 5 min** (or **overdue**) rather than a stale "last seen",
   and battery frames show their charge in place of the status dot - click it for the charge,
@@ -297,7 +298,8 @@ and its scenes at `/frames/<id>/scenes/<sceneId>`.
   keys its scenes actually ask for, pulled by the device over HTTPS. A scene preview in your
   browser may use the saved keys for a while after you sign in - two hours by default; a day, a
   week or only right after signing in on the **Security** page.
-- **Ask AI.** The frames home and every frame's page have an AI box. Ask *what's on the kitchen
+- **Ask AI.** The frames home and every frame's page have an AI box. **Report** under a reply tells us
+  about a bad one. Ask *what's on the kitchen
   frame right now?* or *put a weather scene on the hallway frame*: the chat answers from live data
   and acts with the same tools as the [MCP server](#developer), asking before anything that
   changes a frame, and the frames and scenes it names are links. A scene it installs is rendered
