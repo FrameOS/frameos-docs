@@ -8,6 +8,51 @@ them. What it has is a small JavaScript engine and a renderer written for this o
 [Building with JSX](/guide/jsx) is how to use it. You don't need this page for that, but it explains
 why some things are fast and others aren't.
 
+## The picture to keep in mind
+
+In a browser, React turns your `<div>`s into DOM nodes, compares each new version with the last, and
+changes only the nodes that differ. A frame does the same with a tree of its own.
+
+**Every element you write becomes a node.** It's the same small kind of node the frame uses for SVG: a tag,
+its attributes, its children. A `<div>` becomes one, and so do a `<span>` and an `<svg>` icon, so they all
+live in one tree. When a component runs again, its elements are matched against the nodes from last time:
+the same element keeps its old node, a different one gets a new node.
+
+Take a tile from the [light switches](/guide/jsx#components-and-state). This is what you write:
+
+```tsx
+<button className="rounded-2xl p-5 bg-white/10 …" onClick={…}>
+  <span className="text-3xl …">Kitchen</span>
+  <span className="text-xl …">Off</span>
+</button>
+```
+
+These are the nodes of the whole grid after a tap turns that light on:
+
+```text
+div                new, around the same three other tiles
+├─ button          new: its classes changed
+│  ├─ span         kept
+│  │  └─ Kitchen   kept
+│  └─ span         new, around a new text
+│     └─ On        new: it said Off
+├─ button          kept, with everything in it
+├─ button          kept, with everything in it
+└─ button          kept, with everything in it
+```
+
+And this is what the layout makes of that tile, a list of things to draw:
+
+```text
+rounded box   24,24  208×208  amber
+text          Kitchen         dark
+text          On              dark
+```
+
+The three kept tiles are the point. Their layout is still right, their entries in the list are still
+right, and their pixels are still on the screen, so they cost nothing. In the tile that changed,
+*Kitchen* keeps its node and its measurements, and is drawn again because its color comes from the button.
+
 ## From a tap to the pixels
 
 <div className="not-prose my-6 grid gap-3 sm:grid-cols-5">
@@ -19,12 +64,12 @@ why some things are fast and others aren't.
   <div className="rounded-xl border bg-fd-card p-4">
     <div className="text-xs font-medium text-fd-muted-foreground">2</div>
     <div className="font-semibold">Compare</div>
-    <div className="mt-1 text-sm text-fd-muted-foreground">What they returned with what they returned before</div>
+    <div className="mt-1 text-sm text-fd-muted-foreground">Their elements with the nodes from last time</div>
   </div>
   <div className="rounded-xl border bg-fd-card p-4">
     <div className="text-xs font-medium text-fd-muted-foreground">3</div>
     <div className="font-semibold">Lay out</div>
-    <div className="mt-1 text-sm text-fd-muted-foreground">The parts that are new, from their classes</div>
+    <div className="mt-1 text-sm text-fd-muted-foreground">The new nodes, from their classes</div>
   </div>
   <div className="rounded-xl border bg-fd-card p-4">
     <div className="text-xs font-medium text-fd-muted-foreground">4</div>
@@ -41,8 +86,7 @@ why some things are fast and others aren't.
 One idea runs through all five: **what didn't change stays the same object in memory.** A step doesn't
 have to work out whether something changed. It sees the same object as last time and moves on.
 
-Here is that for one tap on the [light switches](/guide/jsx#components-and-state). On the right,
-marked in red, is the part of the screen that changed:
+Here is that tap on the screen. On the right, marked in red, is the part that was drawn again:
 
 ![Four dark tiles, and the same four after a tap with the first one yellow and a red outline around it](/images/guide/jsx/damage.webp)
 
@@ -59,15 +103,18 @@ settings, its refresh interval, or its own hooks.
 
 ## 2. Compare
 
-React keeps a record of every element. That's a lot of small records for a microcontroller, so a frame
-remembers **components only**. A `<div>` leaves behind nothing but the box it became.
+React keeps two things for every element: a record of its own, and the DOM node. That's a lot for a
+microcontroller, so a frame keeps **the node only**. Components do get a record, because they have state
+to remember.
 
-To tell whether a `<div>` is the one from last time, the frame looks at its place and a short
-fingerprint of what it says: its tag, its classes, its text. The same fingerprint in the same place is
-the same box, and nothing in it is read again.
+There's no second tree to compare with, either. The frame goes through what a component returned, element
+by element, next to the nodes that component made last time. It takes a short fingerprint of each element,
+its tag and its attributes, and looks for a node with the same one in the same place. If there is one and
+its children are the same nodes too, that node is used again as it is. If not, a new node is made around
+whichever children could be kept. A node is never edited once it's made.
 
 Handlers aren't part of the fingerprint. `onClick={() => setOn(!on)}` is a new function every time a
-component runs, and in many React apps that alone makes children run again. Here the box only knows
+component runs, and in many React apps that alone makes children run again. Here the node only knows
 "the first handler of this component", and the function is looked up when the tap comes. So there's
 rarely a reason for `useCallback`.
 
@@ -96,8 +143,8 @@ An entry that didn't change is the same entry. The frame compares the new list w
 the screen, and what's left over is up to six rectangles that need drawing. When a clock goes from
 14:32 to 14:33, that's one digit.
 
-FrameOS used to write an SVG here and read it back, for every picture. Leaving that out made everything
-after it simpler, and it's why the list can be compared so cheaply.
+Until December 2026 the layout made an SVG here, and the SVG renderer read it back for every picture. Now
+your `<div>`s go from nodes straight to this list, and only an `<svg>` you wrote yourself is drawn as one.
 
 ## 5. Draw
 
