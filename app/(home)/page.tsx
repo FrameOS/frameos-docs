@@ -63,6 +63,11 @@ const useCases: {
     link: { label: 'Scene store', href: links.sceneStore },
     slides: [
       {
+        src: '/images/photos/e1004-mega-weather.jpg',
+        alt: 'A Seeed reTerminal E1004 in a black picture frame on a wooden desk by a glass lamp, showing the Mega weather scene',
+        label: 'Mega weather on a reTerminal E1004',
+      },
+      {
         src: '/images/photos/kitchen-mega-weather.jpg',
         video: '/videos/kitchen-mega-weather.mp4',
         alt: 'Mega weather coming in on a color e-ink frame on a kitchen wall, then a closer look at the forecast',
@@ -101,10 +106,16 @@ const useCases: {
     link: { label: 'ESP32 guide', href: '/guide/esp32' },
     slides: [
       {
-        src: '/images/devices/seeed-reterminal-sticky.jpg',
-        alt: 'A hand holding the Seeed reTerminal Sticky, listening for a voice request',
+        src: '/images/photos/sticky-window.jpg',
+        alt: 'A hand holding a Seeed reTerminal Sticky by a garden window, its screen a table of contents of its scenes',
         label: 'reTerminal Sticky',
-        position: '60% 50%',
+        position: '55% 50%',
+      },
+      {
+        src: '/images/photos/sticky-hacker-news.jpg',
+        alt: 'A reTerminal Sticky on a flowered tablecloth next to a laptop, showing the front page of Hacker News',
+        label: 'Hacker News on a Sticky',
+        position: '0% 50%',
       },
       {
         src: '/images/photos/sticky-dvd-logo.jpg',
@@ -113,10 +124,9 @@ const useCases: {
         label: 'DVD logo bounce on a Sticky',
       },
       {
-        src: `${MOCKUPS}/x4pro-reading.jpg`,
-        alt: 'A hand holding a pocket e-reader on a sofa, reading a page of Pride and Prejudice in the Books scene',
-        label: 'XTEINK X4 Pro with Books',
-        mockup: true,
+        src: '/images/photos/sticky-fridge.jpg',
+        alt: 'A reTerminal Sticky on a fridge door next to a child\'s drawing, "The end" written on its screen by finger',
+        label: 'On the fridge',
       },
       {
         src: `${MOCKUPS}/mosaico-tado.jpg`,
@@ -143,6 +153,11 @@ const useCases: {
         video: '/videos/sticky-todo.mp4',
         alt: 'Typing a new item into a shared to-do list on the reTerminal Sticky with its on-screen keyboard',
         label: 'A shared to-do list',
+      },
+      {
+        src: '/images/photos/sticky-sketchbook.jpg',
+        alt: '"Buy milk" written by finger in the Sketchbook scene on a reTerminal Sticky',
+        label: 'Sketchbook, written with a finger',
       },
       {
         src: '/images/photos/sensecap-smart-home.jpg',
@@ -523,6 +538,14 @@ const aiWays: {
   },
 ];
 
+// One voice request on a reTerminal Sticky, start to finish, under the AI cards.
+const voiceSteps = [
+  { src: '/images/photos/sticky-voice-1.jpg', alt: 'A hand holding a reTerminal Sticky showing its list of scenes', caption: 'Hold the button and talk' },
+  { src: '/images/photos/sticky-voice-2.jpg', alt: 'The Sticky shows the words "Make me a BBC news reader." and "Thinking..."', caption: '"Make me a BBC news reader."' },
+  { src: '/images/photos/sticky-voice-3.jpg', alt: 'The Sticky shows "Building the scene... 48 s"', caption: 'The AI writes the scene' },
+  { src: '/images/photos/sticky-voice-4.jpg', alt: 'The finished news reader on the Sticky: a list of BBC headlines to tap', caption: 'About a minute later, headlines to tap' },
+];
+
 function SectionTitle({ kicker, title, sub }: { kicker?: string; title: React.ReactNode; sub?: React.ReactNode }) {
   return (
     // The title may run wider than the text under it, so it stays on one line where it fits;
@@ -891,6 +914,23 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          <ol className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {voiceSteps.map((step, i) => (
+              <li key={step.src}>
+                <Image
+                  src={step.src}
+                  alt={step.alt}
+                  width={720}
+                  height={900}
+                  sizes="(min-width: 1024px) 270px, 50vw"
+                  className="aspect-[4/5] w-full rounded-xl border object-cover"
+                />
+                <p className="mt-2 text-sm text-fd-muted-foreground">
+                  <span className="font-semibold text-fd-foreground">{i + 1}.</span> {step.caption}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

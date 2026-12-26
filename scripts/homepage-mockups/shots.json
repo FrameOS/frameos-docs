@@ -29,15 +29,6 @@
     "prompt": "Three color e-paper picture frames of different sizes side by side on a wooden shelf: a tiny 4-inch one, a 7.3-inch one and a 13.3-inch one, in simple 3D-printed frames of white, light wood and black. Each matte e-ink screen shows a different color photo (a beach at sunset, a mountain lake, a dog in a field), colors slightly muted like a print. Daylight, plants and a few books around."
   },
   {
-    "id": "x4pro-reading",
-    "card": "Handhelds & readers",
-    "refs": [
-      "public/images/devices/xteink-x4.jpg",
-      "public/images/scenes/samples/books.jpg"
-    ],
-    "prompt": "A hand holding the small black pocket e-reader from the first reference image, on a sofa with a blanket and a cup of tea. Its grayscale e-ink screen shows a page of a novel laid out like the second reference image, in black and white. Cozy evening lamp light. No logo or brand name on the device."
-  },
-  {
     "id": "mosaico-tado",
     "card": "Handhelds & readers",
     "refs": [
