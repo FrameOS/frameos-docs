@@ -1,0 +1,138 @@
+[
+  {
+    "id": "calendar-kitchen",
+    "card": "Calendars & dashboards",
+    "refs": [
+      "public/images/scenes/samples/calendar-month.jpg"
+    ],
+    "prompt": "A 13.3-inch color e-paper picture frame in a simple light wood frame hangs on a kitchen wall beside a window, above a counter with a fruit bowl and a kettle. Its matte, paper-like e-ink screen shows exactly the month calendar in the reference image, with e-paper's slightly muted colors and no glow. Morning daylight. The frame is seen from a slight angle, filling about half the picture."
+  },
+  {
+    "id": "garmin-desk",
+    "card": "Calendars & dashboards",
+    "refs": [
+      "public/images/scenes/samples/garmin.jpg"
+    ],
+    "prompt": "A 7.3-inch color e-paper frame on a small stand on a wooden desk, next to a pair of running shoes, a sports watch and a water bottle. Its matte e-ink screen shows exactly the fitness dashboard in the reference image, in e-paper's muted colors. Early morning light from the side."
+  },
+  {
+    "id": "home-assistant-wall",
+    "card": "Calendars & dashboards",
+    "refs": [
+      "public/images/scenes/samples/home-assistant-remote.jpg"
+    ],
+    "prompt": "A 4-inch square white touch screen panel mounted on a wall next to a light switch in a modern living room. A finger is about to tap one of the cards. The bright LCD shows exactly the smart home remote in the reference image. Evening, warm lamps in the background, out of focus."
+  },
+  {
+    "id": "frames-small-and-large",
+    "card": "Picture frames",
+    "prompt": "Three color e-paper picture frames of different sizes side by side on a wooden shelf: a tiny 4-inch one, a 7.3-inch one and a 13.3-inch one, in simple 3D-printed frames of white, light wood and black. Each matte e-ink screen shows a different color photo (a beach at sunset, a mountain lake, a dog in a field), colors slightly muted like a print. Daylight, plants and a few books around."
+  },
+  {
+    "id": "mosaico-tado",
+    "card": "Handhelds & readers",
+    "refs": [
+      "public/images/scenes/samples/tado-thermostat.jpg"
+    ],
+    "prompt": "A hand holding a small handheld electronics board in a translucent rounded case, with a vivid 2-inch rounded-square AMOLED screen and two small buttons. The screen shows exactly the thermostat dial from the reference image, bright on deep black. Living room with a radiator in the background, out of focus."
+  },
+  {
+    "id": "keyboard-code-editor",
+    "card": "Touch apps",
+    "refs": [
+      "public/images/scenes/samples/code-editor.jpg"
+    ],
+    "prompt": "A 10-inch touch screen on a small stand on a desk, a bare Raspberry Pi board with a short cable behind it, a compact mechanical keyboard and a mouse in front of it. The screen shows exactly the code editor from the reference image. A person's hands are typing. Desk lamp, evening."
+  },
+  {
+    "id": "spotify-kitchen",
+    "card": "Music",
+    "refs": [
+      "public/images/scenes/samples/spotify-remote.jpg"
+    ],
+    "prompt": "A 4-inch square touch screen in a white case stands on a kitchen counter next to a fabric-covered smart speaker without any logo. The screen shows exactly the music player from the reference image. Herbs, a cutting board and a window in the background, daylight."
+  },
+  {
+    "id": "radio-shelf",
+    "card": "Music",
+    "refs": [
+      "public/images/scenes/samples/internet-radio.jpg"
+    ],
+    "prompt": "A 5-inch screen in a small walnut case stands on a bookshelf next to a pair of small bookshelf speakers and a Raspberry Pi. The screen shows exactly the internet radio player from the reference image. Warm evening light, records and books around."
+  },
+  {
+    "id": "jellyfin-tv",
+    "card": "Video",
+    "refs": [
+      "public/images/scenes/samples/jellyfin.jpg"
+    ],
+    "prompt": "A 55-inch TV on a living room wall above a low media console, showing exactly the media library home screen from the reference image. A tiny Raspberry Pi with a short HDMI cable sits on the console. A sofa and a coffee table with popcorn in the foreground, evening, dim lamps."
+  },
+  {
+    "id": "camera-wall-workshop",
+    "card": "Video",
+    "refs": [
+      "public/images/scenes/samples/camera-wall.jpg"
+    ],
+    "prompt": "A 24-inch monitor mounted on a pegboard wall in a tidy garage workshop with tools, showing exactly the four camera feeds from the reference image. A workbench in front. Cool daylight from a garage door."
+  },
+  {
+    "id": "windows98-pi",
+    "card": "Desktops",
+    "refs": [
+      "public/images/scenes/samples/windows-98.jpg"
+    ],
+    "prompt": "A small 10-inch HDMI monitor on a desk with a Raspberry Pi beside it, a beige retro-style keyboard and a mouse on a mouse pad in front. The screen shows exactly the retro desktop with windows from the reference image. A hand on the mouse. Nostalgic warm desk lamp light."
+  },
+  {
+    "id": "macos-touch",
+    "card": "Desktops",
+    "refs": [
+      "public/images/scenes/samples/macos.jpg"
+    ],
+    "prompt": "A 4-inch square touch screen in a white case on a desk, a finger dragging a window on it. The bright LCD shows exactly the desktop with windows from the reference image. Clean minimal desk, daylight."
+  },
+  {
+    "id": "cafe-menu",
+    "card": "Signage",
+    "prompt": "A 13.3-inch color e-paper display in a thin black frame on a small stand on a café counter, next to an espresso machine and a jar of biscotti. Its matte, paper-like screen shows a clean coffee menu in elegant typography: a heading 'Coffee', then 'Espresso 2.50', 'Cappuccino 3.40', 'Flat white 3.80', 'Croissant 2.90', with a small illustrated coffee cup, in e-paper's muted colors. Warm café light, people out of focus."
+  },
+  {
+    "id": "shop-window",
+    "card": "Signage",
+    "prompt": "A large 32-inch portrait color e-paper display stands on a floor stand behind a shop window of a small clothing boutique, seen from the street. Its matte screen shows a simple poster: 'Winter sale' in large type, '30% off knitwear' below and a photo of a wool sweater, in e-paper's muted colors. Reflections of the street on the glass, overcast day."
+  },
+  {
+    "id": "opening-hours-door",
+    "card": "Signage",
+    "prompt": "A small 7.5-inch black-and-white e-paper sign in a slim white case hangs on the glass door of a small bakery, seen from outside. Its screen shows 'Open' in large letters and below 'Mon to Fri 7:00 to 18:00', 'Sat 8:00 to 14:00', 'Sun closed', crisp black on paper white. Morning light, the bakery's shelves of bread blurred inside."
+  },
+  {
+    "id": "fleet-update",
+    "card": "Fleets",
+    "prompt": "A large workbench in a bright studio with about twelve small screens of different sizes standing in rows: e-paper frames and small touch LCDs, each showing a simple progress bar and the word 'Updating', at different stages. A laptop at the side. Daylight, tidy, overhead three-quarter view."
+  },
+  {
+    "id": "agent-desk",
+    "card": "Fleets",
+    "prompt": "A laptop on a wooden desk shows a terminal-style chat window with an AI assistant that has just installed scenes on frames. Beside the laptop stand three small e-paper frames, showing a month calendar, a weather forecast and a photo of a mountain. Morning light, a coffee mug. No logos."
+  },
+  {
+    "id": "office-room-signs",
+    "card": "Commercial",
+    "prompt": "A bright modern office corridor with glass-walled meeting rooms on one side. Beside each meeting room door hangs a small 7-inch e-paper sign in a slim white case, all alike, each showing the room's name and its bookings in crisp black and red on paper white: the nearest says 'Oslo' in large type and 'Free until 14:00' below, the next 'Lisbon' and 'In use until 11:30'. Further down the corridor more of the same signs. People out of focus in a meeting room. Clean, corporate, Scandinavian design, daylight."
+  },
+  {
+    "id": "self-hosted-server",
+    "card": "Management",
+    "refs": [
+      "public/images/blog/cloud-frames.jpg"
+    ],
+    "prompt": "A tidy home office shelf with a small fanless mini PC server, a network switch with a few blinking lights and neatly bundled ethernet cables. In front, on the desk, an open laptop shows exactly the web page from the reference image, a dashboard of frames with their pictures. Beside the laptop a small color e-paper frame shows a photo of a mountain. Evening desk lamp light."
+  },
+  {
+    "id": "tv-video-loop",
+    "card": "Commercial",
+    "prompt": "A plain 43-inch TV mounted on the wall of a small bakery above the counter, playing a video: a close-up of golden loaves being pulled from a wood-fired oven, slight motion blur of the baker's peel. A tiny Raspberry Pi in a small case is stuck to the wall below the TV, a short HDMI cable going up into it. Bread on wooden shelves, a cash register and a customer out of focus. Warm morning light."
+  }
+]

@@ -24,8 +24,15 @@ list of tested panels) must agree: `npm run check:devices`, which runs before ev
 when a 🟢 / 🟡 / ⚪ next to a device link says otherwise. Change the frontmatter first, then the
 text.
 
-The landing page is `app/(home)/page.tsx` - the photo slideshow, app-tour slides, and feature
-cards are plain data arrays at the top of that file.
+The landing page is `app/(home)/page.tsx` - the use-case cards (`useCases`: a sentence, one link, a
+`note` where it runs only somewhere, and a few rotating pictures), app-tour slides, and feature cards are plain data arrays
+at the top of that file. A card opens on a photo or a clip of a frame in a room (clips are 800x600 H.264 in `public/videos`, their first frame the poster); a scene's screenshot is
+`fit: 'contain'` and is shown as a screen. A picture marked `mockup: true` is made by AI
+(`scripts/homepage-mockups`: a prompt per shot, with the scene's own screenshot as a reference so the
+screen shows what FrameOS draws) and is labelled "AI mockup" on the page; replace its file with a real
+photo and drop the mark. A picture can also be a `placeholder` that says what should be pictured. Room
+photos for the cards are in `public/images/home`, mockups in `public/images/home/mockups`, at most
+1200 px.
 
 ## Development
 
