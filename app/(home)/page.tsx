@@ -63,9 +63,9 @@ const useCases: {
     link: { label: 'Scene store', href: links.sceneStore },
     slides: [
       {
-        src: '/images/photos/e1004-mega-weather.jpg',
-        alt: 'A Seeed reTerminal E1004 in a black picture frame on a wooden desk by a glass lamp, showing the Mega weather scene',
-        label: 'Mega weather on a reTerminal E1004',
+        src: '/images/photos/pi-zero-mega-weather.jpg',
+        alt: 'A color e-ink frame in a black 3D-printed case, run by a Raspberry Pi Zero 2 W, on a wooden desk by a glass lamp, showing the Mega weather scene',
+        label: 'Mega weather on a Pi Zero 2 W',
       },
       {
         src: '/images/photos/kitchen-mega-weather.jpg',
