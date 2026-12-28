@@ -221,7 +221,10 @@ export function Slideshow({
           the column is narrow, two where it's wide. */}
       <figcaption className="mt-3 flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
         <span className="line-clamp-3 min-h-[3.75rem] text-sm leading-5 text-fd-muted-foreground xl:line-clamp-2 xl:min-h-[2.5rem]">
-          {slides[index].caption}
+          {/* An element of its own per slide: a browser's translator puts elements of its own
+              where the text nodes were, and React, taking the old caption out node by node,
+              then throws ("not a child of this node") and the whole page goes with it. */}
+          <span key={index}>{slides[index].caption}</span>
         </span>
         <span className="order-first flex shrink-0 gap-1.5 self-center lg:order-none lg:self-auto lg:pt-1.5">
           {slides.map((slide, i) => (

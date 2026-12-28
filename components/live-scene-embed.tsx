@@ -242,7 +242,10 @@ export function LiveSceneEmbed({
         ) : null}
       </div>
       {shownCaption ? (
-        <p className="mx-auto mt-3 max-w-3xl text-center text-sm text-fd-muted-foreground">{shownCaption}</p>
+        <p className="mx-auto mt-3 max-w-3xl text-center text-sm text-fd-muted-foreground">
+          {/* Its own element per caption, as in slideshow.tsx: a translated one can only go whole. */}
+          <span key={`${scene.key}-${ready}`}>{shownCaption}</span>
+        </p>
       ) : null}
     </div>
   );

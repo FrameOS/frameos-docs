@@ -102,7 +102,8 @@ export function LightboxOverlay({
       ) : null}
       {caption ? (
         <p className="max-w-3xl text-center text-sm text-white/80" onClick={(e) => e.stopPropagation()}>
-          {caption}
+          {/* Its own element per picture, as in slideshow.tsx: a translated one can only go whole. */}
+          <span key={src}>{caption}</span>
         </p>
       ) : null}
     </div>
