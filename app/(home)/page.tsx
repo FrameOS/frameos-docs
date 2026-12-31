@@ -13,9 +13,7 @@ import { links } from '@/lib/shared';
 // "What can you do with it?", under the hero: one card each, home uses first. A card is a sentence,
 // the pictures that show it (a frame in a room first, then the scenes; `fit: 'contain'` shows a
 // screenshot whole, as a screen), one link, and a `note` where it runs only somewhere ("Linux only").
-// A picture marked `mockup` is made by AI (scripts/homepage-mockups) to show what the photo should
-// be: replace it with a real one and drop the mark. A `placeholder` says what to photograph.
-const MOCKUPS = '/images/home/mockups';
+// A `placeholder` says what to photograph.
 const SAMPLES = '/images/scenes/samples';
 const useCases: {
   title: string;
@@ -25,40 +23,29 @@ const useCases: {
   slides: CardSlide[];
 }[] = [
   {
-    title: 'Picture frames',
-    body: 'Photos and art on color e-ink that looks like a print, from a 4" desk frame to a 31.5" poster.',
+    title: 'Photo frames',
+    body: 'Photos and art on color e-ink, from a 4" desk frame to a 31.5" poster. Upload your own, or connect your photo library.',
     link: { label: 'Photos guide', href: '/guide/photos' },
     slides: [
+      {
+        src: '/images/photos/red-panda-shelf.jpg',
+        alt: 'A Pimoroni Inky Impression 13.3 inch color e-ink display in a white case above a shelf with a lit globe, showing a painting of a red panda dressed as an archer',
+        label: 'Pimoroni Inky Impression 13.3"',
+      },
       {
         src: '/images/photos/frame-13in3-spectra6.jpg',
         alt: '13.3 inch Spectra 6 color e-ink panel in a 3D-printed rosewood frame',
         label: '13.3" Spectra 6 in a printed frame',
       },
       {
-        src: '/images/home/em32dx-millennium-bridge.jpg',
-        alt: 'A 31.5 inch Samsung color e-paper display on a living room wall, showing a photo of the Millennium Bridge and St Paul\'s Cathedral in London',
+        src: '/images/home/em32dx-floor-lamp.jpg',
+        alt: 'A 31.5 inch Samsung color e-paper display on a living room wall next to a lit floor lamp, showing a photo of the Millennium Bridge in London',
         label: '31.5" Samsung EM32DX',
-      },
-      {
-        src: '/images/home/em32dx-by-the-lamp.jpg',
-        alt: 'The same 31.5 inch Samsung display from further back, on the wall next to a lit floor lamp',
-        label: '31.5" next to a floor lamp',
-      },
-      {
-        src: `${MOCKUPS}/frames-small-and-large.jpg`,
-        alt: 'Three color e-paper frames of 4, 7.3 and 13.3 inches on a shelf, showing a sunset, a mountain lake and a dog',
-        label: 'From 4" to 13.3"',
-        mockup: true,
-      },
-      {
-        src: '/images/home/frame-kitchen-wall.jpg',
-        alt: 'A white 3D-printed e-ink frame on a kitchen wall, showing a photo of a dish',
-        label: 'On the kitchen wall',
       },
       {
         src: '/images/home/small-panels.jpg',
         alt: 'Two small color e-ink panels showing a flamingo and flying geese, next to a toy coffee cup',
-        label: 'Small panels',
+        label: 'Smaller older panels',
       },
     ],
   },
@@ -73,44 +60,30 @@ const useCases: {
         label: 'Mega weather on a Pi Zero 2 W',
       },
       {
-        src: '/images/photos/calendar-pegboard.jpg',
+        src: '/images/photos/pegboard-calendar.jpg',
         alt: 'A color e-ink frame in a speckled white case on a pegboard, showing a month of events in the Calendar scene',
         label: 'Calendar on the pegboard',
       },
       {
-        src: '/images/photos/e1004-mega-weather.jpg',
-        alt: 'A Seeed reTerminal E1004 on a wall, its color e-ink screen showing the Mega weather scene in portrait',
-        label: 'Mega weather on a reTerminal E1004',
+        src: '/images/photos/garmin-running-wall.jpg',
+        alt: "A color e-ink frame in a white case on a wall, showing the Garmin running scene: the week's distance, the last run and race times",
+        label: 'Garmin running',
       },
       {
-        src: `${MOCKUPS}/garmin-desk.jpg`,
-        alt: 'A 7.3 inch e-paper frame on a desk next to running shoes and a watch, showing the Garmin scene',
-        label: 'Garmin on the desk',
-        mockup: true,
+        src: '/images/photos/world-clock.jpg',
+        alt: 'An e-ink frame in a white case on a wall, showing the World clock scene: a map and the time in seven cities',
+        label: 'World clock',
       },
       {
-        src: `${MOCKUPS}/home-assistant-wall.jpg`,
-        alt: 'A square touch screen by a light switch showing the Home Assistant remote, a finger about to tap it',
-        label: 'Home Assistant by the light switch',
-        mockup: true,
-      },
-      {
-        src: '/images/photos/kitchen-mega-weather.jpg',
-        video: '/videos/kitchen-mega-weather.mp4',
-        alt: 'Mega weather coming in on a color e-ink frame on a kitchen wall, then a closer look at the forecast',
-        label: 'Mega weather in the kitchen',
-      },
-      {
-        src: '/images/home/frame-by-the-door.jpg',
-        alt: "An e-ink frame in a white case above a light switch, showing which windows are open and the week's weather",
-        label: 'Windows and weather by the door',
-        fit: 'contain',
+        src: '/images/photos/em32dx-lisbon-map.jpg',
+        alt: 'A 31.5 inch Samsung color e-paper display on a wall, showing a street map of Lisbon',
+        label: 'Map of Lisbon on a 31.5" EM32DX',
       },
     ],
   },
   {
-    title: 'Handhelds & readers',
-    body: 'Pocket boards with keys and a battery, running real apps: ePub and PDF readers, a thermostat, a voice assistant.',
+    title: 'Pocket readers',
+    body: 'Pocket e-paper with a battery, running real apps: ePub and PDF readers, Hacker News, a voice assistant.',
     note: 'On ESP32 boards',
     link: { label: 'ESP32 guide', href: '/guide/esp32' },
     slides: [
@@ -121,34 +94,27 @@ const useCases: {
         position: '55% 50%',
       },
       {
-        src: '/images/photos/sticky-hacker-news.jpg',
-        alt: 'A reTerminal Sticky on a flowered tablecloth next to a laptop, showing the front page of Hacker News',
-        label: 'Hacker News on a Sticky',
-        position: '0% 50%',
-      },
-      {
         src: '/images/photos/sticky-dvd-logo.jpg',
         video: '/videos/sticky-dvd-logo.mp4',
         alt: 'The DVD logo bouncing around the e-paper screen of a reTerminal Sticky lying on a table',
         label: 'DVD logo bounce on a Sticky',
       },
       {
+        src: '/images/photos/sticky-hacker-news.jpg',
+        alt: 'A reTerminal Sticky on a flowered tablecloth next to a laptop, showing the front page of Hacker News',
+        label: 'Hacker News on a Sticky',
+        position: '0% 50%',
+      },
+      {
         src: '/images/photos/sticky-fridge.jpg',
         alt: 'A reTerminal Sticky on a fridge door next to a child\'s drawing, "The end" written on its screen by finger',
         label: 'On the fridge',
       },
-      {
-        src: `${MOCKUPS}/mosaico-tado.jpg`,
-        alt: 'A hand holding a small board with an AMOLED screen showing the tado° thermostat dial',
-        label: 'ESP-Mosaico with tado°',
-        mockup: true,
-      },
-      { src: `${SAMPLES}/pdf-viewer.jpg`, alt: 'The PDF viewer scene showing a magazine page', label: 'PDF viewer', fit: 'contain' },
     ],
   },
   {
     title: 'Touch apps',
-    body: 'Forms, lists and sliders that answer a tap in a tenth of a second, with an on-screen keyboard or a real one.',
+    body: 'Forms, lists and sliders written in JSX. They answer a tap in a tenth of a second, with an on-screen keyboard or a real one.',
     link: { label: 'JSX guide', href: '/guide/apps#jsx-uis' },
     slides: [
       {
@@ -174,12 +140,6 @@ const useCases: {
         alt: 'Tapping the tiles of the Smart home demo on a Seeed SenseCAP Indicator, each switching at once',
         label: 'Smart home demo on a SenseCAP Indicator',
       },
-      {
-        src: `${MOCKUPS}/keyboard-code-editor.jpg`,
-        alt: 'Typing on a keyboard in front of a touch screen and a Raspberry Pi, showing the Code editor scene',
-        label: 'Code editor with a keyboard and mouse',
-        mockup: true,
-      },
       { src: `${SAMPLES}/terminal-app.jpg`, alt: "The Terminal scene: the frame's console commands on its screen", label: 'Terminal', fit: 'contain' },
     ],
   },
@@ -196,34 +156,28 @@ const useCases: {
         label: 'Internet radio on an ESP32 watch',
       },
       {
-        src: '/images/photos/pi-archive-films.jpg',
-        video: '/videos/pi-archive-films.mp4',
-        alt: 'A silent film playing in the Archive films scene on a small square screen driven by a Raspberry Pi',
-        label: 'Archive films on a Pi',
-      },
-      {
-        src: `${MOCKUPS}/spotify-kitchen.jpg`,
-        alt: 'A square touch screen on a kitchen counter next to a speaker, showing the Spotify remote',
-        label: 'Spotify remote by the speaker',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/jellyfin-tv.jpg`,
-        alt: 'A TV on a living room wall showing the Jellyfin scene, a Raspberry Pi on the console below',
-        label: 'Jellyfin on the TV',
-        mockup: true,
+        src: '/images/photos/pi-archive-films-square.jpg',
+        video: '/videos/pi-archive-films-square.mp4',
+        alt: 'A silent film playing in the Archive films scene on a small square screen driven by a 32-bit Raspberry Pi Zero',
+        label: 'Native MP4 playback on a 32-bit Pi Zero',
       },
       { src: `${SAMPLES}/mixtape.jpg`, alt: 'The Mixtape scene: a skinned music player with an equalizer and a playlist', label: 'Mixtape', fit: 'contain' },
       { src: `${SAMPLES}/video-player.jpg`, alt: 'The Video player scene playing a fractal video, with its controls', label: 'Video player', fit: 'contain' },
     ],
   },
   {
-    title: 'Management',
+    title: 'Fleet management',
     body: 'One frame or a fleet, from the web, the iPhone app or the Android app: push scenes, update every frame at once, script it all with MCP.',
     note: 'Cloud or self-hosted',
     link: { label: 'Cloud guide', href: '/guide/cloud' },
     slides: [
       { src: '/images/blog/cloud-frames.jpg', alt: 'The frames page of FrameOS Cloud: each frame with its scenes and what it shows', label: 'FrameOS Cloud', fit: 'contain' },
+      {
+        src: '/images/home/self-hosted-backend.jpg',
+        alt: 'The frames page of a self-hosted FrameOS backend: a kitchen, a living room and an office frame with their scenes',
+        label: 'Self-hosted backend',
+        fit: 'contain',
+      },
       {
         src: '/images/home/iphone-app.jpg',
         alt: 'The FrameOS iPhone app: the list of frames, a frame with its scenes and buttons, and clocks from the scene store',
@@ -233,24 +187,6 @@ const useCases: {
         src: '/images/home/android-app.jpg',
         alt: 'The FrameOS Android app: the list of frames, a frame with its scenes and buttons, and weather scenes from the scene store',
         label: 'The Android app',
-      },
-      {
-        src: `${MOCKUPS}/fleet-update.jpg`,
-        alt: 'A workbench with a dozen e-paper frames and touch screens, each showing an update in progress',
-        label: 'Update all',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/self-hosted-server.jpg`,
-        alt: 'A laptop showing the frames page, below a shelf with a small home server and a network switch',
-        label: 'Self-hosted, on your own server',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/agent-desk.jpg`,
-        alt: 'A laptop with an AI agent in a terminal next to three e-paper frames showing a calendar, the weather and a photo',
-        label: 'An AI agent over MCP',
-        mockup: true,
       },
     ],
   },
