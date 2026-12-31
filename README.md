@@ -24,8 +24,12 @@ list of tested panels) must agree: `npm run check:devices`, which runs before ev
 when a 🟢 / 🟡 / ⚪ next to a device link says otherwise. Change the frontmatter first, then the
 text.
 
-The landing page is `app/(home)/page.tsx` - the photo slideshow, app-tour slides, and feature
-cards are plain data arrays at the top of that file.
+The landing page is `app/(home)/page.tsx` - the use-case cards (`useCases`: a sentence, one link, a
+`note` where it runs only somewhere, and a few rotating pictures), app-tour slides, and feature cards are plain data arrays
+at the top of that file. A card opens on a photo or a clip of a frame in a room (clips are 800x600 H.264 in `public/videos`, their first frame the poster); a scene's screenshot is
+`fit: 'contain'` and is shown as a screen. A picture can also be a
+`placeholder` that says what should be pictured. Photos for the cards are in `public/images/photos` and
+`public/images/home`, at most 1400 px.
 
 ## Development
 
