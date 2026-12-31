@@ -56,23 +56,23 @@ const useCases: {
     slides: [
       {
         src: '/images/photos/pi-zero-mega-weather.jpg',
-        alt: 'A color e-ink frame in a black 3D-printed case, run by a Raspberry Pi Zero 2 W, on a wooden desk by a glass lamp, showing the Mega weather scene',
-        label: 'Mega weather on a Pi Zero 2 W',
+        alt: 'A 13.3 inch color e-ink frame in a black 3D-printed case, run by a Raspberry Pi Zero 2 W, on a wooden desk by a glass lamp, showing the Mega weather scene',
+        label: 'Mega weather on a 13.3" panel, Pi Zero 2 W',
       },
       {
         src: '/images/photos/pegboard-calendar.jpg',
-        alt: 'A color e-ink frame in a speckled white case on a pegboard, showing a month of events in the Calendar scene',
-        label: 'Calendar on the pegboard',
+        alt: 'A 13.3 inch color e-ink frame in a speckled white case on a pegboard, showing a month of events in the Calendar scene',
+        label: 'Calendar on a 13.3" panel',
       },
       {
         src: '/images/photos/garmin-running-wall.jpg',
-        alt: "A color e-ink frame in a white case on a wall, showing the Garmin running scene: the week's distance, the last run and race times",
-        label: 'Garmin running',
+        alt: "A 7.3 inch color e-ink frame in a white case on a wall, showing the Garmin running scene: the week's distance, the last run and race times",
+        label: 'Garmin running on a 7.3" panel',
       },
       {
         src: '/images/photos/world-clock.jpg',
-        alt: 'An e-ink frame in a white case on a wall, showing the World clock scene: a map and the time in seven cities',
-        label: 'World clock',
+        alt: 'A 10.3 inch e-ink frame in a white case on a wall, showing the World clock scene: a map and the time in seven cities',
+        label: 'World clock on a 10.3" panel',
       },
       {
         src: '/images/photos/em32dx-lisbon-map.jpg',
@@ -102,7 +102,7 @@ const useCases: {
       {
         src: '/images/photos/sticky-book.jpg',
         alt: 'A page of the novel "Confessions of Zeno" in the book reader on a Seeed reTerminal Sticky',
-        label: 'Reading a book on a Sticky',
+        label: 'Reading an ePub on a Sticky',
       },
       {
         src: '/images/photos/sticky-hacker-news.jpg',
@@ -177,7 +177,7 @@ const useCases: {
     ],
   },
   {
-    title: 'Fleet management',
+    title: 'Management',
     body: 'One frame or a fleet, from the web, the iPhone app or the Android app: push scenes, update every frame at once, script it all with MCP.',
     note: 'Cloud or self-hosted',
     link: { label: 'Cloud guide', href: '/guide/cloud' },
