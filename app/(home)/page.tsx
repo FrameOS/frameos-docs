@@ -35,9 +35,14 @@ const useCases: {
         label: '13.3" Spectra 6 in a printed frame',
       },
       {
-        src: '/images/home/em32dx-living-room.jpg',
-        alt: 'A 31.5 inch Samsung color e-paper display on a living room wall by a floor lamp, showing a photo of a man on a cliff by the sea',
+        src: '/images/home/em32dx-millennium-bridge.jpg',
+        alt: 'A 31.5 inch Samsung color e-paper display on a living room wall, showing a photo of the Millennium Bridge and St Paul\'s Cathedral in London',
         label: '31.5" Samsung EM32DX',
+      },
+      {
+        src: '/images/home/em32dx-by-the-lamp.jpg',
+        alt: 'The same 31.5 inch Samsung display from further back, on the wall next to a lit floor lamp',
+        label: '31.5" next to a floor lamp',
       },
       {
         src: `${MOCKUPS}/frames-small-and-large.jpg`,
@@ -68,16 +73,14 @@ const useCases: {
         label: 'Mega weather on a Pi Zero 2 W',
       },
       {
-        src: '/images/photos/kitchen-mega-weather.jpg',
-        video: '/videos/kitchen-mega-weather.mp4',
-        alt: 'Mega weather coming in on a color e-ink frame on a kitchen wall, then a closer look at the forecast',
-        label: 'Mega weather in the kitchen',
+        src: '/images/photos/calendar-pegboard.jpg',
+        alt: 'A color e-ink frame in a speckled white case on a pegboard, showing a month of events in the Calendar scene',
+        label: 'Calendar on the pegboard',
       },
       {
-        src: `${MOCKUPS}/calendar-kitchen.jpg`,
-        alt: 'A 13.3 inch color e-paper frame on a kitchen wall showing the Calendar scene: a month of family events',
-        label: 'Calendar in the kitchen',
-        mockup: true,
+        src: '/images/photos/e1004-mega-weather.jpg',
+        alt: 'A Seeed reTerminal E1004 on a wall, its color e-ink screen showing the Mega weather scene in portrait',
+        label: 'Mega weather on a reTerminal E1004',
       },
       {
         src: `${MOCKUPS}/garmin-desk.jpg`,
@@ -90,6 +93,12 @@ const useCases: {
         alt: 'A square touch screen by a light switch showing the Home Assistant remote, a finger about to tap it',
         label: 'Home Assistant by the light switch',
         mockup: true,
+      },
+      {
+        src: '/images/photos/kitchen-mega-weather.jpg',
+        video: '/videos/kitchen-mega-weather.mp4',
+        alt: 'Mega weather coming in on a color e-ink frame on a kitchen wall, then a closer look at the forecast',
+        label: 'Mega weather in the kitchen',
       },
       {
         src: '/images/home/frame-by-the-door.jpg',
@@ -175,9 +184,10 @@ const useCases: {
     ],
   },
   {
-    title: 'Music',
-    body: 'A remote for Spotify and Home Assistant speakers, internet radio on your wrist, or your own music on a Pi.',
-    link: { label: 'Audio scenes', href: `${links.sceneStore}/?category=audio` },
+    title: 'Music & video',
+    body: 'Internet radio on your wrist, a remote for Spotify, or your clips and your Jellyfin or Plex library on a TV.',
+    note: 'Video on Pi and Linux',
+    link: { label: 'Video guide', href: '/guide/scenes#video' },
     slides: [
       {
         src: '/images/photos/watch-internet-radio.jpg',
@@ -186,31 +196,16 @@ const useCases: {
         label: 'Internet radio on an ESP32 watch',
       },
       {
-        src: `${MOCKUPS}/spotify-kitchen.jpg`,
-        alt: 'A square touch screen on a kitchen counter next to a speaker, showing the Spotify remote',
-        label: 'Spotify remote by the speaker',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/radio-shelf.jpg`,
-        alt: 'A small screen between two bookshelf speakers and a Raspberry Pi, playing a jazz station in the Internet radio scene',
-        label: 'Internet radio on a Pi',
-        mockup: true,
-      },
-      { src: `${SAMPLES}/mixtape.jpg`, alt: 'The Mixtape scene: a skinned music player with an equalizer and a playlist', label: 'Mixtape', fit: 'contain' },
-    ],
-  },
-  {
-    title: 'Video',
-    body: 'A folder of clips, your Plex or Jellyfin library, or a wall of cameras, at up to 60 fps on HDMI.',
-    note: 'Pi and Linux only',
-    link: { label: 'Video guide', href: '/guide/scenes#video' },
-    slides: [
-      {
         src: '/images/photos/pi-archive-films.jpg',
         video: '/videos/pi-archive-films.mp4',
         alt: 'A silent film playing in the Archive films scene on a small square screen driven by a Raspberry Pi',
         label: 'Archive films on a Pi',
+      },
+      {
+        src: `${MOCKUPS}/spotify-kitchen.jpg`,
+        alt: 'A square touch screen on a kitchen counter next to a speaker, showing the Spotify remote',
+        label: 'Spotify remote by the speaker',
+        mockup: true,
       },
       {
         src: `${MOCKUPS}/jellyfin-tv.jpg`,
@@ -218,91 +213,32 @@ const useCases: {
         label: 'Jellyfin on the TV',
         mockup: true,
       },
-      {
-        src: `${MOCKUPS}/camera-wall-workshop.jpg`,
-        alt: 'A monitor on a pegboard wall in a workshop showing the Camera wall scene',
-        label: 'Camera wall in the workshop',
-        mockup: true,
-      },
+      { src: `${SAMPLES}/mixtape.jpg`, alt: 'The Mixtape scene: a skinned music player with an equalizer and a playlist', label: 'Mixtape', fit: 'contain' },
       { src: `${SAMPLES}/video-player.jpg`, alt: 'The Video player scene playing a fractal video, with its controls', label: 'Video player', fit: 'contain' },
-      { src: `${SAMPLES}/plex.jpg`, alt: 'The Plex scene: continue watching and recently added from a Plex server', label: 'Plex', fit: 'contain' },
-    ],
-  },
-  {
-    title: 'Desktops',
-    body: 'Windows 98, macOS, BeOS and more desktops that put your scenes in windows, with a mouse and keyboard.',
-    note: 'Also in your browser',
-    link: { label: 'Desktops guide', href: '/guide/scenes#windows' },
-    slides: [
-      {
-        src: `${MOCKUPS}/windows98-pi.jpg`,
-        alt: 'A small HDMI monitor with a Raspberry Pi, a retro keyboard and a mouse, showing the Windows 98 desktop',
-        label: 'Windows 98 on a Pi',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/macos-touch.jpg`,
-        alt: 'A finger dragging a window on a square touch screen showing the macOS desktop',
-        label: 'macOS on a touch screen',
-        mockup: true,
-      },
-      { src: `${SAMPLES}/omarchy.jpg`, alt: 'The Omarchy desktop with scenes tiled side by side', label: 'Omarchy', fit: 'contain' },
-    ],
-  },
-  {
-    title: 'Commercial',
-    body: 'Menus, room signs and opening hours on battery e-paper, a 32" Samsung poster, or video on a loop from a Pi on any TV.',
-    link: { label: 'Samsung EMDX', href: '/devices/samsung-emdx' },
-    slides: [
-      {
-        src: `${MOCKUPS}/cafe-menu.jpg`,
-        alt: 'A color e-paper display on a café counter beside an espresso machine, showing a coffee menu with prices',
-        label: 'Café menu',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/tv-video-loop.jpg`,
-        alt: 'A TV on a bakery wall playing a video of loaves coming out of an oven, a Raspberry Pi on the wall below it',
-        label: 'Video on a loop from a Pi',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/shop-window.jpg`,
-        alt: 'A 32 inch e-paper poster behind a boutique window, showing a winter sale',
-        label: 'Samsung EM32DX in a shop window',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/office-room-signs.jpg`,
-        alt: 'An office corridor of glass meeting rooms, each with a small e-paper sign by its door showing the room and when it is free',
-        label: 'A sign by every meeting room',
-        mockup: true,
-      },
-      {
-        src: `${MOCKUPS}/opening-hours-door.jpg`,
-        alt: "A small black and white e-paper sign on a bakery's glass door, showing the opening hours",
-        label: 'Opening hours on the door',
-        mockup: true,
-      },
     ],
   },
   {
     title: 'Management',
-    body: 'One frame or a fleet, from the web or the iPhone app: push scenes, update every frame at once, script it all with MCP.',
+    body: 'One frame or a fleet, from the web, the iPhone app or the Android app: push scenes, update every frame at once, script it all with MCP.',
     note: 'Cloud or self-hosted',
     link: { label: 'Cloud guide', href: '/guide/cloud' },
     slides: [
-      {
-        src: `${MOCKUPS}/fleet-update.jpg`,
-        alt: 'A workbench with a dozen e-paper frames and touch screens, each showing an update in progress',
-        label: 'Update all',
-        mockup: true,
-      },
       { src: '/images/blog/cloud-frames.jpg', alt: 'The frames page of FrameOS Cloud: each frame with its scenes and what it shows', label: 'FrameOS Cloud', fit: 'contain' },
       {
         src: '/images/home/iphone-app.jpg',
         alt: 'The FrameOS iPhone app: the list of frames, a frame with its scenes and buttons, and clocks from the scene store',
         label: 'The iPhone app',
+      },
+      {
+        src: '/images/home/android-app.jpg',
+        alt: 'The FrameOS Android app: the list of frames, a frame with its scenes and buttons, and weather scenes from the scene store',
+        label: 'The Android app',
+      },
+      {
+        src: `${MOCKUPS}/fleet-update.jpg`,
+        alt: 'A workbench with a dozen e-paper frames and touch screens, each showing an update in progress',
+        label: 'Update all',
+        mockup: true,
       },
       {
         src: `${MOCKUPS}/self-hosted-server.jpg`,
@@ -585,7 +521,7 @@ export default function HomePage() {
             {/* The footnote to "You*" starts a line at every width. */}
             <br /> * Or your AI agent does, either over <TextLink href="/guide/cloud#developer">MCP</TextLink> or{' '}
             <TextLink href="/guide/scene-store#ai">in the control plane</TextLink> directly. LLMs love this stuff.{' '}
-            <TextLink href={links.sceneStore}>Browse all scenes</TextLink>
+            <TextLink href={links.sceneStore}>Browse all scenes</TextLink>.
           </p>
         </div>
         <div className="mt-8 flex flex-col items-center gap-4 text-center">
@@ -827,9 +763,9 @@ export default function HomePage() {
           />
           <InstallPathChooser hideHeader />
           <p className="mt-6 text-center text-sm text-fd-muted-foreground">
-            On an iPhone or iPad? Manage your cloud or backend frames with the{' '}
-            <TextLink href="/guide/ios">FrameOS app</TextLink>, on the{' '}
-            <TextLink href="https://apps.apple.com/app/frameos/id6833601416">App Store</TextLink>.
+            On your phone? Manage your cloud or backend frames with the FrameOS app, on the{' '}
+            <TextLink href="https://apps.apple.com/app/frameos/id6833601416">App Store</TextLink> and{' '}
+            <TextLink href="https://play.google.com/store/apps/details?id=net.frameos.app">Google Play</TextLink>.
           </p>
         </div>
       </section>
