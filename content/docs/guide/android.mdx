@@ -82,7 +82,9 @@ corner for a second, drawn on the screen - and then offers three ways to start:
 - **Choose scenes**: the [scene store](/guide/scene-store)'s scenes by shelf, each with its
   picture and a tick. A few are ticked for you; tick a whole shelf, **Select all** or
   **Select none**, then **Install**. The frame shows the first one you picked. Scenes that need a
-  Raspberry Pi (video, a shell), layouts and scenes that need a service key aren't offered here.
+  Raspberry Pi (video, a shell) and scenes that need a service key aren't offered here. The *Pocket
+  reader* layout, a thin bar with the time, is ticked too; untick it for scenes with nothing around
+  them.
 - **Just the Scene store**: installs only the *Scene store* scene, so you can look around and
   install from the frame's own screen.
 - **Link to cloud**: a code and a QR code that link the frame to [FrameOS Cloud](#control-plane).
@@ -130,13 +132,15 @@ away from the app drawer. The app can be Android's **home screen** for that:
 
 Hold a finger still in the **top-left corner** of the screen for about a second and the app's
 settings sheet, titled **Panel**, opens over the picture. The scene keeps running behind it. The
-same hold, **Done** or **Back** closes it, and the hold that opens it never reaches the scene. The
+**Settings** button on the "No scenes installed yet" screen and **App settings** on the frame's own
+settings page open it too. The same hold, **Done** or **Back** closes it, and the hold that opens it never reaches the scene. The
 sheet turns with the picture, so on a frame hung on its side the corner is the picture's top left
 and the sheet reads the right way up.
 
 | Setting | What it does |
 | --- | --- |
 | **Scenes** | **Show all scenes** and **Install more**, which opens the same picker as **Choose scenes** on the first start. On a frame managed by a backend or the cloud, the sheet says the scenes come from there instead. |
+| **Layout** | What the scenes are shown in. **Choose a layout** picks one from the store, or none. Not shown when a backend or the cloud keeps the scenes. |
 | **FrameOS Cloud** | **Link to cloud**, or **Linked to FrameOS Cloud** once it is. |
 | **Orientation** | **Auto** follows the device's sensor: turn the device and the scene is drawn again the new way up, filling the screen. A fixed angle turns the picture for a frame hung on its side. |
 | **Brightness in the day** | The screen's brightness outside the night hours. |
@@ -146,6 +150,7 @@ and the sheet reads the right way up.
 | **Status** | The network (WiFi name and address), the scene's size and rotation, frames per second, whether touches are reaching FrameOS, and how long ago the last picture arrived. |
 | **Redraw** | Draws the scene again. |
 | **Restart FrameOS** | Restarts FrameOS on the device. |
+| **Updates** | **Check for updates**, then **Install update** ([updates](#updates)). |
 | **Network** | Opens Android's WiFi settings. |
 | **Android settings** | Opens Android's settings. |
 | **Leave the frame** | Opens Android's home app setting: the way out when the frame is the home screen. |
@@ -156,13 +161,20 @@ too, since it draws the scene at the turned size.
 ## Touch, motion and the screen [#input]
 
 - **Touch**: every finger is a pointer of its own, so scenes hear taps, drags, swipes and pinches
-  as on any [touch frame](/guide/scenes#input), and [JSX interfaces](/guide/apps#jsx-uis) - buttons,
+  as on any [touch frame](/guide/scenes#input), and [JSX interfaces](/guide/jsx) - buttons,
   fields, lists - work as they do there.
 - **The accelerometer**: on a device that has one, scenes hear `tilt`, `flick`, `shake` and
   `orientation`, and `frameos.accelerometer()` says which way is down, as on the
   [ESP32 boards with one](/guide/esp32#accelerometer). The gestures are named along the picture as
   it shows, so with **Auto** orientation a quarter turn of the device is no `orientation` change:
   the picture stays upright.
+- **Swipes from the edges** work as on other touch frames: up from the bottom for the
+  [scene switcher](/guide/scenes#input), down from the top for the frame's settings, in from the sides for
+  back and forward. A frame whose button actions you changed keeps yours.
+- **Sound**: from FrameOS 2026.12.7, scenes play music and radio through the device's speaker
+  ([sound](/guide/scenes#audio)). The volume is Android's own.
+- **Size**: scenes are drawn as large as Android's display size setting says. Change it there, or with the
+  frame's [render scale](/guide/settings#render-scale).
 - **The screen**: the scene is drawn at the screen's full resolution and fills it, with Android's
   status and navigation bars out of the way. It's a fast screen, like an LCD on a Pi: animated
   scenes, games and touch interfaces work as they do there.
@@ -207,12 +219,16 @@ Either way:
 
 ## Updates [#updates]
 
-A new FrameOS is a new APK. Download the next release's APK - the same kind, `arm64-v8a` or
-`armeabi-v7a` - and install it over the one you have: the frame keeps its settings, its scenes and
-its link to a backend or the cloud.
+From FrameOS 2026.12.6 the app updates itself when you ask: open its settings sheet, press **Check for
+updates**, then **Install update**. It downloads the right APK from the release and hands it to Android,
+which asks before it installs. The frame keeps its settings, its scenes and its link to a backend or the
+cloud.
+
+From an older version, or if the button can't download (Android 7.0 can't), get the next
+release's APK - the same kind, `arm64-v8a` or `armeabi-v7a` - and install it over the one you have.
 
 - Neither the backend nor FrameOS Cloud can update an Android frame. **Update FrameOS** in the
-  deploy drawer stays grayed out, with a note to install the new release's APK on the device, and
+  deploy drawer stays grayed out, and
   the frame's own FrameOS upgrade on its admin page doesn't apply either.
 - Every release's APK is signed with the same FrameOS key, which is why each one installs over the
   last. An APK signed with another key - one you built yourself, say - won't install over it until
@@ -221,11 +237,10 @@ its link to a backend or the cloud.
 
 ## Known limits [#limits]
 
-- **Updates are by hand**, as above.
+- **Updates start at the device**, as above.
+- **No notes and no microphone yet.** Music plays, but `frameos.tone()` is silent and scenes can't record.
 - **Reboot does nothing.** An app can't restart the device: use **Restart FrameOS** on the settings
   sheet instead.
-- **No edge swipes out of the box.** The swipes other touch frames come with - the scene switcher,
-  the scene's settings on the screen - aren't bound on an Android frame.
 - **Button actions don't offer motion yet.** Scenes hear the accelerometer's gestures, but the
   frame's [button actions](/guide/settings#buttons) don't list them for an Android frame.
 - **A scheduled scene switch has frozen FrameOS** a couple of times, switching away from an

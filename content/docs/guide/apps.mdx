@@ -71,6 +71,8 @@ export function get(app: FrameOSApp, context: FrameOSContext): string {
 }
 ```
 
+### Fetching data [#fetching]
+
 JS apps can fetch data with `frameos.fetchText()`, `frameos.fetchJson()` and
 `frameos.httpRequest()` - headers, methods and bodies, plus a `find` option that pulls snippets
 out of a page too big to parse on a microcontroller - and photos with `frameos.fetchImage()`,
@@ -106,6 +108,11 @@ while ((line = frameos.nextLine(lines)) !== null) {
 That's how *iCal to Events* reads a real calendar in under 1&nbsp;MB of heap. `frameos.timeZone()`
 gives an app a zone's offsets, for wall-clock arithmetic in any zone.
 
+On an ESP32 with an SD card, a feed read this way may be 16&nbsp;MB, unless you set the frame's
+[download limit](/guide/settings#http-response-size) yourself.
+
+### Files [#files]
+
 Files on the frame go through the asset calls (with the [permissions](#permissions) for them).
 `readAsset` reads a slice of a file as base64, as text (`{ text: true }`) or as a `Uint8Array`
 (`{ bytes: true }`); with `entry` it reads one member of a ZIP file, and with `offset`, `length`
@@ -124,6 +131,8 @@ whole path: `listAssets('/media/usb/photos', { storage: 'files' })` lists whole 
 the `files` [permission](#permissions), and an ESP32, whose files are all in its storages, lists
 nothing.
 
+### Computing every pixel [#pixels]
+
 Two calls are for scenes that compute every pixel themselves - fire, plasma, a game of Life:
 
 - `return frameos.pixels(cells, palette, { width, height, pixelSize })` is the **8-bit palette
@@ -140,6 +149,8 @@ Life…) and *Color cycling* are both written this way, and run at 13 to 26 fram
 SenseCAP Indicator. Build an effect's tables when it starts, not when the module loads: on an ESP32
 that's the difference between a scene that starts in half a second and one that takes three.
 
+### Hearing events [#events]
+
 An app can hear the frame's events without an event node: name them under `events` in its
 `config.json` (`"*"` for all of them but finger motion) and export `onEvent`. Return `true` to
 draw the scene again:
@@ -152,6 +163,8 @@ export function onEvent(app, context) {
 ```
 
 `frameos.dispatch(event, payload)` goes the other way and sends an event, as a dispatch node does.
+
+### Size and memory [#memory]
 
 An app that returns an image should size it by the canvas it's handed - `context.imageWidth` and
 `imageHeight`, already turned with the frame - never by the panel. When the picture's destination
@@ -171,16 +184,21 @@ own, but `globalThis` is the scene's, so don't park values there.
 The browser preview behaves like an ESP32 when its memory limit is set to an ESP32
 board, so the difference shows up before you deploy.
 
-**Sounds and motion.** `frameos.tone()` sounds the frame's buzzer: the frame's chime with no
+### Notes and motion [#tones]
+
+`frameos.tone()` plays a few notes on the frame's buzzer or speaker: the frame's chime with no
 arguments, `frameos.tone(880, 300)` one note, `frameos.tone([[2093, 120], [0, 60], [3136, 240]])`
-up to 16 notes with 0&nbsp;Hz a rest. It plays on the reTerminals and the Sticky, the
-PhotoPainter's speaker, in the browser preview, and on a board its control plane renders for; it
-answers `false` where nothing plays it, as on a Pi, and `app.frame.tone` says so beforehand. Sound
+up to 16 notes with 0&nbsp;Hz a rest. It plays on ESP32 boards with a buzzer or a speaker, on a
+Raspberry Pi with a sound output, in the browser preview, and on a board its control plane renders
+for, at the frame's [volume](/guide/settings#sound). It answers `false` where nothing plays it, and
+`app.frame.tone` says so beforehand. For music, use [`frameos.audio()`](#audio). Sound
 once for something the person asked for - a due time, a timer - and remember that it rang, since a
 scene renders again on every tap. On a frame with an [accelerometer](/guide/esp32#accelerometer),
 `frameos.accelerometer()` answers which way is down, in g along the picture (`{x: 0, y: 1, z: 0}`
 upright) and `app.frame.accelerometer` is true; elsewhere it's `null`, so offer touch or keys too.
 For a gesture, listen for the `tilt`, `flick`, `shake` and `orientation` events instead.
+
+### Logs, tests and files of your own [#javascript-files]
 
 `console.log()` (and `info`, `warn`, `error`) writes to the frame's log. A `get()` that throws
 fails its node the way a built-in app does: the message is painted where the image would be, and
@@ -206,18 +224,15 @@ calls below, and network access only through the FrameOS fetch helpers.
 
 ### Interfaces in JSX [#jsx-uis]
 
-An app whose main file is `.tsx` can return JSX from `get()` where it
-would return an image, and style it with Tailwind class names:
+An app whose main file is `app.tsx` can return JSX, with React's hooks and Tailwind's class names:
 
 ```tsx title="app.tsx"
-let count = 0
-
 export function get(app: FrameOSApp) {
+  const [count, setCount] = useState(0)
   return (
-    <div className="flex flex-col items-center justify-center gap-4 bg-slate-900 text-white">
-      <span className="text-7xl font-bold">{new Date().toTimeString().slice(0, 5)}</span>
+    <div className="flex items-center justify-center bg-slate-900 text-white">
       <button className="rounded-xl px-8 py-4 bg-sky-500 active:bg-sky-700 text-3xl"
-        onClick={() => { count++ }}>
+        onClick={() => setCount(count + 1)}>
         Tapped {count} times
       </button>
     </div>
@@ -225,151 +240,11 @@ export function get(app: FrameOSApp) {
 }
 ```
 
-![The Now playing scene's app.tsx in the scene store's editor, next to its preview as a SenseCAP Indicator inside the ESP32's memory limit](/images/editor/jsx-now-playing-esp32.png)
+It has a guide of its own:
 
-- **An `<svg>`** is drawn exactly as the same markup would be, without the markup being written
-  or parsed.
-- **Anything else is a UI**, laid out at the size of the node's image: block and flex layout
-  (grow, shrink, wrap, gap, justify, align), grid columns, absolute positioning, wrapped and
-  truncated text, `<img>` for photos and inline `<svg>` icons. Tailwind's spacing, sizes, colors
-  with `/opacity`, gradients, borders, corners, text sizes and weights work, as do the `sm:`…`2xl:`
-  and `portrait:` / `landscape:` variants, which follow the size of the image being drawn.
-  `stroke-2 stroke-black` puts a line around the letters - a width up to 8 and a color, both
-  needed, both inherited like the text's color - so white text reads over any photo without a
-  band behind it. It's for a caption or a headline, not a page of text.
-- **Handlers**: `onClick`, `onDoubleClick`, `onLongPress`, `onPointerDown`, `onPointerUp`,
-  `onPointerMove`, `onSwipe` and `onPinch` run on a touch screen's or a mouse's events, and the frame renders
-  again after each - unless a pointer handler returns `false`, which asks for no render. A press
-  lost without its release reaches `onPointerUp` with `e.type` `"pointerCancel"`, so a drag always
-  lets go. A
-  `pointerMove` that stands for several moves the frame was too busy to send one by one carries
-  where the finger passed in `e.points`, so a drawing keeps every point of a stroke. An event says where the pointer is in its element (`localX`, `localY`) and
-  how big the element is (`width`, `height`), so `e.localX / e.width` is how far
-  along a slider a finger is on any frame. `e.atMs` is when the glass or the mouse saw the event,
-  in milliseconds on the frame's own clock (not the time of day), so a speed worked out from it
-  stays true when a busy frame hands over several moves at once. A mouse passing over an element sends it moves too, with
-  `e.buttons` at 0, so a slider should follow a move only while `e.buttons` says something is held.
-  `onPinch` comes once, when two fingers that moved lift, with `e.scale`: below 1 drawn together,
-  above 1 spread apart.
-  `hover:`, `active:` and `group-hover:` classes follow the pointer on LCDs, HyperPixels, the
-  browser preview and the [SenseCAP Indicator](/devices/seeed-sensecap-indicator). E-paper doesn't
-  draw them, since each would cost a refresh: there one tap is one render.
-- **Fields to type into**: `<input>` and `<textarea>` are controlled as in React,
-  with `value`, `onChange` or `onInput` (`e.target.value`), `onKeyDown`, `placeholder`, the
-  `password` and `number` types, and `focus:` and `placeholder:` classes. A tap gives the field
-  the keyboard, with the caret where you tapped. A frame with no keyboard of its own - always on
-  an ESP32 - draws a US one on the screen and scrolls the field into view, and a
-  `number` field gets a number pad. The keyboard is the frame's: docked along the bottom with the
-  whole layout moved up above it, or on a desktop a window of its own. Hold a key for its accents,
-  or a letter for the symbol in its corner; backspace repeats, and dragging the space bar moves the
-  caret. In a `<textarea>`, Up and Down move a line, and one with more text than fits scrolls by
-  itself. `<span>`s with colors inside a field color its text, as a code editor needs.
-- **Selecting text**: Shift with the arrows, a Shift+click or a mouse drag selects, and
-  Ctrl/Cmd + A, C, X and V select all, copy, cut and paste through the frame's clipboard (never a
-  password's). By touch, as on a phone: a long press or a double tap selects a word, handles drag
-  its ends, and a menu offers Cut, Copy, Paste and Select all. In the browser preview the clipboard
-  is your computer's.
-- **Links**: `<a href>` with an http, https, `mailto:` or `tel:` address. A tap on a frame shows
-  the address's QR code, to open on your phone; in the browser preview it opens a tab.
-- **Keys**: Tab and Shift+Tab walk every element there is to press - fields, selects, links,
-  anything with `onClick` - drawing a ring around it (or its own `focus:` classes), Enter presses
-  it and Escape lets go. A frame's buttons are those keys by their role: `next` is Tab, `prev`
-  Shift+Tab, `primary` and `refresh` Enter, `back` and `menu` Escape, so a UI written for touch
-  works from a reTerminal's keys. The scene's own code hears a key first and keeps it by returning
-  `true` from `onEvent`.
-- **Select boxes**: `<select>` with its `<option>`s, controlled as in React. A tap opens the list
-  on top of everything, as wide as the select, scrolling what doesn't fit.
-- **Boxes that scroll**: `overflow-y-auto` follows a finger or the mouse wheel, with
-  a scroll bar. On a fast touch screen a box let go while it's moving glides on and eases to a
-  stop, as on a phone, and a finger on it again stops it; on e-paper a drag is taken whole and the
-  box lands where the finger left it, in one picture. `onScroll` hears it and setting `scrollTop`
-  scrolls it, and `overflow-hidden` clips to a rectangle. `frameos.measureText()` says how tall a text will be set, for an app that
-  lays out long lists itself. Negative insets (`-top-1`,
-  `left-[-40px]`) hang a box off its parent's edge, as in a browser.
-- **Text that has to fit**: nothing in the layout shrinks text to its box, so measure it.
-  `frameos.measure(<div className="text-[40px]">…</div>, { width })` answers `{ width, height }`,
-  the size that block comes to when it's laid out that wide - text of several sizes, a card, a
-  list - with nothing drawn. Make the size smaller until `height` fits.
-- **Laid out for a smaller screen**: a `.tsx` or `.jsx` app lays out at the panel's
-  size divided by the frame's [render scale](/guide/settings#render-scale) and is drawn sharp at
-  full size. `app.frame.scale` says which scale, for anything drawn in the canvas's own pixels.
-- **Only what changed is redrawn** on an LCD - a box that scrolled over a plain background moves
-  the pixels it already shows and draws only what scrolled in - and `memo(Component)` skips
-  components whose props didn't change, as in React.
-- **Signals**: `signal(value)` holds a value (`.value` reads and sets it). A `memo()`'d component
-  that reads `.value` is subscribed to it, and a handler that sets signals and nothing else runs
-  only the components that read them, not `get()`: a tap on one key of a calculator lays out and
-  draws that key. Give each item of a list a signal of its own. The store's tap-driven samples are
-  written this way.
-- **Components with state** (experimental, off by default): an app whose `config.json` says
-  `"jsx": "tree"` keeps the tree it rendered, and its components work as React's.
-  `useState`, `useReducer`, `useMemo`, `useCallback` and `useRef` keep their values between
-  renders, a component whose state or signal was set runs again alone, children are matched by
-  `key`, and `get()` is the root component. There's no `useEffect` yet: start a timer or a fetch
-  in a handler or in `init()`. The state goes when the interpreter does, as module variables do,
-  so keep what must last in `app.state` or `frameos.remember`.
-- **Photos that stay**: `frameos.fetchImage(url, { keep: true, width, height })` keeps the picture
-  between renders until `frameos.releaseImage(ref)`, so a UI isn't downloading it again on every
-  tap; `loadAssetImage` keeps one the same way. The frame lets an app's older kept pictures go
-  when a new one needs the room, so hold the ref in a module variable and fetch again when
-  `frameos.hasImage(ref)` says it's gone. `frameos.keepImage(picture)` keeps a picture the render
-  made - a `frameos.picture()`, a fetch without `keep` - in the same way.
-- **Canvases**: `frameos.canvas(key, width, height, color)` is a picture the app draws into with
-  `frameos.draw(canvas, <line … />)`, kept between renders - a paint page, a chart that grows a
-  point at a time. Where the frame has no room for it - a panel-sized canvas on a big e-paper ESP32 -
-  it's `null`, so draw without it then. `image-rendering="pixelated"` on an `<img>` scales it as hard-edged pixels.
-  With no key, `frameos.canvas()` is the canvas of this render ([painting it](#canvas)).
-- **QR codes**: `frameos.qr(text)` is a code's modules as one SVG path, `{ size, path }` (`null`
-  for a text too long), drawn as
-  `` <svg viewBox={`-2 -2 ${size + 4} ${size + 4}`}><path d={path} fill="#000" /></svg> `` on a
-  light ground. Its edges are sharp when the `<svg>` is a whole number of modules of the panel's
-  pixels, `n * (size + 4) / app.frame.scale` px a side. `frameos.qrImage(null, { link: 'control' })`
-  is the frame's own control page as a code (`'image'` for its picture), a picture for `<img src>`
-  with the access key in it, which the app never sees; `frameos.qrImage(text, { module, color,
-  background })` draws any text that way, `module` panel pixels a module.
-- **Other scenes inside**: `<Scene id="…" />` draws another scene of the frame into a box, on its
-  own schedule ([scenes inside scenes](/guide/scenes#scenes-inside-scenes)), and a
-  [layout](/guide/scenes#layouts) is a UI with a `<yield />` where the scene it wraps goes. A tile
-  that may be late - a clock in an e-paper dashboard that refreshes every five minutes - is
-  `<Scene id="…" wakes={false} />`: it's drawn when it's due on a render something else asked for,
-  and never wakes the frame itself.
-- **Emoji**: with `NotoColorEmoji.ttf` among the frame's fonts, emoji in JSX and SVG text draw
-  in color, on a Pi and on an ESP32 alike.
-- **The mouse cursor**: on a Pi with a mouse, `cursor-pointer`, `cursor-text`, `cursor-move`,
-  `cursor-grab`, the resize cursors and `cursor-none` set the cursor's shape over an element.
-- **What the frame knows**: `app.frame.fast` is false where every change costs a refresh, as on
-  e-paper, so animate, follow a finger and show presses only where it's true, and take a drag
-  whole as one `onSwipe` (two fingers as one `onPinch`) where it's false. `app.frame.paper` says
-  the panel draws in inks, so draw solid colors there, and `app.frame.color` is false on
-  black-and-white and grey panels, so a UI can switch to high contrast there. All three describe
-  the frame's panel wherever an app asks - `get()`, `init()`, `onEvent` or a handler.
-  `app.frame.batteryPercent` and `app.frame.wifiRssi` are what the hardware reports, and undefined
-  where it can't say. A layout on a desktop also gets `app.frame.scenes`, `sceneId` and `windows`
-  ([desktops](/guide/scenes#windows)), and any layout `app.frame.eventMap` (the frame's
-  [button actions](/guide/settings#buttons), to label its keys), `app.frame.typing` (true while
-  the scene it wraps has the keyboard up) and `app.frame.fullScreen` (true while it asks for
-  [the whole screen](/guide/scenes#full-screen)). On a round panel `app.frame.round` is true, and
-  `context.round` says the app draws the circle's whole canvas
-  ([round screens](/guide/scenes#round-screens)).
-- **The desktop's look**: `look="button"` on an element - or `page`, `bar`, `primary`,
-  `selected`, `field`, `option`, `card`, `tile` and the theme's other roles - dresses it in the
-  theme of the [desktop](/guide/scenes#windows) around the scene, as the frame's own settings
-  are. Where there is none, the element keeps its own classes, so write its look as usual, and an
-  element without `look` always keeps them: leave it off a scene with a look of its own, like a
-  clock face or a game. `app.frame.theme` is the theme itself, for an SVG's colors. The *Files*
-  and *Theme roles* samples show it.
-
-Two habits from the browser to drop: a UI reads class names only, so a size in `style={{…}}` is
-ignored - put a computed one in a bracket class, `` className={`p-[${pad}px] text-[${size}px]`} ``.
-And a flex item keeps at least its content's size, as in a browser, so a column too short for its
-items overflows rather than squashing them: give the part that may shrink `min-h-0` (or
-`min-w-0`, `overflow-hidden`, `truncate`).
-
-The scene AI draws this way too: anything a scene draws itself, it writes as an `app.tsx` returning
-JSX, and the store's samples - *Analog clock face*, *Word clock*, *Chess puzzle of the day*, *Day
-agenda*, *Now playing*, *Home* - are good ones to read.
-
-Not there yet: rounded clipping, shadows, transforms and letter spacing.
+- [Building with JSX](/guide/jsx): components and state, layout, taps and keys, forms, scrolling,
+  motion and pictures.
+- [How JSX works](/guide/jsx-internals): what the frame does between a tap and the new pixels.
 
 ### Photos and the canvas [#canvas]
 
@@ -436,7 +311,7 @@ over the whole target without one:
   rectangle `part` of the picture, in its pixels, is stretched over the box. Nothing is decoded
   again, so a slow zoom or a pan keeps an LCD's frame rate: keep the photo for it with
   `loadAssetImage(path, { keep: true, whole: true, width, height })` - whole, in its own shape, as
-  small as still covers the size.
+  small as still covers the size. `pixelated: true` enlarges a picture with hard-edged pixels.
 - `frameos.picture({ width, height, color, opacity })` is a picture of the app's own for this
   render (clear without a color), to draw into with the same calls and then place or return.
   `frameos.copyImage(picture, { rotate, opacity })` is a copy of one, turned or made clearer.
@@ -460,8 +335,8 @@ export function get(app) {
 ```
 
 `src` is a file in the assets folder (with the [permission](#permissions) to read it) or an
-`http(s)` or `rtsp(s)` URL; `loop`, `paused`, `start`, `fps`, `fit` and `headers` say how it
-plays, and the `<img>` needs a size from its classes. What it returns has the `state` (`loading`,
+`http(s)` or `rtsp(s)` URL; `loop`, `paused`, `start`, `fps`, `fit`, `headers`, `volume` and `muted`
+say how it plays, with its soundtrack on a Pi that has a [sound output](/guide/settings#sound), and the `<img>` needs a size from its classes. What it returns has the `state` (`loading`,
 `playing`, `paused`, `ended` or `error`), `time`, `duration`, the size and what decodes it.
 `frameos.seekVideo()`, `frameos.releaseVideo()`, `frameos.videoInfo(src)` (the size, length and
 codec without playing) and `frameos.videoFrame(src, { at, timeout })` go with it. `videoFrame` is
@@ -469,6 +344,46 @@ one frame as a picture - a thumbnail, or a camera's still, as the *Webcam (RTSP)
 one - waited for `timeout` seconds (15 for a URL unless you say, two minutes at most), and with
 `whole: true` at the video's own size, to place with `placeImage`. On an ESP32 and in the browser preview every call says it can't play, and
 draws nothing.
+
+### Sound [#audio]
+
+`frameos.audio(key, options)` plays music, a recording or an internet radio station. Call it on every
+render with the options as they are now, as with a video:
+
+```tsx
+export function get(app) {
+  const [playing, setPlaying] = useState(true)
+  const radio = frameos.audio('radio', { src: app.config.url, paused: !playing })
+  return (
+    <button className="flex items-center justify-center bg-slate-900 text-3xl text-white"
+      onClick={() => setPlaying(!playing)}>
+      {radio.state === 'playing' ? radio.meta?.title || 'Playing' : 'Paused'}
+    </button>
+  )
+}
+```
+
+- **What it plays**: a file in the assets folder, or an `http(s)` address. A Raspberry Pi and an
+  Android frame play the usual formats. An ESP32 board with a speaker plays MP3 and WAV, radio
+  streams included. The browser preview plays what your browser does.
+- **It keeps playing** when another scene shows. Its scene finds it again by the same key.
+  `background: false` pauses it whenever the scene isn't showing.
+- **Options**: `loop`, `paused`, `start`, `volume` (this sound's share of the frame's volume, 0 to 1),
+  `muted`, `balance`, an equalizer (`eq`), and `stopAt`, a time in milliseconds to fade out at, for a
+  sleep timer. `bars` and `wave` give you levels to draw.
+- **What it returns**: `state`, `time`, `duration` and `meta`, with the title and artist or the
+  station's name. `frameos.seekVideo()` and `frameos.releaseVideo()` work on it too.
+- Ask `app.frame.sound?.media` first: it's empty on a frame with nothing to play music on. The store
+  tags such scenes with what they need.
+
+`frameos.record(key, { maxSeconds, paused })` records from the frame's microphone into
+`recordings/` in its assets, until `frameos.stopRecord(key)`, the time limit (5 minutes unless you say,
+an hour at most) or another scene. It writes WAV, and on a Pi `format` can be `opus` or `m4a`. While
+anything records, the frame draws a red dot over the picture that no scene can hide. It needs the
+`microphone` [permission](#permissions), and the owner can
+[turn the microphone off](/guide/settings#sound) for everything.
+
+Sound and recording need FrameOS 2026.12.7.
 
 ## Permissions [#permissions]
 
@@ -484,6 +399,8 @@ What an app may do on the frame is listed in its `config.json` under `permission
   (`frameos.code()`), also only while the frame offers its settings page. The *Code editor* uses it;
 - `store` - install, update and remove scenes from the store (`frameos.storeAction()`), only while
   the frame offers its settings page. The *Scene store* sample uses it;
+- `microphone` - record from the frame's microphone (`frameos.record()`). The *Voice memos* sample uses
+  it;
 - `files` - read pictures anywhere on a Raspberry Pi by their whole path (`storage: "files"` on
   `listAssets`, `loadAssetImage` and `assetSize`), as the built-in *Local image* reads any folder;
 - `shell` - for built-in apps only: *RTSP camera snapshot* runs ffmpeg, and the deprecated
@@ -493,8 +410,8 @@ You rarely write the list yourself: saving a scene fills each JavaScript app's l
 A scene asks for what its apps ask for, and every surface shows that as tags - *reads files*,
 *writes files* (both together read *reads & writes files*), *reads all files*, *runs shell
 commands*, and *uses OpenAI key* for each service key an app reads, a red *changes frame
-settings* for `frame`, a red *reads and changes this frame's scenes* for `code` and a red
-*installs and removes scenes* for `store` - on the scene list, in the drawer, on store tiles and in the
+settings* for `frame`, a red *reads and changes this frame's scenes* for `code`, a red
+*installs and removes scenes* for `store` and a red *records sound* for `microphone` - on the scene list, in the drawer, on store tiles and in the
 install dialog. Installing a scene is approving its tags; **Update to latest** says which ones a
 new version adds and turns red when it gains shell, file or write access. A frame installing from
 its own Scene store never takes a scene with a red tag it didn't have before: that's for the owner,
@@ -510,9 +427,9 @@ calls, and one with `assets` alone can't write. Caching a download with
 
 ## Built-in apps [#built-in-apps]
 
-The other built-in apps - text, images, QR codes, splits, gradients and the rest - are written in
-[Nim](https://nim-lang.org/) and compiled into FrameOS itself, which is how a $15 Pi Zero 2 W stays
-fast. Use them on a diagram like any other node: add one, wire it up, set its fields. Their source
+The other built-in apps - text, images, QR codes, splits, gradients and the rest - come with FrameOS.
+The heavy work, like decoding a photo or drawing text, is native code, which is how a $15 Pi Zero 2 W
+stays fast. Use them on a diagram like any other node: add one, wire it up, set its fields. Their source
 opens read only; to make one do something else, write a JavaScript app.
 
 ## Where each kind runs
@@ -522,6 +439,8 @@ opens read only; to make one do something else, write a JavaScript app.
 | Built-in apps | All of them | All but RTSP camera snapshots (and the deprecated Chromium screenshot) | Rendered on the backend |
 | Custom JavaScript apps | ✅ | ✅ | Rendered on the backend |
 | Video (`frameos.video`) | ✅ | - | - |
+| Sound (`frameos.audio`) | ✅ | Boards with a speaker, MP3 and WAV | - |
+| Recording (`frameos.record`) | With a USB or HAT microphone | Boards with a microphone | - |
 
 ## SVG, fonts and text
 

@@ -115,7 +115,7 @@ const useCases: {
   {
     title: 'Touch apps',
     body: 'Forms, lists and sliders written in JSX. They answer a tap in a tenth of a second, with an on-screen keyboard or a real one.',
-    link: { label: 'JSX guide', href: '/guide/apps#jsx-uis' },
+    link: { label: 'JSX guide', href: '/guide/jsx' },
     slides: [
       {
         src: '/images/photos/sensecap-form-showcase.jpg',
@@ -563,7 +563,7 @@ export default function HomePage() {
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/guide/apps#jsx-uis"
+              href="/guide/jsx"
               className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
             >
               JSX interfaces guide
@@ -699,8 +699,9 @@ export default function HomePage() {
           />
           <InstallPathChooser hideHeader />
           <p className="mt-6 text-center text-sm text-fd-muted-foreground">
-            On your phone? Manage your cloud or backend frames with the FrameOS app, on the{' '}
-            <TextLink href="https://apps.apple.com/app/frameos/id6833601416">App Store</TextLink> and{' '}
+            Manage your cloud or backend frames from your phone with the{' '}
+            <TextLink href="/guide/ios">FrameOS app</TextLink> for iPhone, iPad and Android. Get it on the{' '}
+            <TextLink href="https://apps.apple.com/app/frameos/id6833601416">App Store</TextLink> or{' '}
             <TextLink href="https://play.google.com/store/apps/details?id=net.frameos.app">Google Play</TextLink>.
           </p>
         </div>

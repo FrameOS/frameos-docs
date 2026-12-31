@@ -1,0 +1,57 @@
+---
+title: "PicPak"
+description: "The PicPak 4.2\" four-color e-ink mini album running FrameOS as a thin client - the backend or FrameOS Cloud renders, the PicPak draws."
+device:
+  vendor: "PicPak"
+  model: "PicPak"
+  driver: "waveshare.EPD_4in2yr"
+  label: "PicPak (4.2\" ESP32-C3)"
+  technology: "E-ink"
+  interface: "ESP32-C3 board"
+  diagonal: 4.2
+  width: 400
+  height: 300
+  colors: "Black/White/Yellow/Red"
+  colorCount: 4
+  colorClass: "accent"
+  buttons: 1
+  links:
+    - label: "open-picpak (how the board works)"
+      url: "https://github.com/gottz/open-picpak"
+  platforms:
+    - "esp32-c3"
+  image: "/images/devices/placeholders/picpak.svg"
+  status: "untested"
+---
+
+The **PicPak** is a pocket photo album: a 4.2" 400×300 e-ink panel in black, white, yellow and red, one key
+and a battery, on an **ESP32-C3**. FrameOS 2026.12.7 has a preset for it.
+
+The C3 has no PSRAM, so it runs as a **thin client**: your [backend](/guide/backend), or
+[FrameOS Cloud](/guide/cloud#limits) on a paid plan, draws the scene and the PicPak shows it. Whichever
+draws has to be reachable when the picture changes. A new picture takes about 19 seconds to appear.
+
+- **The key** ([buttons](/guide/buttons)): press it for the scene, hold it for the scene list. There, each
+  press moves to the next scene and holding the key opens it.
+- **The battery**: it sleeps between pictures on battery, checks for changes every 15 minutes, and reports
+  its charge.
+- **Not used yet**: its accelerometer.
+
+## Setup
+
+<Callout type="warn">
+  FrameOS replaces the PicPak's own firmware, and its phone app stops working with it. Back up the original
+  first if you may want it back: `esptool.py read_flash 0 0x1000000 picpak-stock.bin`
+</Callout>
+
+1. In the FrameOS backend or [FrameOS Cloud](/guide/cloud), create a frame with **Flash embedded device**.
+2. Choose **ESP32-C3**, select the **PicPak** preset, and enter your WiFi details.
+3. Hold the key while you plug in the USB cable, then flash it from the browser.
+4. Install scenes as usual.
+
+## Status
+
+🟡 **Should work, not yet confirmed on real hardware.** Everything about the board comes from the
+[open-picpak](https://github.com/gottz/open-picpak) project's work, and nobody has run FrameOS on one yet.
+If it restarts while it joins WiFi, try a stronger USB supply.
+Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or [Discord](https://discord.gg/9dT9y7EzUw) if you try it.

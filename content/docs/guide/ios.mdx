@@ -1,13 +1,20 @@
 ---
-title: The iPhone app
-description: FrameOS for iPhone and iPad - manage the frames on your FrameOS Cloud account or self-hosted backend from your phone. Switch and install scenes, change settings, play photo albums, read logs and update frames.
+title: The phone apps
+description: FrameOS for iPhone, iPad and Android - manage the frames on your FrameOS Cloud account or self-hosted backend from your phone. Switch and install scenes, change settings, play photo albums, read logs and update frames.
 ---
 
-**FrameOS** is on the [App Store](https://apps.apple.com/app/frameos/id6833601416) for iPhone and
-iPad (iOS 17 or later). It does on your phone what the web workspace does for your frames: switch
+**FrameOS** does on your phone what the web workspace does for your frames: switch
 scenes and set their fields, install scenes from the [scene store](/guide/scene-store), change
 settings and schedules, play [photo](/guide/photos) albums, ask the AI, read logs and update
-FrameOS. It leaves the scene editor and adding frames to the web.
+FrameOS. It leaves the scene editor and flashing hardware to the web.
+
+- **iPhone and iPad** (iOS 17 or later): on the
+  [App Store](https://apps.apple.com/app/frameos/id6833601416).
+- **Android** (8 or later): the file `frameos-<version>-app.apk` on the
+  [latest release](https://github.com/FrameOS/frameos/releases/latest). Open it on your phone and allow
+  the install when Android asks. It isn't on Google Play yet.
+
+Both apps do the same things.
 
 <Callout title="For FrameOS Cloud and the self-hosted backend">
   The app signs in to a [FrameOS Cloud](/guide/cloud) account or a
@@ -16,8 +23,8 @@ FrameOS. It leaves the scene editor and adding frames to the web.
   for your phone's browser instead - or link it to the cloud or a backend, and the app has it too.
 </Callout>
 
-This is not the [FrameOS Frame](/guide/android) app for Android, which turns an Android device
-into a frame.
+The other Android app, [FrameOS Frame](/guide/android), turns an Android device into a frame. On a release
+its files are the ones with `android` in the name.
 
 ## Sign in [#sign-in]
 
@@ -38,7 +45,8 @@ them under **Settings → Accounts**, and swipe an account there to sign out of 
 The app has five tabs.
 
 - **Frames** - every frame, grouped as on the web into active, inactive and archived, each with its
-  picture and its status, updated live. A frame's page has its current picture (tap it to fetch
+  picture and its status, updated live. The plus button [adds a frame](#add-frame). Tap a battery
+  frame's percentage for its charge, a history and how long it should last (app version 2026.12.7 or newer). A frame's page has its current picture (tap it to fetch
   what the frame shows right now) and its scenes: **Activate** one, set its fields, **Preview** a
   scene without installing it, or **Add scene** and **Add layout**. Under **More** are
   **Render**, **Restart**, **Reboot**, **Screen off** and **Screen on**, the frame's
@@ -51,14 +59,28 @@ The app has five tabs.
   a scene on any of your frames.
 - **Photos** - upload from your library, sort photos into albums, and play an album on a frame.
 - **AI** - the same AI chat as the web, with its history. **Ask AI about this frame** on a frame's
-  page starts it about that frame. A scene the AI proposes installs once you approve it.
+  page starts it about that frame. A scene the AI proposes installs once you approve it. On the cloud,
+  **Report** under a reply tells us about a bad one.
 - **Settings** - your accounts, your plan, the **API keys for scenes** (OpenAI, Unsplash, Immich,
   Home Assistant and the rest), the privacy policy and terms, **Delete account**, and **Open the web
   workspace** for everything the app leaves to the web.
 
-**Updates.** A frame running an older FrameOS has an **update** tag in the list and an **Update
+## Add a frame [#add-frame]
+
+The plus button on the frames list adds what a phone can:
+
+- **A frame that already runs**, to the cloud: open **Managed by → Link to cloud** on the frame's own
+  screen and type the code it shows, or paste the link from its QR code.
+- **A frame that already runs**, to a backend: its address, and the six digits from **Link to backend** on
+  its screen, or a Pi's admin login.
+- **A [virtual frame](/guide/virtual)**: a name and a size, and you get a link to share.
+
+## Updates [#updates]
+
+A frame running an older FrameOS has an **update** tag in the list and an **Update
 available** section at the top of its page: the version it runs, the one waiting, and the button.
-While any active frames are behind, **Update all** above the list updates them one after another.
+While any active frames are behind, **Update all** above the list updates them one after another. (On the
+web, **Update all** brings their scenes up to date too.)
 Frames that can't be updated from the cloud or a backend - a virtual or Android frame, a Pico, a
 board with 4&nbsp;MB of flash - aren't offered one.
 
@@ -66,7 +88,7 @@ board with 4&nbsp;MB of flash - aren't offered one.
 
 On purpose, so the phone doesn't grow a second editor:
 
-- **Adding a frame**: flashing an ESP32, building an SD card image, SSH setup, adopting a frame.
+- **Setting up hardware**: flashing an ESP32, building an SD card image, SSH setup.
 - **The scene editor**: node graphs, code, the apps' source, publishing scenes to the store.
 - **Hardware**: display drivers, pins, GPIO buttons, the network.
 - **A photo's own [color profile](/guide/colors)** - the app shows that one is set.

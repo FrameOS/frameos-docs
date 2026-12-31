@@ -22,10 +22,12 @@ cloud is AGPL too, and you can self-host it as well.
 
 ## Is there a phone app? [#phone-app]
 
-Yes, for iPhone and iPad: [FrameOS on the App Store](https://apps.apple.com/app/frameos/id6833601416).
+Yes. For iPhone and iPad it's [on the App Store](https://apps.apple.com/app/frameos/id6833601416). For
+Android it's an APK on the [latest release](https://github.com/FrameOS/frameos/releases/latest)
+(`frameos-<version>-app.apk`).
 It signs in to FrameOS Cloud or a self-hosted backend and manages your frames from there - switch
 and install scenes, change settings and schedules, play photo albums, ask the AI, read logs and
-update FrameOS ([the iPhone app](/guide/ios)). Adding frames and editing scenes stay on the web.
+update FrameOS ([the phone apps](/guide/ios)). Flashing hardware and editing scenes stay on the web.
 Every frame also serves its own [web app](/guide/control#the-frames-web-app) that works in any
 phone's browser.
 
@@ -51,8 +53,9 @@ press, so battery-powered frames are real. On boards with a microphone you can
 [SenseCAP Indicator](/devices/seeed-sensecap-indicator), the
 [Sunton](/devices/sunton-esp32-8048s070) and [Guition](/devices/guition-esp32-4848s040) boards,
 Elecrow's CrowPanels - down to a [2.01" watch](/devices/elecrow-crowpanel-2in01-watch) - and
-Waveshare's round [AMOLED](/devices/waveshare-esp32-s3-touch-amoled-1in75) run animations and
-tap-driven interfaces written in [JSX and Tailwind](/guide/apps#jsx-uis), answering a tap in under
+Waveshare's round [AMOLED](/devices/waveshare-esp32-s3-touch-amoled-1in75) and
+[watch](/devices/waveshare-esp32-s3-touch-amoled-2in06) run animations and
+tap-driven interfaces written in [JSX and Tailwind](/guide/jsx), answering a tap in under
 a tenth of a second.
 
 The short list of what a microcontroller frame *can't* do: Waveshare-family SPI e-paper plus a
@@ -71,6 +74,12 @@ On a Raspberry Pi, yes: a folder of clips left playing, a camera, a stream, Immi
 films, through ffmpeg. A Pi 0 to 4 decodes H.264 on its VideoCore, and on a HyperPixel a Pi Zero W
 plays 720p and 1080p in real time. An ESP32 doesn't play video. See [Video](/guide/scenes#video).
 
+## Can it play music? [#music]
+
+Yes, on a frame with a speaker: a Raspberry Pi through HDMI, the headphone jack, USB or a sound HAT, an
+Android frame, and ESP32 boards with a real speaker. There's a music player, an internet radio and a voice
+recorder to install. See [Music, radio and voice memos](/guide/scenes#audio).
+
 ## Can it really render a huge photo on a microcontroller? [#big-images]
 
 Yes. Point a frame at a 4000×3000 photo and it shows it, on a board with 8&nbsp;MB of RAM. The
@@ -85,8 +94,8 @@ Yes. Install the [FrameOS Frame app](/guide/android) on anything running Android
 an ARM chip, and the device runs the real FrameOS runtime: it renders its scenes itself, its
 screen is the panel, touch and the accelerometer reach your scenes, and it serves the same admin
 page as a Pi. It works standalone, with a self-hosted backend or with FrameOS Cloud. The APKs are on
-every [release](https://github.com/FrameOS/frameos/releases/latest), and a new release is a new
-APK installed over the old one.
+every [release](https://github.com/FrameOS/frameos/releases/latest), and the app can fetch and install the
+next one itself.
 
 Anything with a web browser can show a [virtual frame](/guide/virtual) instead: the backend or
 the cloud renders the scene and the device only displays the picture.

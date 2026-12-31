@@ -52,7 +52,8 @@ do is a short, specific list - it's [at the bottom of this page](#what-it-cannot
   one tiny I2C OLED, the touch LCDs of the [SenseCAP Indicator](/devices/seeed-sensecap-indicator),
   the [Sunton ESP32-8048S070](/devices/sunton-esp32-8048s070) and the
   [Guition ESP32-4848S040](/devices/guition-esp32-4848s040), the round AMOLED of the
-  [Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), the square
+  [Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), the watch-shaped
+  one of its [ESP32-S3-Touch-AMOLED-2.06](/devices/waveshare-esp32-s3-touch-amoled-2in06), the square
   AMOLED of the [ESP-Mosaico](/devices/espressif-esp-mosaico), the reflective LCD of the
   [Waveshare ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2), the LCDs
   of Elecrow's CrowPanel [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0),
@@ -84,6 +85,7 @@ filled in for you:
 | [Sunton ESP32-8048S070](/devices/sunton-esp32-8048s070) | S3 | 7" 800×480 color LCD, touch | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, BOOT button, microSD |
 | [Guition ESP32-4848S040](/devices/guition-esp32-4848s040) | S3 | 4" 480×480 color LCD, touch | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, no button - the edges swipe |
 | [Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) | S3 | 1.75" round 466×466 AMOLED, touch | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 2 buttons, everything drawn inside the circle |
+| [Waveshare ESP32-S3-Touch-AMOLED-2.06](/devices/waveshare-esp32-s3-touch-amoled-2in06) | S3 | 2.06" 410×502 AMOLED watch, touch | 8&nbsp;MB PSRAM, 32&nbsp;MB flash, 2 keys, speaker and microphones, vibration motor, accelerometer, battery, TF card |
 | [Waveshare ESP32-S3-RLCD-4.2](/devices/waveshare-esp32-s3-rlcd-4in2) | S3 | 4.2" 400×300 reflective black/white LCD | 8&nbsp;MB PSRAM, 16&nbsp;MB flash, 2 buttons, speaker and microphones, clock, TF card, 18650 battery |
 | [Espressif ESP-Mosaico](/devices/espressif-esp-mosaico) | S31 | 2.16" 480×480 AMOLED, touch | 32&nbsp;MB PSRAM, 16&nbsp;MB flash, AI and BOOT keys, speaker and microphone, accelerometer, battery gauge |
 | [Elecrow CrowPanel 5.79"](/devices/elecrow-crowpanel-5in79) | S3 | 5.79" black/white, partial refresh | 5 keys, TF card |
@@ -102,6 +104,7 @@ filled in for you:
 | [TRMNL OG](/devices/trmnl-og) | C3 | 7.5" black/white | Thin client - backend or cloud renders |
 | [TRMNL BWRY](/devices/trmnl-bwry) | C3 | 7.5" 4-color | Thin client - backend or cloud renders |
 | [XTEINK X4](/devices/xteink-x4) | C3 | 4.26" 4-grey | Thin client - backend or cloud renders |
+| [PicPak](/devices/picpak) | C3 | 4.2" black/white/yellow/red | Thin client - a pocket photo album with one key and a battery. Not tried on one yet |
 | [Seeed XIAO 7.5" ePaper Panel](/devices/seeed-xiao-7in5-epaper-panel) | C3 | 7.5" black/white | Thin client - backend or cloud renders |
 | [ESP32-C3 0.42" OLED board](/devices/esp32-c3-oled-0in42) | C3 | 0.42" SSD1306 OLED, 72×40 (I2C) | The tiny HW-675 / 01Space dev board, 4&nbsp;MB flash, BOOT button - thin client |
 
@@ -187,8 +190,9 @@ nothing marked to start on opens on the [scene switcher](/guide/scenes#input); a
 on the first scene you picked.
 
 Afterwards the page's board tools work over the same cable: the USB log, a new WiFi network, a
-restart, and a firmware update that keeps every setting - a standalone board has no control plane
-to update it over the air. The ESP32-C3 boards and the classic ESP32 aren't on it: they need a backend or
+restart, and a firmware update that keeps every setting. A touch board can also update itself: from
+FrameOS 2026.12.6, **Updates** on its own [settings page](/guide/settings#on-screen) checks for a
+release and installs it when you ask. It never looks by itself. The ESP32-C3 boards and the classic ESP32 aren't on it: they need a backend or
 [FrameOS Cloud](/guide/cloud#flash-an-esp32-from-the-browser) to render for them. The page counts,
 anonymously, how often it's opened and how flashes end; nothing is kept on your computer.
 [The flasher](/guide/flasher) walks through every step of the page.
@@ -406,7 +410,8 @@ their drawn size, as on a Pi.
 - **An on-device scheduler**: per-scene render intervals plus minute/hour/weekday schedules that
   switch scenes, fire events, or restart/reboot the device (a **Maintenance** entry in the
   Schedule panel), evaluated on the device in the frame's
-  [time zone](/guide/settings#time-zone). An entry, or the whole schedule, switched off in the
+  [time zone](/guide/settings#time-zone). A battery frame that slept through an entry's time carries it
+  out when it wakes. An entry, or the whole schedule, switched off in the
   panel doesn't fire. The JavaScript `format()` helper follows the frame's time zone too. The wait between
   renders counts from when the render was due, so a scene that renders every second does so every
   second, not every other one.
@@ -428,9 +433,9 @@ their drawn size, as on a Pi.
   know when to let go, and a press the board had no room for sounds a dull "no". **Button beep
   GPIO** and **Button beep tone (Hz)** sit under the frame's GPIO buttons; on the console it's
   `set buzzer_pin`, `set buzzer_tone_hz` and `beep` to test. The Waveshare
-  PhotoPainter, 13.3E6, RLCD-4.2 and round AMOLED and the ESP-Mosaico play the same notes on their
+  PhotoPainter, 13.3E6, RLCD-4.2 and AMOLEDs and the ESP-Mosaico play the same notes on their
   speaker, and the CrowPanel 2.01" watch on its
-  vibration motor. **Tap and click sounds** set to
+  vibration motor (the AMOLED 2.06" watch does both). **Tap and click sounds** set to
   *Silent* mutes the clicks and the loading chirp on any board that makes them.
 - **Sounds from scenes**: a scene can play notes of its own with `frameos.tone()` - the frame's
   chime, one note or a short tune ([details](/guide/apps#javascript-apps)) - for a reminder it was
@@ -438,6 +443,10 @@ their drawn size, as on a Pi.
   dose. **Tap and click sounds** doesn't mute them, a frame about to deep-sleep waits for the tune
   to end, and a board [rendered on the server](#render-on-server) plays the notes that come with
   its picture.
+- **Music, radio and recordings**: a board with a real speaker - Waveshare's PhotoPainter, 13.3E6,
+  RLCD-4.2 and AMOLEDs, and the ESP-Mosaico - plays MP3 and WAV files and MP3 radio stations, and
+  records from its microphone ([scenes that do](/guide/scenes#audio)). AAC, Ogg, FLAC and HLS streams
+  need a Pi. Every sound follows the frame's [volume and mute](/guide/settings#sound).
 - **Status LED**: the reTerminal E-series' green LED lights with every note the buzzer plays, so a
   frame with its buzzer switched off still shows a press, and it stays lit while the
   [voice chat](#voice-chat) listens. **Status LED GPIO** sits next to the
@@ -490,7 +499,7 @@ knows what the last sentence did. A sentence can be up to 30 seconds long.
 
 - **Which boards**: the reTerminal E1001 and E1002 (hold REFRESH), the E1003
   (REFRESH), the reTerminal Sticky (the Action key), the Waveshare PhotoPainter (KEY1), 13.3E6
-  (BOOT), ESP32-S3-RLCD-4.2 (BOOT) and round AMOLED (BOOT) through their codec's microphones, the
+  (BOOT), ESP32-S3-RLCD-4.2 (BOOT) and AMOLEDs (BOOT) through their codec's microphones, the
   [ESP-Mosaico](/devices/espressif-esp-mosaico) (AI), and Elecrow's CrowPanel 2.01" watch (the crown)
   and Advance 2.8" (BOOT). The E1004 has no microphone; a PDM microphone on its J2
   header works once **Microphone GPIO** in Settings names its pins. A Pi frame can't do this yet.
@@ -514,7 +523,8 @@ knows what the last sentence did. A sentence can be up to 30 seconds long.
 The [SenseCAP Indicator](/devices/seeed-sensecap-indicator)'s 4" 480×480 color touch LCD, the 7"
 800×480 of the [Sunton ESP32-8048S070](/devices/sunton-esp32-8048s070), the 4" of the
 [Guition ESP32-4848S040](/devices/guition-esp32-4848s040), the round 1.75" AMOLED of the
-[Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), the square
+[Waveshare ESP32-S3-Touch-AMOLED-1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75), its watch-shaped
+2.06" [sibling](/devices/waveshare-esp32-s3-touch-amoled-2in06), the square
 2.16" AMOLED of Espressif's [ESP-Mosaico](/devices/espressif-esp-mosaico) and
 Elecrow's CrowPanels - the [Advance 7.0"](/devices/elecrow-crowpanel-advance-7in0) and
 [Advance 2.8"](/devices/elecrow-crowpanel-advance-2in8), the round
@@ -540,7 +550,7 @@ changes what a microcontroller frame can do:
   the box on every touch board it's the
   [scene switcher, the frame's settings, back and forward](/guide/scenes#input), or whichever
   [button action](#button-actions) you bind. A slow stroke from the edge stays the scene's. A touch on a dark screen only turns it on. Build touch
-  interfaces with [JSX and Tailwind classes](/guide/apps#jsx-uis), which have fields with a keyboard
+  interfaces with [JSX and Tailwind classes](/guide/jsx), which have fields with a keyboard
   on the screen: on the SenseCAP Indicator a tap on a JSX home panel is back on the glass in about
   85&nbsp;ms, and the element under your finger is shaded the moment it lands, before the scene
   answers. A touch board - an LCD, or the touch e-paper of the Sticky and the E1003 - boots straight
@@ -560,7 +570,7 @@ changes what a microcontroller frame can do:
 - **Display on and off.** *Display on*, *Display off* and *Display on/off* switch the backlight,
   and nothing renders while it's dark. Over HTTP they're the `turnOn`, `turnOff` and `toggleScreen`
   [events](/guide/api#esp32). A key, a touch or a swipe on a dark screen only turns it on.
-- **Brightness.** On the round AMOLED and the CrowPanel watch, rotary and Advance 2.8", **Power**
+- **Brightness.** On the AMOLEDs and the CrowPanel watch, rotary and Advance 2.8", **Power**
   sets the screen's **Brightness**, and **Dim when idle** lowers it to **Dimmed brightness** after
   so many seconds without a tap, a key or a turn of the knob. The next one brings it back at once
   and still does what it does, and dimming costs no render
@@ -584,7 +594,8 @@ changes what a microcontroller frame can do:
   neither.
 - **Round screens.** On the round AMOLED and the CrowPanel 1.46" rotary the switcher, the
   settings, the frame page, the keyboard and the edge swipes keep inside the circle, and scenes can do the same
-  ([round screens](/guide/scenes#round-screens)).
+  ([round screens](/guide/scenes#round-screens)). On glass with
+  [round corners](/guide/scenes#round-corners), text and buttons stay out of the corners.
 - **Boot.** The FrameOS mark shows on black while the board starts, with a line saying what it's
   waiting for (*Connecting to Wi-Fi*, *Updating firmware*, *Starting*), and an LCD renders as soon
   as WiFi is up rather than waiting for the clock. A frame whose setup hotspot is up shows a QR
@@ -592,12 +603,17 @@ changes what a microcontroller frame can do:
 
 ## Bluetooth keyboards and mice [#bluetooth]
 
+A Raspberry Pi with Bluetooth pairs keyboards and mice on the same page of its own screen, if it's a
+frame that reads touch or a keyboard (not an e-paper one). An SD card made before FrameOS 2026.12.6
+needs a new image for it. We haven't tried this on many Pis yet, so tell us how it goes. The rest of this
+section is about the ESP32.
+
 An ESP32-S3 frame takes Bluetooth LE keyboards and mice. It's off by default: switch it on under
 **Bluetooth** on the frame's own page, or with `set bluetooth 1` on the console, with no restart
 either way. **Pair a keyboard or mouse** listens for a minute and lists the keyboards and mice it
 hears, each with its own **Pair**. A paired one comes back by itself when it wakes, **Forget**
 removes it, and a keyboard and a mouse can be connected at once. Keys reach scenes as `keyDown`,
-`keyUp` and `textInput`, as on a Pi, so the fields of a [JSX UI](/guide/apps#jsx-uis), the
+`keyUp` and `textInput`, as on a Pi, so the fields of a [JSX UI](/guide/jsx), the
 *Writing* and *Code editor* samples and the desktops' shortcuts all work. The mouse is a pointer,
 with a cursor drawn on an RGB LCD like the SenseCAP Indicator's.
 
@@ -612,8 +628,9 @@ switched on, qualifying it and the radio approvals of your market are yours to d
 
 ## The accelerometer [#accelerometer]
 
-The [reTerminal Sticky](/devices/seeed-reterminal-sticky), the round
-[Waveshare AMOLED 1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) and the
+The [reTerminal Sticky](/devices/seeed-reterminal-sticky), Waveshare's round
+[AMOLED 1.75](/devices/waveshare-esp32-s3-touch-amoled-1in75) and
+[AMOLED 2.06](/devices/waveshare-esp32-s3-touch-amoled-2in06) and the
 [ESP-Mosaico](/devices/espressif-esp-mosaico) have an accelerometer, and FrameOS reads it:
 
 - **Auto-rotate**, in the frame's settings and under Display on its own page, turns the picture to
@@ -655,6 +672,9 @@ scene is too slow for its interval. Below 3% battery the
 frame skips the refresh and sleeps for six hours rather than cycling a flat cell into damage - and
 it takes two readings a moment apart and two passes in a row to believe it, so one noisy ADC
 sample can't park a healthy cell in the six-hour sleep.
+
+**A locked frame sleeps.** With the [screen lock](/guide/buttons#screen-lock) on, a frame on battery
+deep-sleeps whatever these settings say, until its keys unlock it.
 
 **Input keeps it awake.** After a button press or a tap, a deep-sleeping frame stays up for five
 minutes (**Stay awake after a press or tap** under Power, and on the frame's own page), so the next
@@ -883,7 +903,7 @@ Straight, so you can decide before you buy:
 
 - **Panels**: Waveshare-family SPI e-paper, the 10.3" IT8951, one small I2C OLED, and the LCDs
   of the SenseCAP Indicator, the Sunton and Guition boards, Elecrow's CrowPanels, Waveshare's
-  round AMOLED and reflective LCD and the ESP-Mosaico's AMOLED only. No
+  AMOLEDs and reflective LCD and the ESP-Mosaico's AMOLED only. No
   HDMI, no other LCDs, no Pimoroni Inky HATs, no Python-backed drivers. The 12.48"
   multi-controller panels need a Pi.
 - **Two apps are missing**: *Chromium screenshot* and *RTSP camera snapshot*. Both need to launch
@@ -909,6 +929,7 @@ Straight, so you can decide before you buy:
 | --- | --- | --- |
 | Displays | [120+ drivers](/devices): e-ink, HDMI, LCD | Waveshare SPI e-paper and the boards' own LCDs and AMOLEDs, every driver in one image |
 | Video | [Plays it](/guide/scenes#video), hardware-decoded on a Pi 0-4 | - |
+| Sound | [Music, radio, films, recording](/guide/scenes#audio) on any output or USB microphone | MP3, WAV and recording, on boards with a speaker and microphone |
 | Voice | - | [Hold a key and talk](#voice-chat), on boards with a microphone |
 | Custom code | JavaScript/TypeScript, [interpreted](/guide/scenes#execution) | The same |
 | Apps | All of them | All but Chromium screenshots and RTSP |

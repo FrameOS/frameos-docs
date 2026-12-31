@@ -22,6 +22,10 @@ function initOrama() {
   });
 }
 
+function NoResults() {
+  return <div className="py-12 text-center text-sm text-fd-muted-foreground">No results found</div>;
+}
+
 export default function DefaultSearchDialog(props: SharedProps) {
   const { locale } = useI18n(); // (optional) for i18n
   const { search, setSearch, query } = useDocsSearch({
@@ -39,7 +43,10 @@ export default function DefaultSearchDialog(props: SharedProps) {
           <SearchDialogInput />
           <SearchDialogClose />
         </SearchDialogHeader>
-        <SearchDialogList items={query.data !== 'empty' ? query.data : null} />
+        {/* The list calls `Empty` as a function, and its default one uses a hook: the first
+            search with no results changed the list's number of hooks, and React took the page
+            down (error 310). */}
+        <SearchDialogList items={query.data !== 'empty' ? query.data : null} Empty={() => <NoResults />} />
       </SearchDialogContent>
     </SearchDialog>
   );

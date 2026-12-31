@@ -22,7 +22,7 @@ device:
     - "esp32-s3"
   flasherBoard: "xteink_x4_pro"
   image: "/images/devices/placeholders/xteink-x4-pro.svg"
-  status: "untested"
+  status: "tested"
 ---
 
 The **XTEINK X4 Pro** is the [X4](/devices/xteink-x4)'s 4.26" 800×480 e-ink reader on an
@@ -40,24 +40,28 @@ Pick the **XTEINK X4 Pro** hardware preset (`xteink_x4_pro`) and:
   picks the wrong one, `set panel EPD_4in26`, `EPD_4in26_UC8179` or `EPD_4in26_UC8279` on the
   console - or the flasher's **Panel** pick - names it by hand.
 - **Held portrait**: a new frame starts turned to portrait, the way you hold a reader.
-- **Keys** ([buttons](/guide/buttons)): POWER is the Action key, and held it opens the scene list
-  (the reader has no microphone). LEFT and RIGHT are Prev and Next as you hold it, and held they
-  walk the scenes. The **HOME** pad under the glass opens the scene list, and held, the scene's
-  settings. **LEFT and RIGHT held together** for a second are the
-  [screen lock](/guide/buttons#screen-lock), never Back: Back is a swipe in from the left edge.
+- **Keys** ([buttons](/guide/buttons)): POWER is the Action key. LEFT and RIGHT turn the page, Prev and
+  Next as you hold it. Held, all three belong to the scene. The **HOME** pad under the glass opens the
+  scene list from anywhere, and held, the scene's settings.
+- **LEFT and RIGHT together**: pressed, they turn the light off and on. Held for a second, they are the
+  [screen lock](/guide/buttons#screen-lock), which also puts the light out and lets the reader sleep until
+  you unlock it.
 - **Touch**: taps, long presses and swipes reach scenes ([input events](/guide/scenes#input)), and
   the edges are the frame's, as on the other touch boards: up from the bottom for the
   [scene switcher](/guide/scenes#input), down from the top for the frame's settings, in from the
   left or right for back and forward.
 - **The frontlight**: **Light** and **Light color** (Cool to Warm) in the **Display** section of the
-  frame's own page, or `set frontlight` and `set frontlight_warmth` on the console. It stays off
-  until you turn it on.
+  frame's own page, two bars that follow your finger, or `set frontlight` and `set frontlight_warmth` on
+  the console. It stays off until you turn it on.
 - **The battery**: the CW2017 fuel gauge reports the charge, and whether it's charging, to the
   backend or the cloud.
 - **The rest**: the BM8563 clock, and the TF slot for assets.
 
-The preset doesn't [deep-sleep](/guide/esp32#power) between renders: the board doesn't keep its
-power rails up through a sleep, so the reader stays awake.
+The preset doesn't [deep-sleep](/guide/esp32#power) between renders, so the reader answers at once. Lock
+it when you put it down: on battery, a locked reader sleeps until you unlock it.
+
+The *Pocket reader* [layout](/guide/scenes#layouts) is made for this reader and the reTerminal Sticky: a
+thin bar with the time and the battery, which shows a bolt while it charges.
 
 ## Setup
 
@@ -72,8 +76,6 @@ power rails up through a sleep, so the reader stays awake.
 
 ## Status
 
-🟡 **Should work, not yet confirmed on real hardware.** The pins, keys, panel batches and
-peripherals follow FreeInk's hardware-confirmed bring-up of the reader, but nobody has run FrameOS
-on an X4 Pro yet. Which of LEFT and RIGHT is Prev hasn't been checked either: if they feel the
-wrong way round, swap them under [button actions](/guide/esp32#button-actions).
-Tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or [Discord](https://discord.gg/9dT9y7EzUw) if you try it.
+🟢 **Confirmed working** - tested on a reader with the UC8279 panel: the picture, touch, the keys and the
+HOME pad, the light, the battery gauge and the screen lock. The pins and the other two panel batches
+follow FreeInk's bring-up of the reader. If you have one of those, or something is off, tell us on [GitHub](https://github.com/FrameOS/frameos/issues/new) or [Discord](https://discord.gg/9dT9y7EzUw) if you try it.
